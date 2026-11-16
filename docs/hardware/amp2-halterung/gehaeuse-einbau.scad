@@ -30,16 +30,16 @@ module rfid() {
     color("#111") translate([-10.5,40,-29]) cube([21,12.5,3]);
 }
 
-// KY-040 hinter dem mittleren Loch (Achse D7 bei x=0, y=-38), Platine parallel zur Frontplatte,
-// Befestigungslöcher rechts (x=+7,8), Stiftleiste (abgewinkelt) links
+// KY-040 hinter dem mittleren Loch (Achse D7 bei x=0, y=-38). Platine senkrecht (32 mm entlang Y,
+// 19 mm entlang X), Befestigungslöcher an der Längsseite bei x=+7,8 (y=-45 / -31), Stiftleiste oben, Stifte nach oben
 module ky040() {
-    color("#151515") translate([-22,-47.5,47.4]) cube([32,19,1.6]);
+    color("#151515") translate([-9.7,-54,47.4]) cube([19,32,1.6]);
     color("#2aa198") translate([-6,-44,49]) cube([12,12,2]);
     color("#c0c4c8") translate([-6,-44,51]) cube([12,12,4.5]);
     color("#c0c4c8") translate([0,-38,55.5]) cylinder(d=7,h=4.5,$fn=24);
     color("#c0c4c8") translate([0,-38,60]) cylinder(d=6,h=16,$fn=24);
-    color("gold") for (i=[-2:2]) translate([-30,-38+i*2.54-0.32,49.4]) cube([8,0.64,0.64]);
-    color("#111") translate([-44,-44.5,47.6]) cube([14,13,4]);
+    color("gold") for (i=[-2:2]) translate([i*2.54-0.32,-22,49.4]) cube([0.64,8,0.64]);
+    color("#111") translate([-6.5,-14,47.6]) cube([13,14,4]);
 }
 
 // Cherry-MX-Taster hinter den äußeren Löchern (D24 bei x=+-37, y=-38): Körper 14 x 14 x 14, Stößel 4 mm nach vorn
