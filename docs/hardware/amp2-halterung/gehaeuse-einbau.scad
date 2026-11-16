@@ -49,6 +49,12 @@ module mx() {
     color("#3aa0d8") translate([-3,-2,58]) cube([6,4,4]);
     color("gold") for (p=[[-3.8,2.5],[2.5,5]]) translate([p[0],p[1]-7,40.7]) cube([0.8,0.8,3.3]);
 }
+
+// Schlitten (Vorschlag): 3 mm Platte auf den Schienenlippen (y -59..-56), Füße in beiden T-Nuten
+module sled() {
+    color("#e07b39",0.9) translate([-40,-59,-60]) cube([80,3,90]);
+    color("#e07b39",0.9) for (x=[-28.7,28.3]) translate([x-2.8,-64.5,-60]) cube([5.6,5.5,90]);
+}
 module lsp() {
     color("#222") difference(){ translate([-34,-34,-4]) cube([68,68,4]); translate([0,0,-5]) cylinder(d=60,h=6,$fn=60); }
     color("#b27a5c") translate([0,0,-14]) cylinder(d1=30,d2=60,h=10,$fn=60);
@@ -62,7 +68,8 @@ module scene() {
     power();
     rfid();
     ky040();
+    sled();
     for (x=[-37,37]) translate([x,-38,0]) mx();
-    multmatrix([[0,1,0,18],[0,0,1,-56.4],[1,0,0,-58],[0,0,0,1]]) asm();
+    multmatrix([[0,1,0,18],[0,0,1,-47.4],[1,0,0,-58],[0,0,0,1]]) asm();
 }
 rotate([90,0,0]) scene();

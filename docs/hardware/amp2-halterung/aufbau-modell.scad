@@ -20,7 +20,7 @@ p = 2.54;
 hx = 8.37;                // X von Pin 1/2 (Mitte)
 row_even = -2.23;         // Y der Reihe mit Pin 2,4,6 … (am Rand)
 row_odd = -4.77;          // Y der Reihe mit Pin 1,3,5 …
-fin_bottom = 16;          // Unterkante Lamellen über der Pi-Platine
+fin_bottom = 26;          // Unterkante Lamellen über der Pi-Platine (Gesamthöhe Kühler über der Alu-Platte 60 mm laut GeeekPi)
 
 module P(c) {
     if (cut_x >= 0) intersection() { color(c) children(); color(c) translate([cut_x - 0.5, -300, -300]) cube([1, 600, 600]); }
