@@ -1,4 +1,39 @@
-# Halterung für den hochkant stehenden Amp2
+# Schlitten und Amp2-Stütze (aktuell)
+
+Pi 5 (mit GeeekPi-Kühler und Alu-Platte), Nano HAT Hacker und der hochkant stehende Amp2
+sitzen als eine Einheit auf einem **Schlitten**, der in den beiden T-Nuten am Gehäuseboden
+läuft und von hinten eingeschoben wird (Rückplatte vorher abnehmen).
+
+![Schlitten und Stütze](schlitten-vorschau.png)
+
+| Datei | Inhalt |
+|---|---|
+| `schlitten.scad` | Konstruktion beider Teile (Maße oben in der Datei) |
+| `schlitten.stl` | Teil 1, druckfertig ausgerichtet (Oberseite aufs Bett) |
+| `amp2-stuetze.stl` | Teil 2, druckfertig ausgerichtet (Amp2-Anlagefläche aufs Bett) |
+
+**Material/Druck:** PETG oder ASA, 4 Wände, 30–40 % Füllung, keine Stützen nötig.
+
+**Schrauben/Teile:**
+- 4 × M2,5 Senkkopf (Länge: Schlitten 3 mm + Alu-Platte + Gewinde im Abstandshalter) – von
+  unten durch Schlitten und Alu-Platte in die Messing-Abstandshalter des Kühlers.
+  Falls die Alu-Platte anders verschraubt wird: Löcher bleiben, Platte nur auflegen und mit
+  Kabelbinder/Klebepad sichern.
+- 2 × Einschmelzmutter M3 in den rechten Fuß des Schlittens (von oben), 2 × M3 × 8 für die Stütze.
+- 4 × M2,5 (selbstschneidend oder mit Mutter) für den Amp2 an der Stütze; die Löcher sind
+  Langlöcher (±1,5 mm), damit sich die Höhe ausgleicht.
+
+**Passung der Füße:** Hals 5,6 mm im 6-mm-Schlitz, Kopf unter den Lippen mit 45°-Schräge.
+Klemmt es, `hals_b` / Kopfmaße in der `.scad` um 0,1–0,2 mm verkleinern.
+
+**Einbaulage (aus der Einbauprüfung `gehaeuse-einbau.scad`):** Pi längs, GPIO-Kante nach
+rechts (Display-Seite), USB/LAN nach vorne; Amp2 hochkant hinten rechts, Bauteilseite zum
+Display. Netzteil über die Einbaubuchse hinten links und den Winkelstecker auf der
+Hohlbuchse des Amp2.
+
+---
+
+# Ältere Variante: freistehende Halterung (überholt)
 
 Der HiFiBerry Amp2 steckt über eine gewinkelte 2×20-Buchse auf dem Pi 5 und
 steht senkrecht neben der Header-Kante des Pi. Diese Halterung trägt ihn an

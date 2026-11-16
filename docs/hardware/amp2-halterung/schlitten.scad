@@ -1,0 +1,111 @@
+// OwlBox – Schlitten für die Bodenschienen + Stütze für den hochkant stehenden Amp2
+//
+// Koordinaten wie im Gehäuse-STEP (OWLBOX.step): X quer (+X = Display-Seite rechts),
+// Y hoch (Boden innen bei -65,2), Z Tiefe (+Z = vorne/Augen, Rückplatte innen bei -60).
+//
+// Teil 1 „schlitten“: Platte, die mit zwei T-Füßen in den Bodennuten läuft (Nut-Mitten
+//   x = -28,7 / +28,3; Schlitz 6 mm, Kopfraum 11,6 mm). Darauf liegt die Alu-Platte des
+//   GeeekPi-Kühlers mit dem Pi 5 (Pi längs, GPIO-Kante nach rechts). Verschraubung von
+//   unten mit Senkkopfschrauben M2,5 durch die vier Pi-Löcher in die Messing-Abstandshalter.
+// Teil 2 „stuetze“: zwei Pfosten + Querstrebe, an denen der Amp2 (65 x 56) mit 4 x M2,5
+//   festgeschraubt wird, Fußflansch mit 2 x M3 auf den Schlitten (Einschmelzmuttern im Schlitten).
+//
+// Ausgabe: openscad -D 'teil="schlitten"' -o schlitten.stl schlitten.scad
+//          openscad -D 'teil="stuetze"'   -o amp2-stuetze.stl schlitten.scad
+//          teil="alles" zeigt beides in Einbaulage.
+
+teil = "alles";          // "schlitten" | "stuetze" | "alles"
+
+/* [Gehäuse / Schienen] */
+nut_x = [-28.7, 28.3];   // Mitten der Bodennuten
+lippe_y = -59.2;         // Oberkante der Nut-Lippen
+lippe_unten_y = -61.0;   // Unterkante der Lippen
+hals_b = 5.6;            // Fußbreite im Schlitz (Schlitz 6,0)
+kopf_b = 10.8;           // Fußkopf unter den Lippen (Kopfraum 11,6)
+kopf_h = 1.4;
+rueck_z = -60;           // Rückplatte innen
+
+/* [Schlitten] */
+platte_d = 3;
+platte_x = [-41, 44];
+platte_z = [-59.5, 29];
+spiel = 0.2;
+
+/* [Pi 5 (längs), wie in der Einbauprüfung] */
+// Pi-Löcher im Gehäuse: X = 18 - (3,5 | 52,5), Z = -58 + (3,5 | 61,5)
+pi_loch_x = [14.5, -34.5];
+pi_loch_z = [-54.5, 3.5];
+schraube_pi = 2.8;       // Durchgang M2,5
+senk_d = 5.2;            // Senkkopf M2,5
+
+/* [Amp2-Stütze] */
+amp_rueck_x = 38.5;      // Rückseite der Amp2-Platine
+amp_loch_z = [-54.5, 3.5];
+amp_loch_y = [-38.9, 10.1];
+amp_oben_y = 13.5;
+pfosten_d = 6;           // Dicke in X (hinter dem Amp2)
+pfosten_b = 6;           // Breite in Z
+langloch = 1.5;          // Spiel der Amp2-Löcher nach oben/unten
+kern_m25 = 2.2;          // M2,5 selbstschneidend
+flansch_x0 = 24;         // Flansch reicht von hier bis zur Amp2-Rückseite
+flansch_d = 4;
+m3_insert = 4.0;         // Bohrung für Einschmelzmutter M3 (Durchmesser je nach Mutter)
+m3_durch = 3.4;
+stuetze_schrauben_z = [-38, -14];   // M3 in den rechten Fuß (x = Nut-Mitte)
+
+$fn = 36;
+oben_y = lippe_y + platte_d;   // Oberkante Schlitten = Unterkante Alu-Platte
+
+module fuss(x) {
+    // T-Fuß: Hals im Schlitz, Kopf unter den Lippen mit 45°-Schräge (druckbar ohne Stützen,
+    // Spiel nach oben ca. 0,7 mm), Unterseite folgt der schrägen Nut
+    translate([0, 0, platte_z[0]]) linear_extrude(platte_z[1] - platte_z[0]) polygon([
+        [x - hals_b / 2, lippe_y + 0.01], [x + hals_b / 2, lippe_y + 0.01],
+        [x + hals_b / 2, -61.0], [x + 4.6, -62.8], [x + 4.6, -63.4], [x + 3.0, -64.6],
+        [x - 3.0, -64.6], [x - 4.6, -63.4], [x - 4.6, -62.8], [x - hals_b / 2, -61.0]]);
+}
+
+module schlitten() {
+    difference() {
+        union() {
+            translate([platte_x[0], lippe_y, platte_z[0]]) cube([platte_x[1] - platte_x[0], platte_d, platte_z[1] - platte_z[0]]);
+            for (x = nut_x) fuss(x);
+        }
+        // Pi-Löcher mit Senkung von unten
+        for (x = pi_loch_x, z = pi_loch_z) translate([x, -66, z]) rotate([-90, 0, 0]) {
+            cylinder(d = schraube_pi, h = 20);
+        }
+        for (x = pi_loch_x, z = pi_loch_z) translate([x, lippe_y - 0.01, z]) rotate([-90, 0, 0])
+            cylinder(d1 = senk_d, d2 = schraube_pi, h = (senk_d - schraube_pi) / 2);
+        // Einschmelzmuttern M3 von oben in den rechten Fuß (für die Amp2-Stütze)
+        for (z = stuetze_schrauben_z) translate([nut_x[1], oben_y - 6, z]) rotate([-90, 0, 0]) cylinder(d = m3_insert, h = 10);
+        translate([-10, oben_y - 0.6, 18]) rotate([-90, 0, 0]) linear_extrude(1) text("vorne", size = 5, halign = "center");
+    }
+}
+
+module stuetze() {
+    difference() {
+        union() {
+            for (z = amp_loch_z) translate([amp_rueck_x - pfosten_d, oben_y, z - pfosten_b / 2]) cube([pfosten_d, amp_oben_y - oben_y, pfosten_b]);
+            translate([amp_rueck_x - pfosten_d, amp_oben_y - 6, amp_loch_z[0] - pfosten_b / 2]) cube([pfosten_d, 6, amp_loch_z[1] - amp_loch_z[0] + pfosten_b]);
+            // Fußflansch hinter dem Amp2 (bündig mit dessen Rückseite), liegt auf dem Schlitten
+            translate([flansch_x0, oben_y, amp_loch_z[0] - pfosten_b / 2]) cube([amp_rueck_x - flansch_x0, flansch_d, amp_loch_z[1] - amp_loch_z[0] + pfosten_b]);
+            for (z = amp_loch_z) hull() {
+                translate([amp_rueck_x - pfosten_d, oben_y, z - 2]) cube([pfosten_d, 14, 4]);
+                translate([flansch_x0, oben_y, z - 2]) cube([0.5, flansch_d, 4]);
+            }
+        }
+        for (z = amp_loch_z, y = amp_loch_y) hull() for (dy = [-langloch, langloch])
+            translate([amp_rueck_x + 1, y + dy, z]) rotate([0, -90, 0]) cylinder(d = kern_m25, h = pfosten_d + 2);
+        for (z = stuetze_schrauben_z) translate([nut_x[1], oben_y - 1, z]) rotate([-90, 0, 0]) {
+            cylinder(d = m3_durch, h = flansch_d + 2);
+            translate([0, 0, flansch_d + 1]) cylinder(d = 6, h = 20);   // Platz für den Schraubenkopf
+        }
+    }
+}
+
+// Druckausrichtung: Schlitten mit der Oberseite aufs Bett (Füße nach oben),
+// Stütze mit der Amp2-Anlagefläche aufs Bett.
+if (teil == "schlitten") multmatrix([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, oben_y], [0, 0, 0, 1]]) schlitten();
+else if (teil == "stuetze") multmatrix([[0, 0, 1, 0], [0, 1, 0, 0], [-1, 0, 0, amp_rueck_x], [0, 0, 0, 1]]) stuetze();
+else { color("#e07b39") schlitten(); color("#3f6fb0") stuetze(); }
