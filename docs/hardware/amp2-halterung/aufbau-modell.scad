@@ -85,22 +85,18 @@ pin_tip_y = ra_body_y + 2.5 + 6;
 hdr_z = (z_hi + z_lo) / 2;                     // Mitte der beiden Stiftreihen
 
 // ---------- Amp2 hochkant ----------
-amp_y = pin_tip_y - 6 + 8.5;          // Rückseite der Amp2-Platine (Stifte ca. 6 mm in seiner Buchse)
-amp_z0 = hdr_z - 3.5;                 // Unterkante (Header-Mitte 3,5 mm vom Rand)
-module amp_xz(x, z) translate([x, amp_y + 1.6, amp_z0 + z]) rotate([-90, 0, 0]) children();
+// Echtes 3D-Modell aus dem HiFiBerry-STEP (hifiberry-amp2-1.0.1.step, als STL exportiert):
+// Platine 65 x 56 x 1,4 mm, Buchse 2x20 unten 7,15 mm tief, höchstes Bauteil (Klemmen) 14 mm.
+amp_y = pin_tip_y - 6 + 7.15;         // Rückseite der Amp2-Platine (Stifte ca. 6 mm in seiner Buchse)
+amp_z0 = hdr_z - 3.51;                // Unterkante (Header-Mitte 3,51 mm vom Rand, laut STEP)
+amp_h = 56;
 if (show_amp) {
-    P("#121212") box([hx - 1.27, amp_y - 8.5, hdr_z - 2.54], [20 * p, 8.5, 5.08]);    // Buchse auf der Rückseite des Amp2
-    P("#151515") box([0, amp_y, amp_z0], [65, 1.6, 56.5]);             // Platine
-    P("#d9b44a") for (x = [3.5, 61.5], z = [3.5, 52.5]) translate([x, amp_y - 0.1, amp_z0 + z]) rotate([-90, 0, 0]) cylinder(d = 5, h = 1.8);
-    P("gold") for (i = [0:19], r = [0, 1]) box([hx + i * p - 0.32, amp_y + 1.6, hdr_z - p / 2 + r * p - 0.32], [0.64, 6.5, 0.64]);  // durchgehende Stifte vorne
-    P("#2a2a2a") for (c = [[24, 18], [31, 18], [54, 12], [60, 12]]) amp_xz(c[0], c[1]) cylinder(d = 6.3, h = 11);   // Elkos
-    P("#3a3a3a") for (c = [[22, 30], [33, 30]]) amp_xz(c[0] - 4.5, c[1] - 4.5) cube([9, 9, 6]);                    // Spulen
-    P("#202020") amp_xz(40, 22) cube([10, 6, 1.5]);                                                                // TAS5756M
-    P("#1c1c1c") amp_xz(8, 44) cube([30, 10, 12]);                     // 6-polige Klemmleiste (Lautsprecher)
-    P("#555") for (i = [0:5]) amp_xz(10.5 + i * 5, 49) cylinder(d = 3, h = 12.5);
-    P("#2d2d2d") amp_xz(41, 45) cube([9, 11, 13]);                     // Hohlbuchse
+    // STEP-Koordinaten -> Welt: x' = x - 99.82, y' = amp_y + z, z' = amp_z0 - 100.2 - y
+    P("#1d1f22") multmatrix([[1, 0, 0, -99.82], [0, 0, 1, amp_y], [0, -1, 0, amp_z0 - 100.2], [0, 0, 0, 1]])
+        import("hifiberry-amp2.stl");
+    P("gold") for (i = [0:19], r = [0, 1]) box([hx + i * p - 0.32, amp_y + 1.4, hdr_z - p / 2 + r * p - 0.32], [0.64, 6.5, 0.64]);  // durchgehende Stifte vorne (laut Foto)
     // DuPont-2x20-Stecker auf den Stiften
-    P("#0e0e0e") box([hx - 1.4, amp_y + 2.2, hdr_z - 2.8], [20 * p + 0.3, 14, 5.6]);
+    P("#0e0e0e") box([hx - 1.4, amp_y + 2.0, hdr_z - 2.8], [20 * p + 0.3, 14, 5.6]);
     wc = ["#d63a2f", "#2a2a2a", "#ee8a1c", "#e8c31a", "#2f9a4c", "#2f6fd1", "#8a4fc4", "#f4f4f0", "#8d9290", "#2a2a2a", "#e8c31a", "#2f9a4c"];
     for (k = [0:11]) P(wc[k]) hull() {
         translate([hx + 2 + k * 4, amp_y + 16.2, hdr_z]) sphere(d = 1.3, $fn = 10);
@@ -112,8 +108,8 @@ if (show_amp) {
     }
     // Halterung
     P("#3f6fb0") {
-        for (x = [0, 59.5]) box([x, amp_y - 6, -8.6], [5.5, 6, amp_z0 + 56.5 + 8.6]);
-        box([0, amp_y - 6, amp_z0 + 56.5 - 6], [65, 6, 6]);
+        for (x = [0, 59.5]) box([x, amp_y - 6, -8.6], [5.5, 6, amp_z0 + amp_h + 8.6]);
+        box([0, amp_y - 6, amp_z0 + amp_h - 6], [65, 6, 6]);
         box([0, amp_y - 6, -8.6], [65, 42, 3]);
     }
 }
