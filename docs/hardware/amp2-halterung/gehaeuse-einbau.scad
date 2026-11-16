@@ -22,6 +22,13 @@ module power() {
     color("#111") hull() { translate([-3,21.5,-36]) sphere(d=4); translate([-20,10,-45]) sphere(d=4); }
     color("#111") hull() { translate([-20,10,-45]) sphere(d=4); translate([-52,-42,-45]) sphere(d=4); }
 }
+
+// RC522 (60 x 39 mm) unter dem Quadrat im Deckel, in den Führungen bei x = +-20; Stiftleiste nach hinten
+module rfid() {
+    color("#1f4fa8") translate([-19.5,61.5,-30]) cube([39,1.6,60]);
+    color("gold") for (i=[0:7]) translate([-8.9+i*2.54,52.5,-27.5]) cube([0.64,9,0.64]);
+    color("#111") translate([-10.5,40,-29]) cube([21,12.5,3]);
+}
 module lsp() {
     color("#222") difference(){ translate([-34,-34,-4]) cube([68,68,4]); translate([0,0,-5]) cylinder(d=60,h=6,$fn=60); }
     color("#b27a5c") translate([0,0,-14]) cylinder(d1=30,d2=60,h=10,$fn=60);
@@ -33,6 +40,7 @@ module scene() {
     for (x=[-38,38]) translate([x,26,60]) lsp();
     display();
     power();
+    rfid();
     multmatrix([[0,1,0,18],[0,0,1,-56.4],[1,0,0,-58],[0,0,0,1]]) asm();
 }
 rotate([90,0,0]) scene();
