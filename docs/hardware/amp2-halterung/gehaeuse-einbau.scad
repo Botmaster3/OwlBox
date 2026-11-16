@@ -29,6 +29,26 @@ module rfid() {
     color("gold") for (i=[0:7]) translate([-8.9+i*2.54,52.5,-27.5]) cube([0.64,9,0.64]);
     color("#111") translate([-10.5,40,-29]) cube([21,12.5,3]);
 }
+
+// KY-040 hinter dem mittleren Loch (Achse D7 bei x=0, y=-38), Platine parallel zur Frontplatte,
+// Befestigungslöcher rechts (x=+7,8), Stiftleiste (abgewinkelt) links
+module ky040() {
+    color("#151515") translate([-22,-47.5,47.4]) cube([32,19,1.6]);
+    color("#2aa198") translate([-6,-44,49]) cube([12,12,2]);
+    color("#c0c4c8") translate([-6,-44,51]) cube([12,12,4.5]);
+    color("#c0c4c8") translate([0,-38,55.5]) cylinder(d=7,h=4.5,$fn=24);
+    color("#c0c4c8") translate([0,-38,60]) cylinder(d=6,h=16,$fn=24);
+    color("gold") for (i=[-2:2]) translate([-30,-38+i*2.54-0.32,49.4]) cube([8,0.64,0.64]);
+    color("#111") translate([-44,-44.5,47.6]) cube([14,13,4]);
+}
+
+// Cherry-MX-Taster hinter den äußeren Löchern (D24 bei x=+-37, y=-38): Körper 14 x 14 x 14, Stößel 4 mm nach vorn
+module mx() {
+    color("#e8e8e8") translate([-7,-7,44]) cube([14,14,11]);
+    color("#cfd8dc",0.8) translate([-6,-6,55]) cube([12,12,3]);
+    color("#3aa0d8") translate([-3,-2,58]) cube([6,4,4]);
+    color("gold") for (p=[[-3.8,2.5],[2.5,5]]) translate([p[0],p[1]-7,40.7]) cube([0.8,0.8,3.3]);
+}
 module lsp() {
     color("#222") difference(){ translate([-34,-34,-4]) cube([68,68,4]); translate([0,0,-5]) cylinder(d=60,h=6,$fn=60); }
     color("#b27a5c") translate([0,0,-14]) cylinder(d1=30,d2=60,h=10,$fn=60);
@@ -41,6 +61,8 @@ module scene() {
     display();
     power();
     rfid();
+    ky040();
+    for (x=[-37,37]) translate([x,-38,0]) mx();
     multmatrix([[0,1,0,18],[0,0,1,-56.4],[1,0,0,-58],[0,0,0,1]]) asm();
 }
 rotate([90,0,0]) scene();
