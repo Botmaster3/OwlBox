@@ -12,7 +12,13 @@
 //
 // Ausgabe: openscad -D 'teil="schlitten"' -o schlitten.stl schlitten.scad
 //          openscad -D 'teil="stuetze"'   -o amp2-stuetze.stl schlitten.scad
-//          teil="alles" zeigt beides in Einbaulage.
+//          openscad -D 'teil="abstandshalter"' -o abstandshalter.stl schlitten.scad
+//          teil="alles" zeigt alles in Einbaulage.
+//
+// Teil 3 „abstandshalter“: je Nut ein Stück hinter und eins vor dem Schlitten (4 Stück),
+//   gleiches T-Profil wie die Füße. Sie füllen die Nut zwischen Rückplatte, Schlitten und
+//   Frontplatte, damit der Schlitten in Längsrichtung fest sitzt. Mit abstand_hinten wird die
+//   Lage eingestellt; die Länge vorne ergibt sich daraus.
 
 teil = "alles";          // "schlitten" | "stuetze" | "alles"
 
@@ -23,13 +29,21 @@ lippe_unten_y = -61.0;   // Unterkante der Lippen
 hals_b = 5.6;            // Fußbreite im Schlitz (Schlitz 6,0)
 kopf_b = 10.8;           // Fußkopf unter den Lippen (Kopfraum 11,6)
 kopf_h = 1.4;
-rueck_z = -60;           // Rückplatte innen
+rueck_z = -60;           // Rückplatte innen (hinteres Ende der Nuten)
+front_z = 60;            // Frontplatte innen (vorderes Ende der Nuten)
 
 /* [Schlitten] */
 platte_d = 3;
 platte_x = [-41, 44];
 platte_z = [-59.5, 29];
 spiel = 0.2;
+
+/* [Lage des Schlittens / Abstandshalter] */
+// Abstand Rückplatte -> Hinterkante Schlitten. Die Platte unten ist für 0,5 mm gezeichnet;
+// größere Werte schieben Schlitten, Pi und Amp2 nach vorne (5 mm: alles geprüft, frei).
+abstand_hinten = 5;
+spiel_laenge = 0.3;      // Luft in Längsrichtung je Abstandshalter
+halter_b = 12;           // Breite der Deckplatte des Abstandshalters (liegt auf den Lippen)
 
 /* [Pi 5 (längs), wie in der Einbauprüfung] */
 // Pi-Löcher im Gehäuse: X = 18 - (3,5 | 52,5), Z = -58 + (3,5 | 61,5)
@@ -55,11 +69,15 @@ stuetze_schrauben_z = [-38, -14];   // M3 in den rechten Fuß (x = Nut-Mitte)
 
 $fn = 36;
 oben_y = lippe_y + platte_d;   // Oberkante Schlitten = Unterkante Alu-Platte
+verschub = abstand_hinten - (platte_z[0] - rueck_z);   // Verschiebung gegenüber der Zeichnung
+laenge_hinten = abstand_hinten - spiel_laenge;
+laenge_vorne = front_z - (platte_z[1] + verschub) - spiel_laenge;
+echo(str("Abstandshalter hinten ", laenge_hinten, " mm, vorne ", laenge_vorne, " mm (je 2 Stück)"));
 
-module fuss(x) {
+module fuss(x, z0 = platte_z[0], z1 = platte_z[1]) {
     // T-Fuß: Hals im Schlitz, Kopf unter den Lippen mit 45°-Schräge (druckbar ohne Stützen,
     // Spiel nach oben ca. 0,7 mm), Unterseite folgt der schrägen Nut
-    translate([0, 0, platte_z[0]]) linear_extrude(platte_z[1] - platte_z[0]) polygon([
+    translate([0, 0, z0]) linear_extrude(z1 - z0) polygon([
         [x - hals_b / 2, lippe_y + 0.01], [x + hals_b / 2, lippe_y + 0.01],
         [x + hals_b / 2, -61.0], [x + 4.6, -62.8], [x + 4.6, -63.4], [x + 3.0, -64.6],
         [x - 3.0, -64.6], [x - 4.6, -63.4], [x - 4.6, -62.8], [x - hals_b / 2, -61.0]]);
@@ -104,8 +122,31 @@ module stuetze() {
     }
 }
 
+// Abstandshalter zwischen z0 und z1 in der Nut bei x: T-Fuß + Deckplatte in Schlittenhöhe
+module abstandshalter(x, z0, z1) {
+    fuss(x, z0, z1);
+    translate([x - halter_b / 2, lippe_y, z0]) cube([halter_b, platte_d, z1 - z0]);
+}
+
+module abstandshalter_alle() {
+    for (x = nut_x) {
+        abstandshalter(x, rueck_z + spiel_laenge / 2, rueck_z + spiel_laenge / 2 + laenge_hinten);
+        abstandshalter(x, front_z - spiel_laenge / 2 - laenge_vorne, front_z - spiel_laenge / 2);
+    }
+}
+
 // Druckausrichtung: Schlitten mit der Oberseite aufs Bett (Füße nach oben),
 // Stütze mit der Amp2-Anlagefläche aufs Bett.
 if (teil == "schlitten") multmatrix([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, oben_y], [0, 0, 0, 1]]) schlitten();
 else if (teil == "stuetze") multmatrix([[0, 0, 1, 0], [0, 1, 0, 0], [-1, 0, 0, amp_rueck_x], [0, 0, 0, 1]]) stuetze();
-else { color("#e07b39") schlitten(); color("#3f6fb0") stuetze(); }
+else if (teil == "abstandshalter") {
+    // alle 4 mit der Deckplatte aufs Bett, nebeneinander
+    for (i = [0:1], j = [0:1]) translate([i * 16, j * (laenge_vorne + 4), 0])
+        multmatrix([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, oben_y], [0, 0, 0, 1]])
+            translate([-nut_x[0], 0, -(j == 0 ? rueck_z : front_z - laenge_vorne)])
+                abstandshalter(nut_x[0], j == 0 ? rueck_z : front_z - laenge_vorne, j == 0 ? rueck_z + laenge_hinten : front_z);
+}
+else {
+    translate([0, 0, verschub]) { color("#e07b39") schlitten(); color("#3f6fb0") stuetze(); }
+    color("#5aa469") abstandshalter_alle();
+}

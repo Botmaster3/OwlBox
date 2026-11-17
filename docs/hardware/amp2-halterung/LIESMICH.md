@@ -1,4 +1,4 @@
-# Schlitten und Amp2-Stütze (aktuell)
+# Schlitten, Amp2-Stütze und Abstandshalter (aktuell)
 
 Pi 5 (mit GeeekPi-Kühler und Alu-Platte), Nano HAT Hacker und der hochkant stehende Amp2
 sitzen als eine Einheit auf einem **Schlitten**, der in den beiden T-Nuten am Gehäuseboden
@@ -11,6 +11,7 @@ läuft und von hinten eingeschoben wird (Rückplatte vorher abnehmen).
 | `schlitten.scad` | Konstruktion beider Teile (Maße oben in der Datei) |
 | `schlitten.stl` | Teil 1, druckfertig ausgerichtet (Oberseite aufs Bett) |
 | `amp2-stuetze.stl` | Teil 2, druckfertig ausgerichtet (Amp2-Anlagefläche aufs Bett) |
+| `abstandshalter.stl` | Teil 3: 4 Abstandshalter für die Nuten (2 × hinten 4,7 mm, 2 × vorne 26,2 mm), Deckplatte aufs Bett |
 
 **Material/Druck:** PETG oder ASA, 4 Wände, 30–40 % Füllung, keine Stützen nötig.
 
@@ -25,6 +26,21 @@ läuft und von hinten eingeschoben wird (Rückplatte vorher abnehmen).
 
 **Passung der Füße:** Hals 5,6 mm im 6-mm-Schlitz, Kopf unter den Lippen mit 45°-Schräge.
 Klemmt es, `hals_b` / Kopfmaße in der `.scad` um 0,1–0,2 mm verkleinern.
+
+**Lage in Längsrichtung – Abstandshalter:** Die Nuten sind innen 120 mm lang (Rückplatte bis
+Frontplatte), der Schlitten 88,5 mm. Je Nut sitzt ein Abstandshalter hinter und einer vor dem
+Schlitten, beide mit demselben T-Profil wie die Füße und einer 3-mm-Deckplatte in Schlittenhöhe.
+So steht der Schlitten fest, ohne Schrauben im Gehäuse. Eingestellt ist ein Abstand von 5 mm
+zur Rückplatte; damit ist überall Luft (USB/LAN des Pi bis zum KY-040 ca. 14 mm, bis zu den
+Tastern ca. 8 mm, Amp2 bis zu den Lautsprecher-Magneten ca. 15 mm). Für eine andere Lage
+`abstand_hinten` in der `.scad` ändern; die Länge der vorderen Halter rechnet sich mit (Ausgabe
+im Konsolenfenster), dann `abstandshalter.stl` neu exportieren.
+
+Einbaureihenfolge von hinten: zuerst die beiden langen Halter bis an die Frontplatte schieben,
+dann den Schlitten mit Pi und Amp2, dann die beiden kurzen Halter, zuletzt die Rückplatte
+anschrauben. Die Rückplatte hält alles zusammen.
+
+![Abstandshalter in der Nut](schlitten-abstandshalter.png)
 
 **Einbaulage (aus der Einbauprüfung `gehaeuse-einbau.scad`):** Pi längs, GPIO-Kante nach
 rechts (Display-Seite), USB/LAN nach vorne; Amp2 hochkant hinten rechts, Bauteilseite zum
