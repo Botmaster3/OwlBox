@@ -9,7 +9,7 @@
 //   sitzt auf vier Distanzhülsen (Teil 4) über den Querstegen, darunter bleibt Luft. Verschraubung
 //   von unten mit Senkkopfschrauben M2,5 durch Steg, Hülse und Alu-Platte in die Messing-Abstandshalter.
 // Teil 2 „stuetze“: zwei Pfosten + Querstrebe, an denen der Amp2 (65 x 56) mit 4 x M2,5
-//   festgeschraubt wird, Fußflansch mit 2 x M3 auf den Schlitten (Einschmelzmuttern im Schlitten).
+//   in Einschmelzmuttern festgeschraubt wird, Fußflansch mit 2 x M3 auf den Schlitten (Einschmelzmuttern im Schlitten).
 //
 // Ausgabe: openscad -D 'teil="schlitten"' -o schlitten.stl schlitten.scad
 //          openscad -D 'teil="stuetze"'   -o amp2-stuetze.stl schlitten.scad
@@ -69,7 +69,12 @@ amp_loch_y = [-38.9, 10.1];
 amp_oben_y = 13.5;
 pfosten_d = 6;           // Dicke in X (hinter dem Amp2)
 pfosten_b = 6;           // Breite in Z
-langloch = 1.5;          // Spiel der Amp2-Löcher nach oben/unten
+langloch = 1.5;          // Spiel der Amp2-Löcher nach oben/unten (nur ohne Einschmelzmuttern)
+einschmelz = true;       // true: Einschmelzmuttern M2,5 in der Stütze, Amp2 mit Maschinenschrauben
+insert_d = 3.6;          // Bohrung für die Einschmelzmutter M2,5 (Herstellerangabe beachten, meist 3,5–4,0)
+insert_l = 4;            // Länge der Einschmelzmutter
+auge_d = 8;              // Verstärkung um die Mutter
+amp_hoehe_korr = 0;      // Korrektur der Lochhöhe nach der Anprobe (+ = höher)
 kern_m25 = 2.2;          // M2,5 selbstschneidend
 flansch_x0 = 24;         // Flansch reicht von hier bis zur Amp2-Rückseite
 flansch_d = 4;
@@ -83,7 +88,7 @@ verschub = abstand_hinten - (platte_z[0] - rueck_z);   // Verschiebung gegenübe
 laenge_hinten = abstand_hinten - spiel_laenge;
 laenge_vorne = front_z - (platte_z[1] + verschub) - spiel_laenge;
 amp_oben = amp_oben_y + luft;                          // Amp2 sitzt um die Hülsenhöhe höher
-amp_loecher_y = [for (y = amp_loch_y) y + luft];
+amp_loecher_y = [for (y = amp_loch_y) y + luft + amp_hoehe_korr];
 echo(str("Schrauben Alu-Platte: M2,5 Senkkopf ca. ", schraube_alt + platte_d + luft, " mm (statt ", schraube_alt, " mm)"));
 echo(str("Abstandshalter hinten ", laenge_hinten, " mm, vorne ", laenge_vorne, " mm (je 2 Stück)"));
 
@@ -132,12 +137,20 @@ module stuetze() {
             translate([amp_rueck_x - pfosten_d, amp_oben - 6, amp_loch_z[0] - pfosten_b / 2]) cube([pfosten_d, 6, amp_loch_z[1] - amp_loch_z[0] + pfosten_b]);
             // Fußflansch hinter dem Amp2 (bündig mit dessen Rückseite), liegt auf dem Schlitten
             translate([flansch_x0, oben_y, amp_loch_z[0] - pfosten_b / 2]) cube([amp_rueck_x - flansch_x0, flansch_d, amp_loch_z[1] - amp_loch_z[0] + pfosten_b]);
+            // Augen um die Einschmelzmuttern
+            if (einschmelz) for (z = amp_loch_z, y = amp_loecher_y)
+                translate([amp_rueck_x - pfosten_d, y, z]) rotate([0, 90, 0]) cylinder(d = auge_d, h = pfosten_d);
             for (z = amp_loch_z) hull() {
                 translate([amp_rueck_x - pfosten_d, oben_y, z - 2]) cube([pfosten_d, 14, 4]);
                 translate([flansch_x0, oben_y, z - 2]) cube([0.5, flansch_d, 4]);
             }
         }
-        for (z = amp_loch_z, y = amp_loecher_y) hull() for (dy = [-langloch, langloch])
+        if (einschmelz) for (z = amp_loch_z, y = amp_loecher_y) translate([amp_rueck_x + 0.01, y, z]) rotate([0, -90, 0]) {
+            cylinder(d = insert_d, h = insert_l + 0.6);              // Einschmelzmutter von der Amp2-Seite
+            cylinder(d = 2.7, h = pfosten_d + 1);                    // Durchgang für überstehende Schraube
+            cylinder(d1 = insert_d + 0.8, d2 = insert_d, h = 0.4);   // Fase zum Ansetzen
+        }
+        else for (z = amp_loch_z, y = amp_loecher_y) hull() for (dy = [-langloch, langloch])
             translate([amp_rueck_x + 1, y + dy, z]) rotate([0, -90, 0]) cylinder(d = kern_m25, h = pfosten_d + 2);
         for (z = stuetze_schrauben_z) translate([nut_x[1], oben_y - 1, z]) rotate([-90, 0, 0]) {
             cylinder(d = m3_durch, h = flansch_d + 2);

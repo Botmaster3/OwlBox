@@ -24,8 +24,12 @@ liegt nicht auf, sondern sitzt auf vier **Distanzhülsen** 6 mm über dem Rahmen
   und Alu-Platte in die Messing-Abstandshalter des Kühlers. Die Länge der Originalschrauben am
   eigenen Kit messen (`schraube_alt` in der `.scad`, die passende Länge steht im Konsolenfenster).
 - 2 × Einschmelzmutter M3 in den rechten Fuß des Schlittens (von oben), 2 × M3 × 8 für die Stütze.
-- 4 × M2,5 (selbstschneidend oder mit Mutter) für den Amp2 an der Stütze; die Löcher sind
-  Langlöcher (±1,5 mm), damit sich die Höhe ausgleicht.
+- 4 × **Einschmelzmutter M2,5** (Bohrung 3,6 mm, 4 mm lang) von der Amp2-Seite in die Augen der
+  Stütze, dazu 4 × M2,5 × 5 Zylinderkopf für den Amp2. **Vorher anprobieren:** Amp2 auf die
+  Winkelleiste stecken und prüfen, ob seine Löcher über den Bohrungen stehen. Weicht die Höhe ab,
+  `amp_hoehe_korr` in der `.scad` anpassen (+ = höher) und die Stütze neu drucken, dann erst die
+  Muttern einschmelzen. Mit `einschmelz = false` gibt es wieder Langlöcher für selbstschneidende
+  Schrauben.
 
 **Passung der Füße:** Hals 5,6 mm im 6-mm-Schlitz, Kopf unter den Lippen mit 45°-Schräge.
 Klemmt es, `hals_b` / Kopfmaße in der `.scad` um 0,1–0,2 mm verkleinern.
