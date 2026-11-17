@@ -63,7 +63,7 @@ module lsp() {
 z_edge = -22;
 module scene() {
     for(i=[0:5]) if(show[i]) color(cols[i], i<=2 ? alpha : 1) import(str("teil",i,".stl"));
-    for (x=[-38,38]) translate([x,26,60]) lsp();
+    for (x=[-37,37]) translate([x,25,70.5]) lsp();   // in der Tasche der Frontplatte, an den Augenring geschraubt
     display();
     power();
     rfid();
