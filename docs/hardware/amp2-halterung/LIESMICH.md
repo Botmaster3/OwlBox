@@ -29,8 +29,10 @@ liegt nicht auf, sondern sitzt auf vier **Distanzhülsen** 6 mm über dem Rahmen
   sitzt in einer 2,8 mm tiefen Senkung (Ø 5 mm) ganz im Rahmen und schleift nicht auf den Schienen.
   Die Länge der Originalschrauben am eigenen Kit messen (`schraube_alt` in der `.scad`, die passende
   Länge steht im Konsolenfenster).
-- 2 × Einschmelzmutter M3 (höchstens 5 mm lang) von oben in die beiden Querstege rechts neben dem Pi,
-  2 × M3 × 8 für den Fuß der Amp2-Stütze.
+- 2 × **M3 × 8 Zylinderkopf** für die Amp2-Stütze: von unten durch die beiden Querstege (Kopf in einer
+  3,2 mm tiefen Senkung versenkt, wie beim Pi) in den 6 mm starken Fuß der Stütze. Der Fuß hat 2,5-mm-
+  Kernlöcher, die Schrauben schneiden ihr Gewinde selbst. Mit `stuetze_befestigung = "einschmelz"`
+  gibt es stattdessen Bohrungen für Einschmelzmuttern M3 im Fuß.
 - 4 × M2,5 × 6 Zylinderkopf (normale Maschinenschrauben) für den Amp2. Die Pfosten haben
   Kernlöcher (2,2 mm), die Schrauben schneiden ihr Gewinde beim ersten Eindrehen selbst – langsam
   eindrehen, nicht überdrehen. **Vorher anprobieren:** Amp2 auf die Winkelleiste stecken und prüfen,

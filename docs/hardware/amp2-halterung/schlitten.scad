@@ -11,7 +11,7 @@
 //   von unten mit Zylinderkopfschrauben M2,5 (Kopf versenkt) durch Steg, Hülse und Alu-Platte in die
 //   Messing-Abstandshalter des Kühlers.
 // Teil 2 „stuetze“: zwei Pfosten + Querstrebe, an denen der Amp2 (65 x 56) mit 4 x M2,5
-//   festgeschraubt wird (normale Schrauben schneiden ihr Gewinde selbst, wahlweise Einschmelzmuttern), Fußflansch mit 2 x M3 auf den Schlitten (Einschmelzmuttern im Schlitten).
+//   festgeschraubt wird (normale Schrauben schneiden ihr Gewinde selbst, wahlweise Einschmelzmuttern), Fuß mit 2 x M3 von unten durch die Querstege des Rahmens verschraubt (Gewinde selbstschneidend im Fuß).
 //
 // Ausgabe: openscad -D 'teil="schlitten"' -o schlitten.stl schlitten.scad
 //          openscad -D 'teil="stuetze"'   -o amp2-stuetze.stl schlitten.scad
@@ -84,10 +84,15 @@ auge_d = 8;              // Verstärkung um die Mutter
 amp_hoehe_korr = 0;      // Korrektur der Lochhöhe nach der Anprobe (+ = höher)
 kern_m25 = 2.2;          // M2,5 selbstschneidend
 flansch_x0 = 24 + pi_versatz;      // Flansch reicht von hier bis zur Amp2-Rückseite
-flansch_d = 4;
-m3_insert = 4.0;         // Bohrung für Einschmelzmutter M3 (Durchmesser je nach Mutter)
+flansch_d = 6;           // Fuß der Stütze (Gewinde der M3-Schrauben von unten)
+m3_insert = 4.0;         // Bohrung für Einschmelzmutter M3 (nur bei stuetze_befestigung = "einschmelz")
+stuetze_befestigung = "schneiden"; // "schneiden": M3 schneidet sein Gewinde selbst im Fuß der Stütze,
+                                    // "einschmelz": Einschmelzmuttern M3 von unten in den Fuß
+m3_kern = 2.5;           // Kernloch M3 zum Selbstschneiden
+m3_kopf_d = 6.2;         // Senkung für Zylinderkopf M3 (Kopf 5,5 x 3) von unten im Quersteg
+m3_kopf_h = 3.2;
 m3_durch = 3.4;
-stuetze_x = 15 + pi_versatz;       // M3-Schrauben der Stütze in die Querstege
+stuetze_x = (24 + 38.5) / 2 + pi_versatz; // M3-Schrauben von unten durch die Querstege in den Fuß der Stütze
 stuetze_schrauben_z = [-54.5, 3.5]; // = Lage der Querstege
 
 $fn = 36;
@@ -99,6 +104,7 @@ hub = luft + platte_d - 3;                             // Pi und Amp2 sitzen so 
 amp_oben = amp_oben_y + hub;
 amp_loecher_y = [for (y = amp_loch_y) y + hub + amp_hoehe_korr];
 echo(str("Schrauben Alu-Platte: M2,5 Zylinderkopf ca. ", schraube_alt + platte_d - zk_h + luft, " mm (Originalschraube ", schraube_alt, " mm), Pi/Amp2 ", hub, " mm höher als ursprünglich"));
+echo(str("Amp2-Stütze: 2 x M3 x 8 Zylinderkopf von unten (", platte_d - m3_kopf_h, " mm Steg + ", flansch_d - 1, " mm Gewinde im Fuß)"));
 echo(str("Schlitten mit angeformten Abstandshaltern: ", front_z - rueck_z - 2 * spiel_laenge, " mm lang"));
 
 module fuss(x, z0 = platte_z[0], z1 = platte_z[1]) {
@@ -131,8 +137,11 @@ module schlitten() {
         for (x = pi_loch_x, z = pi_loch_z) translate([x, -66, z]) rotate([-90, 0, 0]) cylinder(d = schraube_pi, h = 20);
         // Senkung von unten für den Zylinderkopf (Kopf liegt ganz im Rahmen, schleift nicht auf den Schienen)
         for (x = pi_loch_x, z = pi_loch_z) translate([x, lippe_y - 0.01, z]) rotate([-90, 0, 0]) cylinder(d = zk_d, h = zk_h);
-        // Einschmelzmuttern M3 von oben in die Querstege (für die Amp2-Stütze)
-        for (z = stuetze_schrauben_z) translate([stuetze_x, lippe_y - 1, z]) rotate([-90, 0, 0]) cylinder(d = m3_insert, h = platte_d + 2);
+        // Amp2-Stütze: M3 von unten durch den Quersteg, Kopf versenkt
+        for (z = stuetze_schrauben_z) translate([stuetze_x, lippe_y - 1, z]) rotate([-90, 0, 0]) {
+            cylinder(d = m3_durch, h = platte_d + 2);
+            translate([0, 0, 1 - 0.01]) cylinder(d = m3_kopf_d, h = m3_kopf_h);
+        }
         translate([-6, oben_y - 0.6, platte_z[1] - steg_b / 2]) rotate([-90, 0, 0]) linear_extrude(1) text("vorne", size = 5, halign = "center", valign = "center");
     }
 }
@@ -167,10 +176,9 @@ module stuetze() {
         }
         else for (z = amp_loch_z, y = amp_loecher_y) hull() for (dy = [-langloch, langloch])
             translate([amp_rueck_x + 1, y + dy, z]) rotate([0, -90, 0]) cylinder(d = kern_m25, h = pfosten_d + 2);
-        for (z = stuetze_schrauben_z) translate([stuetze_x, oben_y - 1, z]) rotate([-90, 0, 0]) {
-            cylinder(d = m3_durch, h = flansch_d + 2);
-            translate([0, 0, flansch_d + 1]) cylinder(d = 6, h = 20);   // Platz für den Schraubenkopf
-        }
+        // Gewinde für die M3-Schrauben, die von unten durch den Rahmen kommen
+        for (z = stuetze_schrauben_z) translate([stuetze_x, oben_y - 0.01, z]) rotate([-90, 0, 0])
+            cylinder(d = stuetze_befestigung == "einschmelz" ? m3_insert : m3_kern, h = flansch_d - 1);
     }
 }
 
