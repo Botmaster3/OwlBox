@@ -5,7 +5,8 @@
 //
 // Teil 1 „schlitten“: offener Rahmen, der mit zwei T-Füßen in den Bodennuten läuft (Nut-Mitten
 //   x = -28,7 / +28,3; Schlitz 6 mm, Kopfraum 11,6 mm): zwei Längsholme über den Nuten und drei
-//   Querstege. Die Alu-Platte des GeeekPi-Kühlers mit dem Pi 5 (Pi längs, GPIO-Kante nach rechts)
+//   Querstege. Holme und Füße laufen über die ganze Nut von der Rückwand bis zur Frontplatte
+//   (die früheren Abstandshalter sind angeformt), so steht der Schlitten ohne Zusatzteile fest. Die Alu-Platte des GeeekPi-Kühlers mit dem Pi 5 (Pi längs, GPIO-Kante nach rechts)
 //   sitzt auf vier Distanzhülsen (Teil 4) über den Querstegen, darunter bleibt Luft. Verschraubung
 //   von unten mit Zylinderkopfschrauben M2,5 (Kopf versenkt) durch Steg, Hülse und Alu-Platte in die
 //   Messing-Abstandshalter des Kühlers.
@@ -14,16 +15,13 @@
 //
 // Ausgabe: openscad -D 'teil="schlitten"' -o schlitten.stl schlitten.scad
 //          openscad -D 'teil="stuetze"'   -o amp2-stuetze.stl schlitten.scad
-//          openscad -D 'teil="abstandshalter"' -o abstandshalter.stl schlitten.scad
 //          openscad -D 'teil="huelsen"'        -o distanzhuelsen.stl schlitten.scad
 //          teil="alles" zeigt alles in Einbaulage.
 //
-// Teil 3 „abstandshalter“: je Nut ein Stück hinter und eins vor dem Schlitten (4 Stück),
-//   gleiches T-Profil wie die Füße. Sie füllen die Nut zwischen Rückplatte, Schlitten und
-//   Frontplatte, damit der Schlitten in Längsrichtung fest sitzt. Mit abstand_hinten wird die
-//   Lage eingestellt; die Länge vorne ergibt sich daraus.
+// Mit abstand_hinten wird die Lage des Pi in Längsrichtung eingestellt; Holme und Füße reichen
+//   immer über die ganze Nut (früher getrennte Abstandshalter, jetzt angeformt).
 
-teil = "alles";          // "schlitten" | "stuetze" | "alles"
+teil = "alles";          // "schlitten" | "stuetze" | "huelsen" | "alles"
 
 /* [Gehäuse / Schienen] */
 nut_x = [-28.7, 28.3];   // Mitten der Bodennuten
@@ -37,7 +35,9 @@ front_z = 60;            // Frontplatte innen (vorderes Ende der Nuten)
 
 /* [Schlitten] */
 platte_d = 5.5;          // Stärke von Holmen und Querstegen (Platz für den versenkten Zylinderkopf)
-platte_x = [-41, 44];
+pi_versatz = -21;        // Pi und Amp2 nach links, weg vom Display (Platz für den 40-pol. Stecker,
+                         // Einbaubuchse wieder unten rechts von vorn / unten links von hinten)
+platte_x = [-41 + pi_versatz, 44];
 platte_z = [-59.5, 29];
 spiel = 0.2;
 
@@ -52,13 +52,13 @@ halter_b = 12;           // Breite der Deckplatte des Abstandshalters (liegt auf
 luft = 6;                // Höhe der Distanzhülsen = Luft zwischen Rahmen und Alu-Kühlkörper
 steg_b = 10;             // Breite der Querstege
 holm_b = 10;             // Breite des linken Längsholms
-holm_rechts = [22, 39];  // rechter Holm (breiter, trägt den Fuß der Amp2-Stütze)
+holm_rechts = [23.3, 33.3]; // rechter Holm über der rechten Nut
 huelse_d = 7;            // Außendurchmesser der Distanzhülsen
 schraube_alt = 10;       // Länge der GeeekPi-Schrauben unter der Alu-Platte (am eigenen Kit messen)
 
 /* [Pi 5 (längs), wie in der Einbauprüfung] */
 // Pi-Löcher im Gehäuse: X = 18 - (3,5 | 52,5), Z = -58 + (3,5 | 61,5)
-pi_loch_x = [14.5, -34.5];
+pi_loch_x = [14.5 + pi_versatz, -34.5 + pi_versatz];
 pi_loch_z = [-54.5, 3.5];
 schraube_pi = 2.8;       // Durchgang M2,5
 senk_d = 5.2;            // Senkkopf M2,5 (nicht mehr benutzt)
@@ -66,7 +66,7 @@ zk_d = 5.0;              // Senkung für Zylinderkopf M2,5 (ISO 4762: Kopf 4,5 x
 zk_h = 2.8;              // Tiefe der Senkung von unten
 
 /* [Amp2-Stütze] */
-amp_rueck_x = 38.5;      // Rückseite der Amp2-Platine
+amp_rueck_x = 38.5 + pi_versatz;   // Rückseite der Amp2-Platine
 amp_loch_z = [-54.5, 3.5];
 amp_loch_y = [-38.9, 10.1];
 amp_oben_y = 13.5;
@@ -83,11 +83,12 @@ insert_l = 4;            // Länge der Einschmelzmutter
 auge_d = 8;              // Verstärkung um die Mutter
 amp_hoehe_korr = 0;      // Korrektur der Lochhöhe nach der Anprobe (+ = höher)
 kern_m25 = 2.2;          // M2,5 selbstschneidend
-flansch_x0 = 24;         // Flansch reicht von hier bis zur Amp2-Rückseite
+flansch_x0 = 24 + pi_versatz;      // Flansch reicht von hier bis zur Amp2-Rückseite
 flansch_d = 4;
 m3_insert = 4.0;         // Bohrung für Einschmelzmutter M3 (Durchmesser je nach Mutter)
 m3_durch = 3.4;
-stuetze_schrauben_z = [-38, -14];   // M3 in den rechten Fuß (x = Nut-Mitte)
+stuetze_x = 15 + pi_versatz;       // M3-Schrauben der Stütze in die Querstege
+stuetze_schrauben_z = [-54.5, 3.5]; // = Lage der Querstege
 
 $fn = 36;
 oben_y = lippe_y + platte_d;   // Oberkante Schlitten = Unterkante Alu-Platte
@@ -98,7 +99,7 @@ hub = luft + platte_d - 3;                             // Pi und Amp2 sitzen so 
 amp_oben = amp_oben_y + hub;
 amp_loecher_y = [for (y = amp_loch_y) y + hub + amp_hoehe_korr];
 echo(str("Schrauben Alu-Platte: M2,5 Zylinderkopf ca. ", schraube_alt + platte_d - zk_h + luft, " mm (Originalschraube ", schraube_alt, " mm), Pi/Amp2 ", hub, " mm höher als ursprünglich"));
-echo(str("Abstandshalter hinten ", laenge_hinten, " mm, vorne ", laenge_vorne, " mm (je 2 Stück)"));
+echo(str("Schlitten mit angeformten Abstandshaltern: ", front_z - rueck_z - 2 * spiel_laenge, " mm lang"));
 
 module fuss(x, z0 = platte_z[0], z1 = platte_z[1]) {
     // T-Fuß: Hals im Schlitz, Kopf unter den Lippen mit 45°-Schräge (druckbar ohne Stützen,
@@ -110,26 +111,28 @@ module fuss(x, z0 = platte_z[0], z1 = platte_z[1]) {
 }
 
 module schlitten() {
-    L = platte_z[1] - platte_z[0];
+    // Holme und Füße laufen über die ganze Nut (Abstandshalter angeformt): Rückwand bis Frontplatte
+    zh0 = rueck_z + spiel_laenge - verschub;
+    zh1 = front_z - spiel_laenge - verschub;
     holm_l = nut_x[0] - holm_b / 2;
     difference() {
         union() {
-            // Längsholme über den Nuten
-            translate([holm_l, lippe_y, platte_z[0]]) cube([holm_b, platte_d, L]);
-            translate([holm_rechts[0], lippe_y, platte_z[0]]) cube([holm_rechts[1] - holm_rechts[0], platte_d, L]);
-            for (x = nut_x) fuss(x);
+            // Längsholme über den Nuten, volle Nutlänge
+            translate([holm_l, lippe_y, zh0]) cube([holm_b, platte_d, zh1 - zh0]);
+            translate([holm_rechts[0], lippe_y, zh0]) cube([holm_rechts[1] - holm_rechts[0], platte_d, zh1 - zh0]);
+            for (x = nut_x) fuss(x, zh0, zh1);
             // Querstege unter den Pi-Löchern und vorne
             for (z = pi_loch_z) translate([platte_x[0], lippe_y, z - steg_b / 2]) cube([holm_rechts[1] - platte_x[0], platte_d, steg_b]);
             translate([holm_l, lippe_y, platte_z[1] - steg_b]) cube([holm_rechts[1] - holm_l, platte_d, steg_b]);
             // Augen um die Pi-Löcher
             for (x = pi_loch_x, z = pi_loch_z) translate([x, lippe_y, z]) rotate([-90, 0, 0]) cylinder(d = huelse_d + 3, h = platte_d);
         }
-        // Pi-Löcher mit Senkung von unten
+        // Pi-Löcher
         for (x = pi_loch_x, z = pi_loch_z) translate([x, -66, z]) rotate([-90, 0, 0]) cylinder(d = schraube_pi, h = 20);
         // Senkung von unten für den Zylinderkopf (Kopf liegt ganz im Rahmen, schleift nicht auf den Schienen)
         for (x = pi_loch_x, z = pi_loch_z) translate([x, lippe_y - 0.01, z]) rotate([-90, 0, 0]) cylinder(d = zk_d, h = zk_h);
-        // Einschmelzmuttern M3 von oben in den rechten Fuß (für die Amp2-Stütze)
-        for (z = stuetze_schrauben_z) translate([nut_x[1], oben_y - 6, z]) rotate([-90, 0, 0]) cylinder(d = m3_insert, h = 10);
+        // Einschmelzmuttern M3 von oben in die Querstege (für die Amp2-Stütze)
+        for (z = stuetze_schrauben_z) translate([stuetze_x, lippe_y - 1, z]) rotate([-90, 0, 0]) cylinder(d = m3_insert, h = platte_d + 2);
         translate([-6, oben_y - 0.6, platte_z[1] - steg_b / 2]) rotate([-90, 0, 0]) linear_extrude(1) text("vorne", size = 5, halign = "center", valign = "center");
     }
 }
@@ -164,7 +167,7 @@ module stuetze() {
         }
         else for (z = amp_loch_z, y = amp_loecher_y) hull() for (dy = [-langloch, langloch])
             translate([amp_rueck_x + 1, y + dy, z]) rotate([0, -90, 0]) cylinder(d = kern_m25, h = pfosten_d + 2);
-        for (z = stuetze_schrauben_z) translate([nut_x[1], oben_y - 1, z]) rotate([-90, 0, 0]) {
+        for (z = stuetze_schrauben_z) translate([stuetze_x, oben_y - 1, z]) rotate([-90, 0, 0]) {
             cylinder(d = m3_durch, h = flansch_d + 2);
             translate([0, 0, flansch_d + 1]) cylinder(d = 6, h = 20);   // Platz für den Schraubenkopf
         }
@@ -189,14 +192,6 @@ module abstandshalter_alle() {
 if (teil == "schlitten") multmatrix([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, oben_y], [0, 0, 0, 1]]) schlitten();
 else if (teil == "stuetze") multmatrix([[0, 0, 1, 0], [0, 1, 0, 0], [-1, 0, 0, amp_rueck_x], [0, 0, 0, 1]]) stuetze();
 else if (teil == "huelsen") { for (i = [0:3]) translate([i * (huelse_d + 4), 0, 0]) huelse(); }
-else if (teil == "abstandshalter") {
-    // alle 4 mit der Deckplatte aufs Bett, nebeneinander
-    for (i = [0:1], j = [0:1]) translate([i * 16, j * (laenge_vorne + 4), 0])
-        multmatrix([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, oben_y], [0, 0, 0, 1]])
-            translate([-nut_x[0], 0, -(j == 0 ? rueck_z : front_z - laenge_vorne)])
-                abstandshalter(nut_x[0], j == 0 ? rueck_z : front_z - laenge_vorne, j == 0 ? rueck_z + laenge_hinten : front_z);
-}
 else {
     translate([0, 0, verschub]) { color("#e07b39") schlitten(); color("#3f6fb0") stuetze(); color("#c9c9c9") huelsen_einbau(); }
-    color("#5aa469") abstandshalter_alle();
 }

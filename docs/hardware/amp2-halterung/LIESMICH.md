@@ -1,9 +1,14 @@
-# Schlitten-Rahmen, Amp2-Stütze und Abstandshalter (aktuell)
+# Schlitten-Rahmen und Amp2-Stütze (aktuell)
 
 Pi 5 (mit GeeekPi-Kühler und Alu-Platte), Nano HAT Hacker und der hochkant stehende Amp2
 sitzen als eine Einheit auf einem **Schlitten**, der in den beiden T-Nuten am Gehäuseboden
 läuft und von hinten eingeschoben wird (Rückplatte vorher abnehmen). Der Schlitten ist ein
-offener **Rahmen** (zwei Längsholme über den Nuten, drei Querstege, 5,5 mm stark). Die Alu-Platte des Kühlers
+offener **Rahmen** (zwei Längsholme über den Nuten, drei Querstege, 5,5 mm stark). Holme und Füße
+reichen über die ganze Nut von der Rückwand bis zur Frontplatte (119,4 mm), die früheren
+Abstandshalter sind angeformt – ein Bauteil, der Schlitten steht ohne Zusatzteile fest.
+Pi und Amp2 sitzen 21 mm links der ursprünglichen Lage, weg vom Display: vor dem 40-pol.
+DuPont-Stecker am Amp2 sind so ca. 28 mm Platz bis zur Display-Rückseite, und die Netzteilbuchse
+kann wieder **unten** in der Rückwand sitzen (von hinten gesehen links), mit ca. 6 mm Luft zum Stecker. Die Alu-Platte des Kühlers
 liegt nicht auf, sondern sitzt auf vier **Distanzhülsen** 6 mm über dem Rahmen, darunter ist Luft.
 
 ![Schlitten und Stütze](schlitten-vorschau.png)
@@ -14,7 +19,6 @@ liegt nicht auf, sondern sitzt auf vier **Distanzhülsen** 6 mm über dem Rahmen
 | `schlitten.stl` | Teil 1: Rahmen, druckfertig ausgerichtet (Oberseite aufs Bett) |
 | `amp2-stuetze.stl` | Teil 2, druckfertig ausgerichtet (Amp2-Anlagefläche aufs Bett) |
 | `distanzhuelsen.stl` | Teil 4: 4 Distanzhülsen Ø 7 × 6 mm zwischen Rahmen und Alu-Platte |
-| `abstandshalter.stl` | Teil 3: 4 Abstandshalter für die Nuten (2 × hinten 4,7 mm, 2 × vorne 26,2 mm), Deckplatte aufs Bett |
 
 **Material/Druck:** PETG oder ASA, 4 Wände, 30–40 % Füllung, keine Stützen nötig.
 
@@ -25,7 +29,8 @@ liegt nicht auf, sondern sitzt auf vier **Distanzhülsen** 6 mm über dem Rahmen
   sitzt in einer 2,8 mm tiefen Senkung (Ø 5 mm) ganz im Rahmen und schleift nicht auf den Schienen.
   Die Länge der Originalschrauben am eigenen Kit messen (`schraube_alt` in der `.scad`, die passende
   Länge steht im Konsolenfenster).
-- 2 × Einschmelzmutter M3 in den rechten Fuß des Schlittens (von oben), 2 × M3 × 8 für die Stütze.
+- 2 × Einschmelzmutter M3 (höchstens 5 mm lang) von oben in die beiden Querstege rechts neben dem Pi,
+  2 × M3 × 8 für den Fuß der Amp2-Stütze.
 - 4 × M2,5 × 6 Zylinderkopf (normale Maschinenschrauben) für den Amp2. Die Pfosten haben
   Kernlöcher (2,2 mm), die Schrauben schneiden ihr Gewinde beim ersten Eindrehen selbst – langsam
   eindrehen, nicht überdrehen. **Vorher anprobieren:** Amp2 auf die Winkelleiste stecken und prüfen,
@@ -37,27 +42,21 @@ liegt nicht auf, sondern sitzt auf vier **Distanzhülsen** 6 mm über dem Rahmen
 **Passung der Füße:** Hals 5,6 mm im 6-mm-Schlitz, Kopf unter den Lippen mit 45°-Schräge.
 Klemmt es, `hals_b` / Kopfmaße in der `.scad` um 0,1–0,2 mm verkleinern.
 
-**Lage in Längsrichtung – Abstandshalter:** Die Nuten sind innen 120 mm lang (Rückplatte bis
-Frontplatte), der Schlitten 88,5 mm. Je Nut sitzt ein Abstandshalter hinter und einer vor dem
-Schlitten, beide mit demselben T-Profil wie die Füße und einer 3-mm-Deckplatte in Schlittenhöhe.
-So steht der Schlitten fest, ohne Schrauben im Gehäuse. Eingestellt ist ein Abstand von 5 mm
-zur Rückplatte; damit ist überall Luft (USB/LAN des Pi bis zum KY-040 ca. 14 mm, bis zu den
-Tastern ca. 8 mm, Amp2 bis zu den Lautsprecher-Magneten ca. 15 mm). Für eine andere Lage
-`abstand_hinten` in der `.scad` ändern; die Länge der vorderen Halter rechnet sich mit (Ausgabe
-im Konsolenfenster), dann `abstandshalter.stl` neu exportieren.
+**Lage in Längsrichtung:** Die Nuten sind innen 120 mm lang (Rückwand bis Frontplatte). Holme und
+Füße des Schlittens laufen über diese ganze Länge (je 0,3 mm Luft), die Querstege mit dem Pi sitzen
+5 mm vor der Rückwand. Für eine andere Lage `abstand_hinten` in der `.scad` ändern.
 
-Einbaureihenfolge von hinten: zuerst die beiden langen Halter bis an die Frontplatte schieben,
-dann den Schlitten mit Pi und Amp2, dann die beiden kurzen Halter, zuletzt die Rückplatte
-anschrauben. Die Rückplatte hält alles zusammen.
+Einbau: Schlitten mit Pi und Amp2 von hinten bis an die Frontplatte schieben, dann die Rückwand
+anschrauben. Die Rückwand hält den Schlitten.
 
-![Abstandshalter in der Nut](schlitten-abstandshalter.png)
+![Schlitten in der Nut](schlitten-abstandshalter.png)
 
 **Einbaulage (aus der Einbauprüfung `gehaeuse-einbau.scad`):** Pi längs, GPIO-Kante nach
-rechts (Display-Seite), USB/LAN nach vorne; Amp2 hochkant hinten rechts, Bauteilseite zum
+rechts (Display-Seite), 21 mm nach links versetzt, USB/LAN nach vorne; Amp2 hochkant hinten rechts, Bauteilseite zum
 Display. Netzteil über die Einbaubuchse in der Rückwand und den Winkelstecker auf der
-Hohlbuchse des Amp2. Die Rückwand (aus `owlbox_bambustudio2.3mf`) wird so angeschraubt, dass
-die Buchse **oben** sitzt (von hinten gesehen rechts oben). Unten säße sie direkt hinter dem
-DuPont-Stecker am Amp2.
+Hohlbuchse des Amp2. Die Rückwand (aus `owlbox_bambustudio2.3mf`) sitzt mit der Buchse **unten**
+(von hinten gesehen links, von vorn rechts unten); das Kabel läuft rechts neben dem Amp2 hoch zum
+Winkelstecker, dessen Abgang zur Display-Seite zeigt.
 
 ---
 
