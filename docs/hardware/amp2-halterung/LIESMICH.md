@@ -1,25 +1,28 @@
-# Schlitten, Amp2-Stütze und Abstandshalter (aktuell)
+# Schlitten-Rahmen, Amp2-Stütze und Abstandshalter (aktuell)
 
 Pi 5 (mit GeeekPi-Kühler und Alu-Platte), Nano HAT Hacker und der hochkant stehende Amp2
 sitzen als eine Einheit auf einem **Schlitten**, der in den beiden T-Nuten am Gehäuseboden
-läuft und von hinten eingeschoben wird (Rückplatte vorher abnehmen).
+läuft und von hinten eingeschoben wird (Rückplatte vorher abnehmen). Der Schlitten ist ein
+offener **Rahmen** (zwei Längsholme über den Nuten, drei Querstege). Die Alu-Platte des Kühlers
+liegt nicht auf, sondern sitzt auf vier **Distanzhülsen** 6 mm über dem Rahmen, darunter ist Luft.
 
 ![Schlitten und Stütze](schlitten-vorschau.png)
 
 | Datei | Inhalt |
 |---|---|
-| `schlitten.scad` | Konstruktion beider Teile (Maße oben in der Datei) |
-| `schlitten.stl` | Teil 1, druckfertig ausgerichtet (Oberseite aufs Bett) |
+| `schlitten.scad` | Konstruktion aller Teile (Maße oben in der Datei) |
+| `schlitten.stl` | Teil 1: Rahmen, druckfertig ausgerichtet (Oberseite aufs Bett) |
 | `amp2-stuetze.stl` | Teil 2, druckfertig ausgerichtet (Amp2-Anlagefläche aufs Bett) |
+| `distanzhuelsen.stl` | Teil 4: 4 Distanzhülsen Ø 7 × 6 mm zwischen Rahmen und Alu-Platte |
 | `abstandshalter.stl` | Teil 3: 4 Abstandshalter für die Nuten (2 × hinten 4,7 mm, 2 × vorne 26,2 mm), Deckplatte aufs Bett |
 
 **Material/Druck:** PETG oder ASA, 4 Wände, 30–40 % Füllung, keine Stützen nötig.
 
 **Schrauben/Teile:**
-- 4 × M2,5 Senkkopf (Länge: Schlitten 3 mm + Alu-Platte + Gewinde im Abstandshalter) – von
-  unten durch Schlitten und Alu-Platte in die Messing-Abstandshalter des Kühlers.
-  Falls die Alu-Platte anders verschraubt wird: Löcher bleiben, Platte nur auflegen und mit
-  Kabelbinder/Klebepad sichern.
+- 4 × M2,5 Senkkopf, **9 mm länger als die GeeekPi-Schrauben unter der Alu-Platte** (Rahmen 3 mm +
+  Hülse 6 mm; bei 10-mm-Originalschrauben also M2,5 × 20) – von unten durch Rahmen, Distanzhülse
+  und Alu-Platte in die Messing-Abstandshalter des Kühlers. Die Länge der Originalschrauben am
+  eigenen Kit messen (`schraube_alt` in der `.scad`, die passende Länge steht im Konsolenfenster).
 - 2 × Einschmelzmutter M3 in den rechten Fuß des Schlittens (von oben), 2 × M3 × 8 für die Stütze.
 - 4 × M2,5 (selbstschneidend oder mit Mutter) für den Amp2 an der Stütze; die Löcher sind
   Langlöcher (±1,5 mm), damit sich die Höhe ausgleicht.

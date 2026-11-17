@@ -7,7 +7,7 @@
 //
 // Quellen der Maße: Pi 5 / HAT-Norm (Platine 85x56, Löcher 58x49, Header-Mitte
 // 3,5 mm vom Rand); Kühler laut Herstellerfoto (Lüfter 50x50x11, Lamellen
-// 54x50x20, Gesamthöhe 49 -> Lamellen-Unterkante ca. 16 mm über der Platine);
+// 54x50x23,5, 49 mm ab Unterseite Kupferblock laut Herstellerzeichnung -> Lamellen-Unterkante ca. 16 mm über der Platine);
 // Stecker nach Norm (Raster 2,54, Buchse 8,5 hoch, Stifte 6 mm).
 // Geschätzt: Lage des Kühlers in X/Y, Bauteile auf dem Amp2.
 
@@ -20,7 +20,7 @@ p = 2.54;
 hx = 8.37;                // X von Pin 1/2 (Mitte)
 row_even = -2.23;         // Y der Reihe mit Pin 2,4,6 … (am Rand)
 row_odd = -4.77;          // Y der Reihe mit Pin 1,3,5 …
-fin_bottom = 26;          // Unterkante Lamellen über der Pi-Platine (Gesamthöhe Kühler über der Alu-Platte 60 mm laut GeeekPi)
+fin_bottom = 16;          // Unterkante Lamellen über der Pi-Platine (Herstellerzeichnung: 49 mm ab Kühlerboden, gesamt 60 mm ab Alu-Platte)
 
 module P(c) {
     if (cut_x >= 0) intersection() { color(c) children(); color(c) translate([cut_x - 0.5, -300, -300]) cube([1, 600, 600]); }
@@ -39,19 +39,29 @@ P("#222") box([hx - 1.27, -6.04, 0], [20 * p, 5.08, 2.5]);            // Header-
 P("gold") for (i = [0:19], y = [row_even, row_odd]) box([hx + i * p - 0.32, y - 0.32, 0], [0.64, 0.64, 8.5]);
 P("#eee") box([60, -12, 0], [6, 4, 4]);                               // Lüfterstecker
 
-// ---------- Kühler ----------
+// ---------- Kühler: GeeekPi Low-Profile Plus (nach Herstellerzeichnung) ----------
+// Kupferblock auf dem SoC (Wärmeleitpad 1,5 mm), 4 Heatpipes laufen im Block Richtung GPIO-freies Ende,
+// biegen als U nach oben und laufen durch das Lamellenpaket zurück bis zu den Kappen über den USB-Buchsen.
+// Höhen: Block ca. 9,7, Luft ca. 3,8, Lamellen ca. 23,5, Lüfter 11 -> 49 mm ab Unterseite Block.
+// Lamellen 50 (entlang des Pi) x 54 (quer), Lüfter 50 x 50 obenauf. Gesamt ca. 60 mm ab Unterseite Alu-Platte.
 if (show_cooler) {
-    P("#b87333") box([20, -38, 0], [17, 17, 3.5]);                    // Kupferblock auf der CPU
-    P("#b87333") for (i = [0:3]) translate([22 + i * 4.3, -29.5, 3.5]) cylinder(d = 4, h = fin_bottom + 8);  // Heatpipes
-    P("#d6d9dc") box([4, -51, fin_bottom], [54, 50, 20]);             // Lamellenpaket
-    P("#9aa0a6") for (i = [0:26]) box([4 + i * 2, -51, fin_bottom], [0.3, 50, 20]);
-    P("#26282b") box([6, -51, fin_bottom + 20], [50, 50, 11]);        // Lüfter
-    P("#3a3d41") translate([31, -26, fin_bottom + 31]) cylinder(d = 22, h = 0.5);
-    // Drahtklammern links und rechts, von der Lüfteroberseite bis unter die Lamellen
-    P("#c0c4c8") for (x = [3, 59], y = [-47, -5]) {
-        box([x, y, fin_bottom - 1], [1, 1, 33]);
-        box([x, y, fin_bottom + 31], [ (x < 10 ? 4 : -3), 1, 1]);
-        box([x, y, fin_bottom - 1], [ (x < 10 ? 3 : -2), 1, 1]);
+    kb_z = 2.5;                                                        // Unterseite Kupferblock (SoC + Pad)
+    P("#b87333") box([17, -42, kb_z], [23, 25, 9.7]);                  // Kupferblock
+    P("#b87333") for (y = [-39, -32.5, -26, -19.5]) {
+        translate([4, y, kb_z + 5]) rotate([0, 90, 0]) cylinder(d = 5, h = 36);          // untere Läufe im Block
+        translate([7, y, kb_z + 5]) rotate([0, 0, 0]) cylinder(d = 5, h = 19.5);         // U-Bogen nach oben
+        translate([4, y, fin_bottom + 11.5]) rotate([0, 90, 0]) cylinder(d = 5, h = 59); // obere Läufe durch die Lamellen
+        translate([62.5, y, fin_bottom + 11.5]) rotate([0, 90, 0]) cylinder(d = 6.5, h = 3); // Kappen
+    }
+    P("#d6d9dc") box([10, -55, fin_bottom], [50, 54, 23.5]);          // Lamellenpaket
+    P("#9aa0a6") for (i = [0:24]) box([10 + i * 2, -55.2, fin_bottom], [0.3, 54.4, 23.5]);
+    P("#26282b") box([10, -53, fin_bottom + 23.5], [50, 50, 11]);    // Lüfter 50 x 50 x 11
+    P("#3a3d41") translate([35, -28, fin_bottom + 34.5]) cylinder(d = 22, h = 0.5);
+    // Drahtklammern an den Längsseiten, vom Lüfter bis unter die Lamellen
+    P("#c0c4c8") for (x = [15, 55], y = [-55.8, -0.2]) {
+        box([x, y - 0.5, fin_bottom - 1], [1, 1, 36]);
+        box([x, (y < -20 ? y - 0.5 : y - 3.5), fin_bottom + 34.5], [1, 4, 1]);
+        box([x, (y < -20 ? y - 0.5 : y - 2.5), fin_bottom - 1], [1, 3, 1]);
     }
 }
 

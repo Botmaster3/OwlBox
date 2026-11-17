@@ -3,16 +3,18 @@
 // Koordinaten wie im Gehäuse-STEP (OWLBOX.step): X quer (+X = Display-Seite rechts),
 // Y hoch (Boden innen bei -65,2), Z Tiefe (+Z = vorne/Augen, Rückplatte innen bei -60).
 //
-// Teil 1 „schlitten“: Platte, die mit zwei T-Füßen in den Bodennuten läuft (Nut-Mitten
-//   x = -28,7 / +28,3; Schlitz 6 mm, Kopfraum 11,6 mm). Darauf liegt die Alu-Platte des
-//   GeeekPi-Kühlers mit dem Pi 5 (Pi längs, GPIO-Kante nach rechts). Verschraubung von
-//   unten mit Senkkopfschrauben M2,5 durch die vier Pi-Löcher in die Messing-Abstandshalter.
+// Teil 1 „schlitten“: offener Rahmen, der mit zwei T-Füßen in den Bodennuten läuft (Nut-Mitten
+//   x = -28,7 / +28,3; Schlitz 6 mm, Kopfraum 11,6 mm): zwei Längsholme über den Nuten und drei
+//   Querstege. Die Alu-Platte des GeeekPi-Kühlers mit dem Pi 5 (Pi längs, GPIO-Kante nach rechts)
+//   sitzt auf vier Distanzhülsen (Teil 4) über den Querstegen, darunter bleibt Luft. Verschraubung
+//   von unten mit Senkkopfschrauben M2,5 durch Steg, Hülse und Alu-Platte in die Messing-Abstandshalter.
 // Teil 2 „stuetze“: zwei Pfosten + Querstrebe, an denen der Amp2 (65 x 56) mit 4 x M2,5
 //   festgeschraubt wird, Fußflansch mit 2 x M3 auf den Schlitten (Einschmelzmuttern im Schlitten).
 //
 // Ausgabe: openscad -D 'teil="schlitten"' -o schlitten.stl schlitten.scad
 //          openscad -D 'teil="stuetze"'   -o amp2-stuetze.stl schlitten.scad
 //          openscad -D 'teil="abstandshalter"' -o abstandshalter.stl schlitten.scad
+//          openscad -D 'teil="huelsen"'        -o distanzhuelsen.stl schlitten.scad
 //          teil="alles" zeigt alles in Einbaulage.
 //
 // Teil 3 „abstandshalter“: je Nut ein Stück hinter und eins vor dem Schlitten (4 Stück),
@@ -45,6 +47,14 @@ abstand_hinten = 5;
 spiel_laenge = 0.3;      // Luft in Längsrichtung je Abstandshalter
 halter_b = 12;           // Breite der Deckplatte des Abstandshalters (liegt auf den Lippen)
 
+/* [Rahmen und Luft unter dem Kühlkörper] */
+luft = 6;                // Höhe der Distanzhülsen = Luft zwischen Rahmen und Alu-Kühlkörper
+steg_b = 10;             // Breite der Querstege
+holm_b = 10;             // Breite des linken Längsholms
+holm_rechts = [22, 39];  // rechter Holm (breiter, trägt den Fuß der Amp2-Stütze)
+huelse_d = 7;            // Außendurchmesser der Distanzhülsen
+schraube_alt = 10;       // Länge der GeeekPi-Schrauben unter der Alu-Platte (am eigenen Kit messen)
+
 /* [Pi 5 (längs), wie in der Einbauprüfung] */
 // Pi-Löcher im Gehäuse: X = 18 - (3,5 | 52,5), Z = -58 + (3,5 | 61,5)
 pi_loch_x = [14.5, -34.5];
@@ -72,6 +82,9 @@ oben_y = lippe_y + platte_d;   // Oberkante Schlitten = Unterkante Alu-Platte
 verschub = abstand_hinten - (platte_z[0] - rueck_z);   // Verschiebung gegenüber der Zeichnung
 laenge_hinten = abstand_hinten - spiel_laenge;
 laenge_vorne = front_z - (platte_z[1] + verschub) - spiel_laenge;
+amp_oben = amp_oben_y + luft;                          // Amp2 sitzt um die Hülsenhöhe höher
+amp_loecher_y = [for (y = amp_loch_y) y + luft];
+echo(str("Schrauben Alu-Platte: M2,5 Senkkopf ca. ", schraube_alt + platte_d + luft, " mm (statt ", schraube_alt, " mm)"));
 echo(str("Abstandshalter hinten ", laenge_hinten, " mm, vorne ", laenge_vorne, " mm (je 2 Stück)"));
 
 module fuss(x, z0 = platte_z[0], z1 = platte_z[1]) {
@@ -84,28 +97,39 @@ module fuss(x, z0 = platte_z[0], z1 = platte_z[1]) {
 }
 
 module schlitten() {
+    L = platte_z[1] - platte_z[0];
+    holm_l = nut_x[0] - holm_b / 2;
     difference() {
         union() {
-            translate([platte_x[0], lippe_y, platte_z[0]]) cube([platte_x[1] - platte_x[0], platte_d, platte_z[1] - platte_z[0]]);
+            // Längsholme über den Nuten
+            translate([holm_l, lippe_y, platte_z[0]]) cube([holm_b, platte_d, L]);
+            translate([holm_rechts[0], lippe_y, platte_z[0]]) cube([holm_rechts[1] - holm_rechts[0], platte_d, L]);
             for (x = nut_x) fuss(x);
+            // Querstege unter den Pi-Löchern und vorne
+            for (z = pi_loch_z) translate([platte_x[0], lippe_y, z - steg_b / 2]) cube([holm_rechts[1] - platte_x[0], platte_d, steg_b]);
+            translate([holm_l, lippe_y, platte_z[1] - steg_b]) cube([holm_rechts[1] - holm_l, platte_d, steg_b]);
+            // Augen um die Pi-Löcher
+            for (x = pi_loch_x, z = pi_loch_z) translate([x, lippe_y, z]) rotate([-90, 0, 0]) cylinder(d = huelse_d + 3, h = platte_d);
         }
         // Pi-Löcher mit Senkung von unten
-        for (x = pi_loch_x, z = pi_loch_z) translate([x, -66, z]) rotate([-90, 0, 0]) {
-            cylinder(d = schraube_pi, h = 20);
-        }
+        for (x = pi_loch_x, z = pi_loch_z) translate([x, -66, z]) rotate([-90, 0, 0]) cylinder(d = schraube_pi, h = 20);
         for (x = pi_loch_x, z = pi_loch_z) translate([x, lippe_y - 0.01, z]) rotate([-90, 0, 0])
             cylinder(d1 = senk_d, d2 = schraube_pi, h = (senk_d - schraube_pi) / 2);
         // Einschmelzmuttern M3 von oben in den rechten Fuß (für die Amp2-Stütze)
         for (z = stuetze_schrauben_z) translate([nut_x[1], oben_y - 6, z]) rotate([-90, 0, 0]) cylinder(d = m3_insert, h = 10);
-        translate([-10, oben_y - 0.6, 18]) rotate([-90, 0, 0]) linear_extrude(1) text("vorne", size = 5, halign = "center");
+        translate([-6, oben_y - 0.6, platte_z[1] - steg_b / 2]) rotate([-90, 0, 0]) linear_extrude(1) text("vorne", size = 5, halign = "center", valign = "center");
     }
 }
+
+// Distanzhülse zwischen Rahmen und Alu-Platte
+module huelse() difference() { cylinder(d = huelse_d, h = luft); translate([0, 0, -1]) cylinder(d = schraube_pi + 0.2, h = luft + 2); }
+module huelsen_einbau() for (x = pi_loch_x, z = pi_loch_z) translate([x, oben_y, z]) rotate([-90, 0, 0]) huelse();
 
 module stuetze() {
     difference() {
         union() {
-            for (z = amp_loch_z) translate([amp_rueck_x - pfosten_d, oben_y, z - pfosten_b / 2]) cube([pfosten_d, amp_oben_y - oben_y, pfosten_b]);
-            translate([amp_rueck_x - pfosten_d, amp_oben_y - 6, amp_loch_z[0] - pfosten_b / 2]) cube([pfosten_d, 6, amp_loch_z[1] - amp_loch_z[0] + pfosten_b]);
+            for (z = amp_loch_z) translate([amp_rueck_x - pfosten_d, oben_y, z - pfosten_b / 2]) cube([pfosten_d, amp_oben - oben_y, pfosten_b]);
+            translate([amp_rueck_x - pfosten_d, amp_oben - 6, amp_loch_z[0] - pfosten_b / 2]) cube([pfosten_d, 6, amp_loch_z[1] - amp_loch_z[0] + pfosten_b]);
             // Fußflansch hinter dem Amp2 (bündig mit dessen Rückseite), liegt auf dem Schlitten
             translate([flansch_x0, oben_y, amp_loch_z[0] - pfosten_b / 2]) cube([amp_rueck_x - flansch_x0, flansch_d, amp_loch_z[1] - amp_loch_z[0] + pfosten_b]);
             for (z = amp_loch_z) hull() {
@@ -113,7 +137,7 @@ module stuetze() {
                 translate([flansch_x0, oben_y, z - 2]) cube([0.5, flansch_d, 4]);
             }
         }
-        for (z = amp_loch_z, y = amp_loch_y) hull() for (dy = [-langloch, langloch])
+        for (z = amp_loch_z, y = amp_loecher_y) hull() for (dy = [-langloch, langloch])
             translate([amp_rueck_x + 1, y + dy, z]) rotate([0, -90, 0]) cylinder(d = kern_m25, h = pfosten_d + 2);
         for (z = stuetze_schrauben_z) translate([nut_x[1], oben_y - 1, z]) rotate([-90, 0, 0]) {
             cylinder(d = m3_durch, h = flansch_d + 2);
@@ -139,6 +163,7 @@ module abstandshalter_alle() {
 // Stütze mit der Amp2-Anlagefläche aufs Bett.
 if (teil == "schlitten") multmatrix([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, oben_y], [0, 0, 0, 1]]) schlitten();
 else if (teil == "stuetze") multmatrix([[0, 0, 1, 0], [0, 1, 0, 0], [-1, 0, 0, amp_rueck_x], [0, 0, 0, 1]]) stuetze();
+else if (teil == "huelsen") { for (i = [0:3]) translate([i * (huelse_d + 4), 0, 0]) huelse(); }
 else if (teil == "abstandshalter") {
     // alle 4 mit der Deckplatte aufs Bett, nebeneinander
     for (i = [0:1], j = [0:1]) translate([i * 16, j * (laenge_vorne + 4), 0])
@@ -147,6 +172,6 @@ else if (teil == "abstandshalter") {
                 abstandshalter(nut_x[0], j == 0 ? rueck_z : front_z - laenge_vorne, j == 0 ? rueck_z + laenge_hinten : front_z);
 }
 else {
-    translate([0, 0, verschub]) { color("#e07b39") schlitten(); color("#3f6fb0") stuetze(); }
+    translate([0, 0, verschub]) { color("#e07b39") schlitten(); color("#3f6fb0") stuetze(); color("#c9c9c9") huelsen_einbau(); }
     color("#5aa469") abstandshalter_alle();
 }
