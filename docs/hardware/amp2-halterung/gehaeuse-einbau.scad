@@ -1,6 +1,10 @@
-// Einbauprüfung im OwlBox-Gehäuse. Braucht die aus OWLBOX.step exportierten teil0..5.stl und
-// asm.scad (= aufbau-modell.scad in module asm(){...} verpackt) im selben Ordner.
-use <asm.scad>
+// Einbauprüfung im OwlBox-Gehäuse. Braucht die aus OWLBOX.step exportierten teil0,2..5.stl,
+// rueckwand3mf.stl (Rückwand aus owlbox_bambustudio2.3mf) und asm2.scad (= aufbau-modell.scad in module asm(){...}) im selben Ordner.
+use <asm2.scad>
+use <schlitten.scad>
+include <kabel.scad>
+// Rückwand aus owlbox_bambustudio2.3mf, so montiert, dass die Buchse oben sitzt
+module rueckwand() multmatrix([[1,0,0,0],[0,-1,0,0],[0,0,-1,-66],[0,0,0,1]]) import("rueckwand3mf.stl");
 cols=["#c9b48a","#3a6ea5","#d94f3d","#8fbf6a","#8fbf6a","#e0b84a"];
 show=[1,1,1,1,1,1]; alpha=0.35;
 
@@ -14,13 +18,14 @@ module display() {
 
 // Einbaubuchse hinten (Loch D22 bei x=-52, y=-42) + 20-cm-Kabel + Winkelstecker am Amp2
 module power() {
-    color("#151515") translate([-52,-42,-72]) { translate([-13,-12,0]) cube([26,24,3]); translate([0,0,3]) cylinder(d=20,h=12,$fn=40); translate([0,0,15]) cylinder(d1=12,d2=6,h=12,$fn=30); }
-    // Winkelstecker auf der Hohlbuchse oben am Amp2 (Buchse bei x=45, y=6.5, z=-36)
+    // Einbaubuchse in der Rückwand (3MF, um 180° gedreht): Loch D22 oben links von vorn (x=-52,4, y=42,4)
+    color("#151515") translate([-52.4,42.4,-72]) { translate([-13,-12,0]) cube([26,24,3]); translate([0,0,3]) cylinder(d=20,h=12,$fn=40); translate([0,0,15]) cylinder(d1=12,d2=6,h=12,$fn=30); }
+    // Winkelstecker auf der Hohlbuchse oben am Amp2 (Buchse bei x=45, y=6.5, z=-31.5)
+    translate([0,0,4.5]) {
     color("#c0c4c8") translate([45,6.5,-36]) rotate([-90,0,0]) cylinder(d=5.5,h=6,$fn=20);
     color("#151515") translate([45,12.5,-36]) { rotate([-90,0,0]) cylinder(d=11,h=14,$fn=30); translate([0,9,0]) rotate([0,-90,0]) cylinder(d=11,h=20,$fn=30); }
-    color("#151515") translate([25,21.5,-36]) rotate([0,-90,0]) cylinder(d=9,h=28,$fn=24);    // Stecker des Kabels
-    color("#111") hull() { translate([-3,21.5,-36]) sphere(d=4); translate([-20,10,-45]) sphere(d=4); }
-    color("#111") hull() { translate([-20,10,-45]) sphere(d=4); translate([-52,-42,-45]) sphere(d=4); }
+    color("#151515") translate([25,21.5,-36]) rotate([0,-90,0]) cylinder(d=9,h=28,$fn=24);
+    }
 }
 
 // RC522 (60 x 39 mm) unter dem Quadrat im Deckel, in den Führungen bei x = +-20; Stiftleiste nach hinten
@@ -62,14 +67,16 @@ module lsp() {
 }
 z_edge = -22;
 module scene() {
-    for(i=[0:5]) if(show[i]) color(cols[i], i<=2 ? alpha : 1) import(str("teil",i,".stl"));
+    for(i=[0:5]) if(show[i]) color(cols[i], i<=2 ? alpha : 1) { if (i==1) rueckwand(); else import(str("teil",i,".stl")); }
     for (x=[-37,37]) translate([x,25,70.5]) lsp();   // in der Tasche der Frontplatte, an den Augenring geschraubt
     display();
     power();
     rfid();
     ky040();
-    sled();
+    kabelwege();
+    translate([0,0,4.5]) { color("#e07b39") schlitten(); color("#3f6fb0") stuetze(); }
+    color("#2fa84f") abstandshalter_alle();
     for (x=[-37,37]) translate([x,-38,0]) mx();
-    multmatrix([[0,1,0,18],[0,0,1,-47.4],[1,0,0,-58],[0,0,0,1]]) asm();
+    translate([0,0,4.5]) multmatrix([[0,1,0,18],[0,0,1,-47.4],[1,0,0,-58],[0,0,0,1]]) asm();
 }
 rotate([90,0,0]) scene();

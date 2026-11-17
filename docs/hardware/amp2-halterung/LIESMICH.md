@@ -44,8 +44,10 @@ anschrauben. Die Rückplatte hält alles zusammen.
 
 **Einbaulage (aus der Einbauprüfung `gehaeuse-einbau.scad`):** Pi längs, GPIO-Kante nach
 rechts (Display-Seite), USB/LAN nach vorne; Amp2 hochkant hinten rechts, Bauteilseite zum
-Display. Netzteil über die Einbaubuchse hinten links und den Winkelstecker auf der
-Hohlbuchse des Amp2.
+Display. Netzteil über die Einbaubuchse in der Rückwand und den Winkelstecker auf der
+Hohlbuchse des Amp2. Die Rückwand (aus `owlbox_bambustudio2.3mf`) wird so angeschraubt, dass
+die Buchse **oben** sitzt (von hinten gesehen rechts oben). Unten säße sie direkt hinter dem
+DuPont-Stecker am Amp2.
 
 ---
 
