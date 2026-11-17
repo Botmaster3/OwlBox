@@ -9,7 +9,7 @@
 //   sitzt auf vier Distanzhülsen (Teil 4) über den Querstegen, darunter bleibt Luft. Verschraubung
 //   von unten mit Senkkopfschrauben M2,5 durch Steg, Hülse und Alu-Platte in die Messing-Abstandshalter.
 // Teil 2 „stuetze“: zwei Pfosten + Querstrebe, an denen der Amp2 (65 x 56) mit 4 x M2,5
-//   in Einschmelzmuttern festgeschraubt wird, Fußflansch mit 2 x M3 auf den Schlitten (Einschmelzmuttern im Schlitten).
+//   festgeschraubt wird (normale Schrauben schneiden ihr Gewinde selbst, wahlweise Einschmelzmuttern), Fußflansch mit 2 x M3 auf den Schlitten (Einschmelzmuttern im Schlitten).
 //
 // Ausgabe: openscad -D 'teil="schlitten"' -o schlitten.stl schlitten.scad
 //          openscad -D 'teil="stuetze"'   -o amp2-stuetze.stl schlitten.scad
@@ -70,7 +70,11 @@ amp_oben_y = 13.5;
 pfosten_d = 6;           // Dicke in X (hinter dem Amp2)
 pfosten_b = 6;           // Breite in Z
 langloch = 1.5;          // Spiel der Amp2-Löcher nach oben/unten (nur ohne Einschmelzmuttern)
-einschmelz = true;       // true: Einschmelzmuttern M2,5 in der Stütze, Amp2 mit Maschinenschrauben
+befestigung = "schneiden"; // Amp2 an der Stütze: "schneiden" = normale M2,5-Schrauben schneiden ihr
+                           // Gewinde selbst ins Kernloch, "einschmelz" = Einschmelzmuttern M2,5,
+                           // "langloch" = Langlöcher ±1,5 mm für selbstschneidende Schrauben
+kern_schneiden = 2.2;    // Kernloch für M2,5 zum Selbstschneiden (PETG 2,2 / PLA 2,1)
+einschmelz = befestigung == "einschmelz";
 insert_d = 3.6;          // Bohrung für die Einschmelzmutter M2,5 (Herstellerangabe beachten, meist 3,5–4,0)
 insert_l = 4;            // Länge der Einschmelzmutter
 auge_d = 8;              // Verstärkung um die Mutter
@@ -138,7 +142,7 @@ module stuetze() {
             // Fußflansch hinter dem Amp2 (bündig mit dessen Rückseite), liegt auf dem Schlitten
             translate([flansch_x0, oben_y, amp_loch_z[0] - pfosten_b / 2]) cube([amp_rueck_x - flansch_x0, flansch_d, amp_loch_z[1] - amp_loch_z[0] + pfosten_b]);
             // Augen um die Einschmelzmuttern
-            if (einschmelz) for (z = amp_loch_z, y = amp_loecher_y)
+            if (befestigung != "langloch") for (z = amp_loch_z, y = amp_loecher_y)
                 translate([amp_rueck_x - pfosten_d, y, z]) rotate([0, 90, 0]) cylinder(d = auge_d, h = pfosten_d);
             for (z = amp_loch_z) hull() {
                 translate([amp_rueck_x - pfosten_d, oben_y, z - 2]) cube([pfosten_d, 14, 4]);
@@ -149,6 +153,10 @@ module stuetze() {
             cylinder(d = insert_d, h = insert_l + 0.6);              // Einschmelzmutter von der Amp2-Seite
             cylinder(d = 2.7, h = pfosten_d + 1);                    // Durchgang für überstehende Schraube
             cylinder(d1 = insert_d + 0.8, d2 = insert_d, h = 0.4);   // Fase zum Ansetzen
+        }
+        else if (befestigung == "schneiden") for (z = amp_loch_z, y = amp_loecher_y) translate([amp_rueck_x + 0.01, y, z]) rotate([0, -90, 0]) {
+            cylinder(d = kern_schneiden, h = pfosten_d + 1);         // Kernloch, die Schraube schneidet ihr Gewinde
+            cylinder(d1 = 3.2, d2 = kern_schneiden, h = 0.5);        // kleine Fase zum Ansetzen
         }
         else for (z = amp_loch_z, y = amp_loecher_y) hull() for (dy = [-langloch, langloch])
             translate([amp_rueck_x + 1, y + dy, z]) rotate([0, -90, 0]) cylinder(d = kern_m25, h = pfosten_d + 2);
