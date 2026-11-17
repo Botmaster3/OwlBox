@@ -3,7 +3,7 @@
 Pi 5 (mit GeeekPi-Kühler und Alu-Platte), Nano HAT Hacker und der hochkant stehende Amp2
 sitzen als eine Einheit auf einem **Schlitten**, der in den beiden T-Nuten am Gehäuseboden
 läuft und von hinten eingeschoben wird (Rückplatte vorher abnehmen). Der Schlitten ist ein
-offener **Rahmen** (zwei Längsholme über den Nuten, drei Querstege). Die Alu-Platte des Kühlers
+offener **Rahmen** (zwei Längsholme über den Nuten, drei Querstege, 5,5 mm stark). Die Alu-Platte des Kühlers
 liegt nicht auf, sondern sitzt auf vier **Distanzhülsen** 6 mm über dem Rahmen, darunter ist Luft.
 
 ![Schlitten und Stütze](schlitten-vorschau.png)
@@ -19,10 +19,12 @@ liegt nicht auf, sondern sitzt auf vier **Distanzhülsen** 6 mm über dem Rahmen
 **Material/Druck:** PETG oder ASA, 4 Wände, 30–40 % Füllung, keine Stützen nötig.
 
 **Schrauben/Teile:**
-- 4 × M2,5 Senkkopf, **9 mm länger als die GeeekPi-Schrauben unter der Alu-Platte** (Rahmen 3 mm +
-  Hülse 6 mm; bei 10-mm-Originalschrauben also M2,5 × 20) – von unten durch Rahmen, Distanzhülse
-  und Alu-Platte in die Messing-Abstandshalter des Kühlers. Die Länge der Originalschrauben am
-  eigenen Kit messen (`schraube_alt` in der `.scad`, die passende Länge steht im Konsolenfenster).
+- 4 × **M2,5 Zylinderkopf** (ISO 4762 / DIN 912), ca. **9 mm länger als die GeeekPi-Schrauben**
+  unter der Alu-Platte (bei 10-mm-Originalschrauben also M2,5 × 20, M2,5 × 18 geht auch) – von unten
+  durch Rahmen, Distanzhülse und Alu-Platte in die Messing-Abstandshalter des Kühlers. Der Kopf
+  sitzt in einer 2,8 mm tiefen Senkung (Ø 5 mm) ganz im Rahmen und schleift nicht auf den Schienen.
+  Die Länge der Originalschrauben am eigenen Kit messen (`schraube_alt` in der `.scad`, die passende
+  Länge steht im Konsolenfenster).
 - 2 × Einschmelzmutter M3 in den rechten Fuß des Schlittens (von oben), 2 × M3 × 8 für die Stütze.
 - 4 × M2,5 × 6 Zylinderkopf (normale Maschinenschrauben) für den Amp2. Die Pfosten haben
   Kernlöcher (2,2 mm), die Schrauben schneiden ihr Gewinde beim ersten Eindrehen selbst – langsam

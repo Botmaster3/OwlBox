@@ -7,7 +7,8 @@
 //   x = -28,7 / +28,3; Schlitz 6 mm, Kopfraum 11,6 mm): zwei Längsholme über den Nuten und drei
 //   Querstege. Die Alu-Platte des GeeekPi-Kühlers mit dem Pi 5 (Pi längs, GPIO-Kante nach rechts)
 //   sitzt auf vier Distanzhülsen (Teil 4) über den Querstegen, darunter bleibt Luft. Verschraubung
-//   von unten mit Senkkopfschrauben M2,5 durch Steg, Hülse und Alu-Platte in die Messing-Abstandshalter.
+//   von unten mit Zylinderkopfschrauben M2,5 (Kopf versenkt) durch Steg, Hülse und Alu-Platte in die
+//   Messing-Abstandshalter des Kühlers.
 // Teil 2 „stuetze“: zwei Pfosten + Querstrebe, an denen der Amp2 (65 x 56) mit 4 x M2,5
 //   festgeschraubt wird (normale Schrauben schneiden ihr Gewinde selbst, wahlweise Einschmelzmuttern), Fußflansch mit 2 x M3 auf den Schlitten (Einschmelzmuttern im Schlitten).
 //
@@ -35,7 +36,7 @@ rueck_z = -60;           // Rückplatte innen (hinteres Ende der Nuten)
 front_z = 60;            // Frontplatte innen (vorderes Ende der Nuten)
 
 /* [Schlitten] */
-platte_d = 3;
+platte_d = 5.5;          // Stärke von Holmen und Querstegen (Platz für den versenkten Zylinderkopf)
 platte_x = [-41, 44];
 platte_z = [-59.5, 29];
 spiel = 0.2;
@@ -60,7 +61,9 @@ schraube_alt = 10;       // Länge der GeeekPi-Schrauben unter der Alu-Platte (a
 pi_loch_x = [14.5, -34.5];
 pi_loch_z = [-54.5, 3.5];
 schraube_pi = 2.8;       // Durchgang M2,5
-senk_d = 5.2;            // Senkkopf M2,5
+senk_d = 5.2;            // Senkkopf M2,5 (nicht mehr benutzt)
+zk_d = 5.0;              // Senkung für Zylinderkopf M2,5 (ISO 4762: Kopf 4,5 x 2,5)
+zk_h = 2.8;              // Tiefe der Senkung von unten
 
 /* [Amp2-Stütze] */
 amp_rueck_x = 38.5;      // Rückseite der Amp2-Platine
@@ -91,9 +94,10 @@ oben_y = lippe_y + platte_d;   // Oberkante Schlitten = Unterkante Alu-Platte
 verschub = abstand_hinten - (platte_z[0] - rueck_z);   // Verschiebung gegenüber der Zeichnung
 laenge_hinten = abstand_hinten - spiel_laenge;
 laenge_vorne = front_z - (platte_z[1] + verschub) - spiel_laenge;
-amp_oben = amp_oben_y + luft;                          // Amp2 sitzt um die Hülsenhöhe höher
-amp_loecher_y = [for (y = amp_loch_y) y + luft + amp_hoehe_korr];
-echo(str("Schrauben Alu-Platte: M2,5 Senkkopf ca. ", schraube_alt + platte_d + luft, " mm (statt ", schraube_alt, " mm)"));
+hub = luft + platte_d - 3;                             // Pi und Amp2 sitzen so viel höher als ursprünglich gezeichnet
+amp_oben = amp_oben_y + hub;
+amp_loecher_y = [for (y = amp_loch_y) y + hub + amp_hoehe_korr];
+echo(str("Schrauben Alu-Platte: M2,5 Zylinderkopf ca. ", schraube_alt + platte_d - zk_h + luft, " mm (Originalschraube ", schraube_alt, " mm), Pi/Amp2 ", hub, " mm höher als ursprünglich"));
 echo(str("Abstandshalter hinten ", laenge_hinten, " mm, vorne ", laenge_vorne, " mm (je 2 Stück)"));
 
 module fuss(x, z0 = platte_z[0], z1 = platte_z[1]) {
@@ -122,8 +126,8 @@ module schlitten() {
         }
         // Pi-Löcher mit Senkung von unten
         for (x = pi_loch_x, z = pi_loch_z) translate([x, -66, z]) rotate([-90, 0, 0]) cylinder(d = schraube_pi, h = 20);
-        for (x = pi_loch_x, z = pi_loch_z) translate([x, lippe_y - 0.01, z]) rotate([-90, 0, 0])
-            cylinder(d1 = senk_d, d2 = schraube_pi, h = (senk_d - schraube_pi) / 2);
+        // Senkung von unten für den Zylinderkopf (Kopf liegt ganz im Rahmen, schleift nicht auf den Schienen)
+        for (x = pi_loch_x, z = pi_loch_z) translate([x, lippe_y - 0.01, z]) rotate([-90, 0, 0]) cylinder(d = zk_d, h = zk_h);
         // Einschmelzmuttern M3 von oben in den rechten Fuß (für die Amp2-Stütze)
         for (z = stuetze_schrauben_z) translate([nut_x[1], oben_y - 6, z]) rotate([-90, 0, 0]) cylinder(d = m3_insert, h = 10);
         translate([-6, oben_y - 0.6, platte_z[1] - steg_b / 2]) rotate([-90, 0, 0]) linear_extrude(1) text("vorne", size = 5, halign = "center", valign = "center");
