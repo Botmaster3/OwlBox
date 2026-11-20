@@ -16,8 +16,8 @@ D_SIG, D_PWR, D_LSP = 1.3, 1.5, 2.2
 def pin(n):
     i = (n - 1) // 2
     z = -45.13 + 2.54 * i
-    y = -31.71 if n % 2 else -29.17
-    return np.array([33.5, y, z])
+    y = -33.62 if n % 2 else -31.08          # Stiftmitte 4,45 mm unter dem Nano HAT Hacker (Wannenstecker)
+    return np.array([34.28, y, z])
 
 def V(*p): return np.array(p, float)
 
@@ -113,7 +113,7 @@ for (lab, p, col, e), pts in zip(dsp, bundle([(38, -37, -33), (54, -34, -30), (6
 # ---- Lautsprecher: Schraubklemmen oben am Amp2 (Eingang oben, y 22), Lautsprecher-Anschlüsse unten am Korb
 def lsp(side, poles, path, x0):
     for (pol, col, z), dx in zip(poles, (-3.5, 3.5)):
-        s = V(27, 22, z)
+        s = V(27.78, 20.09, z)
         e = V(x0 + dx, -6, 57.5)
         pts = smooth([s, s + V(0, 5, 0)] + [V(*q) + V(0, 0, (z - poles[0][2]) * 0.0) for q in path] + [e - V(0, 0, 3), e])
         add("lautsprecher", f"Lautsprecher {side} {pol}", col, D_LSP, pts)
@@ -126,11 +126,11 @@ for w in wires:
 
 # ---- Netzteil: runde 2-adrige Leitung von der Einbaubuchse zum Winkelstecker
 add("netz", "Netzteil-Kabel (2-adrig, rund)", "schwarz", 4.5,
-    smooth([V(52.4, -42.4, -45), V(58, -36, -44), V(62, -20, -42), V(63, 10, -38), V(57, 30, -31.5), V(50, 30, -31.5)]))
+    smooth([V(52.4, -42.4, -45), V(58, -36, -44), V(62, -20, -42), V(63, 8, -38), V(57.8, 28.1, -31.5), V(50.8, 28.1, -31.5)]))
 
 # ---- DSI-Flachbandkabel (22-pol., ca. 12 mm breit)
 add("dsi", "DSI-Flachbandkabel", "#d9d0b8", 0.4,
-    smooth([V(-53, -35.5, -3.5), V(-62, -30, -3.5), V(-63, -6, 12), V(-50, -4, 16), V(58, -4, 16), V(68, -2, -6), V(71.6, 0, -18)]),
+    smooth([V(-53, -35.5, -3.5), V(-62, -30, -3.5), V(-63, -6, 14), V(-50, -4, 19), V(58, -4, 19), V(68, -2, -6), V(71.6, 0, -18)]),
     kind="ribbon", width=12)
 
 # ---------------- Längen
@@ -139,7 +139,7 @@ for w in wires:
 
 # ---------------- Abstände messen (Stichproben, Rasterhash)
 import trimesh
-NAMES = {"mittelteil": "Gehäusewand", "frontplatte": "Frontplatte", "rueckwand": "Rückwand", "display": "Display",
+NAMES = {"pi_9a9a96": "Wannenstecker", "mittelteil": "Gehäusewand", "frontplatte": "Frontplatte", "rueckwand": "Rückwand", "display": "Display",
          "lsp_magnet": "Lautsprecher-Magnet", "lsp_membran": "Lautsprecher-Korb", "lsp_rahmen": "Lautsprecher-Rahmen",
          "rfid_platine": "RC522", "rfid_stecker": "RC522-Stecker", "ky_platine": "KY-040", "ky_metall": "KY-040",
          "mx_koerper": "Taster", "schlitten": "Schlitten", "stuetze": "Amp2-Stütze", "huelsen": "Distanzhülsen",

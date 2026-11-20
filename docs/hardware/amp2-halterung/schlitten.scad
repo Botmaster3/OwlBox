@@ -67,11 +67,14 @@ zk_d = 5.0;              // Senkung für Zylinderkopf M2,5 (ISO 4762: Kopf 4,5 x
 zk_h = 2.8;              // Tiefe der Senkung von unten
 
 /* [Amp2-Stütze] */
-amp_rueck_x = 38.5 + pi_versatz;   // Rückseite der Amp2-Platine
+amp_rueck_x = 39.12 + pi_versatz;  // Rückseite der Amp2-Platine (Buchse steckt bis zum Boden der Wanne)
 amp_loch_z = [-54.5, 3.5];
-amp_loch_y = [-38.9, 10.1];
-amp_oben_y = 13.5;
+amp_loch_y = [-40.81, 8.14];   // untere / obere Löcher (Wannenstecker: Stiftmitte 4,45 unter dem Nano HAT Hacker)
+amp_oben_y = 11.59;
 pfosten_d = 6;           // Dicke in X (hinter dem Amp2)
+wanne_z = [-55.98, 4.98];   // Wannenstecker 40-pol. in Längsrichtung (60,96 lang, ohne Verschub)
+pfosten_z = [wanne_z[0] - 3.5, wanne_z[1] + 3.5];   // Pfostenmitten neben der Wanne
+pfosten_breite = 5;
 pfosten_b = 6;           // Breite in Z
 langloch = 1.5;          // Spiel der Amp2-Löcher nach oben/unten (nur ohne Einschmelzmuttern)
 befestigung = "schneiden"; // Amp2 an der Stütze: "schneiden" = normale M2,5-Schrauben schneiden ihr
@@ -93,7 +96,7 @@ m3_kern = 2.5;           // Kernloch M3 zum Selbstschneiden
 m3_kopf_d = 6.2;         // Senkung für Zylinderkopf M3 (Kopf 5,5 x 3) von unten im Quersteg
 m3_kopf_h = 3.2;
 m3_durch = 3.4;
-stuetze_x = (24 + 38.5) / 2 + pi_versatz; // M3-Schrauben von unten durch die Querstege in den Fuß der Stütze
+stuetze_x = (flansch_x0 + amp_rueck_x) / 2; // M3-Schrauben von unten durch die Querstege in den Fuß der Stütze
 stuetze_schrauben_z = [-54.5, 3.5]; // = Lage der Querstege
 
 $fn = 36;
@@ -152,34 +155,30 @@ module huelse() difference() { cylinder(d = huelse_d, h = luft); translate([0, 0
 module huelsen_einbau() for (x = pi_loch_x, z = pi_loch_z) translate([x, oben_y, z]) rotate([-90, 0, 0]) huelse();
 
 module stuetze() {
+    // Pfosten stehen links und rechts NEBEN dem Wannenstecker; verschraubt werden nur die oberen
+    // Amp2-Löcher, unten hält die Wanne den Amp2 (die unteren Löcher liegen genau vor der Wanne).
+    y_oben = amp_loecher_y[1];
     difference() {
         union() {
-            for (z = amp_loch_z) translate([amp_rueck_x - pfosten_d, oben_y, z - pfosten_b / 2]) cube([pfosten_d, amp_oben - oben_y, pfosten_b]);
-            translate([amp_rueck_x - pfosten_d, amp_oben - 6, amp_loch_z[0] - pfosten_b / 2]) cube([pfosten_d, 6, amp_loch_z[1] - amp_loch_z[0] + pfosten_b]);
-            // Fußflansch hinter dem Amp2 (bündig mit dessen Rückseite), liegt auf dem Schlitten
-            translate([flansch_x0, oben_y, amp_loch_z[0] - pfosten_b / 2]) cube([amp_rueck_x - flansch_x0, flansch_d, amp_loch_z[1] - amp_loch_z[0] + pfosten_b]);
-            // Augen um die Einschmelzmuttern
-            if (befestigung != "langloch") for (z = amp_loch_z, y = amp_loecher_y)
-                translate([amp_rueck_x - pfosten_d, y, z]) rotate([0, 90, 0]) cylinder(d = auge_d, h = pfosten_d);
-            for (z = amp_loch_z) hull() {
+            for (z = pfosten_z) translate([amp_rueck_x - pfosten_d, oben_y, z - pfosten_breite / 2]) cube([pfosten_d, amp_oben - oben_y, pfosten_breite]);
+            // Querriegel oben, hinter den oberen Amp2-Löchern
+            translate([amp_rueck_x - pfosten_d, amp_oben - 7, pfosten_z[0] - pfosten_breite / 2]) cube([pfosten_d, 7, pfosten_z[1] - pfosten_z[0] + pfosten_breite]);
+            for (z = amp_loch_z) translate([amp_rueck_x - pfosten_d, y_oben, z]) rotate([0, 90, 0]) cylinder(d = auge_d, h = pfosten_d);
+            // Fuß auf den Querstegen
+            translate([flansch_x0, oben_y, pfosten_z[0] - pfosten_breite / 2]) cube([amp_rueck_x - flansch_x0, flansch_d, pfosten_z[1] - pfosten_z[0] + pfosten_breite]);
+            for (z = pfosten_z) hull() {
                 translate([amp_rueck_x - pfosten_d, oben_y, z - 2]) cube([pfosten_d, 14, 4]);
                 translate([flansch_x0, oben_y, z - 2]) cube([0.5, flansch_d, 4]);
             }
         }
-        if (einschmelz) for (z = amp_loch_z, y = amp_loecher_y) translate([amp_rueck_x + 0.01, y, z]) rotate([0, -90, 0]) {
-            cylinder(d = insert_d, h = insert_l + 0.6);              // Einschmelzmutter von der Amp2-Seite
-            cylinder(d = 2.7, h = pfosten_d + 1);                    // Durchgang für überstehende Schraube
-            cylinder(d1 = insert_d + 0.8, d2 = insert_d, h = 0.4);   // Fase zum Ansetzen
+        for (z = amp_loch_z) translate([amp_rueck_x + 0.01, y_oben, z]) rotate([0, -90, 0]) {
+            if (einschmelz) { cylinder(d = insert_d, h = insert_l + 0.6); cylinder(d = 2.7, h = pfosten_d + 1); }
+            else { cylinder(d = kern_schneiden, h = pfosten_d + 1); cylinder(d1 = 3.2, d2 = kern_schneiden, h = 0.5); }
         }
-        else if (befestigung == "schneiden") for (z = amp_loch_z, y = amp_loecher_y) translate([amp_rueck_x + 0.01, y, z]) rotate([0, -90, 0]) {
-            cylinder(d = kern_schneiden, h = pfosten_d + 1);         // Kernloch, die Schraube schneidet ihr Gewinde
-            cylinder(d1 = 3.2, d2 = kern_schneiden, h = 0.5);        // kleine Fase zum Ansetzen
-        }
-        else for (z = amp_loch_z, y = amp_loecher_y) hull() for (dy = [-langloch, langloch])
-            translate([amp_rueck_x + 1, y + dy, z]) rotate([0, -90, 0]) cylinder(d = kern_m25, h = pfosten_d + 2);
-        // Gewinde für die M3-Schrauben, die von unten durch den Rahmen kommen
         for (z = stuetze_schrauben_z) translate([stuetze_x, oben_y - 0.01, z]) rotate([-90, 0, 0])
             cylinder(d = stuetze_befestigung == "einschmelz" ? m3_insert : m3_kern, h = flansch_d - 1);
+        // Tasche im Querriegel für die Bauteile auf der Amp2-Rückseite (laut STEP bis 2,7 mm hoch)
+        translate([amp_rueck_x - 3.4, amp_oben - 8, -39]) cube([3.5, 3.5 + 8 - (amp_oben - y_oben) - 1.4, 39]);
     }
 }
 

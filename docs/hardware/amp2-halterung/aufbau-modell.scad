@@ -115,32 +115,47 @@ P("#101010") difference() {
 }
 P("#d9b44a") for (i = [0:19], y = [row_even, row_odd, o_in, o_out]) translate([hx + i * p, y, nhh_z + 0.8]) cylinder(d = 1.6, h = 0.05, $fn = 12);
 P("#eeeeee") for (i = [0:19]) box([hx + i * p - 0.05 + p / 2, nhh_y0 + 6.2, nhh_z + 0.8], [0.1, 6.5, 0.05]);
-// gewinkelte Stiftleiste von UNTEN im äußeren Feld (Variante „Pin 2 -> innere Reihe“, siehe Hinweis)
-ra_body_y = o_out + 0.4;
-P("#141414") box([hx - 1.27, ra_body_y, nhh_z - 5.08], [20 * p, 2.5, 5.08]);
-z_hi = nhh_z - 1.27; z_lo = nhh_z - 1.27 - p;
+// gewinkelter Wannenstecker 40-pol. (WSC40, RM 2,54, IDC-Pfostenstecker 90°) von UNTEN im äußeren Feld.
+// Maße eines üblichen 40-pol. Winkel-Wannensteckers (ANNAHME, am Teil nachmessen):
+wanne_l = 20 * p + 10.16;      // Länge 60,96
+wanne_h = 8.9;                 // Höhe der Wanne (senkrecht zum Nano HAT Hacker)
+wanne_t = 9.0;                 // Tiefe von der Rückwand bis zur Steckseite
+wanne_innen_t = 6.5;           // Tiefe des Hohlraums (Steckweg)
+wanne_wand = 1.0;              // Wandstärke
+wanne_rueck_y = o_out + 1.0;   // Rückwand hinter den Lötbeinchen
+wanne_front_y = wanne_rueck_y + wanne_t;
+wanne_boden_y = wanne_front_y - wanne_innen_t;
+hdr_z = nhh_z - wanne_h / 2;   // Mitte der beiden Stiftreihen
+z_hi = hdr_z + p / 2; z_lo = hdr_z - p / 2;
+wanne_x0 = hx + 9.5 * p - wanne_l / 2;
+P("#9a9a96") difference() {
+    box([wanne_x0, wanne_rueck_y, nhh_z - wanne_h], [wanne_l, wanne_t, wanne_h]);
+    box([wanne_x0 + wanne_wand + 1.5, wanne_boden_y, nhh_z - wanne_h + wanne_wand], [wanne_l - 2 * (wanne_wand + 1.5), wanne_innen_t + 0.1, wanne_h - 2 * wanne_wand]);
+    box([hx + 9.5 * p - 2.25, wanne_front_y - 1.2, nhh_z - wanne_h - 0.1], [4.5, 1.3, wanne_wand + 0.2]);   // Kodiernut
+}
 P("gold") for (i = [0:19]) {
     box([hx + i * p - 0.32, o_out - 0.32, z_hi - 0.32], [0.64, 0.64, nhh_z + 0.8 + 1.2 - z_hi + 0.32]);   // Beinchen obere Reihe
     box([hx + i * p - 0.32, o_in - 0.32, z_lo - 0.32], [0.64, 0.64, nhh_z + 0.8 + 1.2 - z_lo + 0.32]);    // Beinchen untere Reihe
-    box([hx + i * p - 0.32, o_out - 0.32, z_hi - 0.32], [0.64, ra_body_y + 2.5 + 6 - o_out, 0.64]);        // Steckstift oben
-    box([hx + i * p - 0.32, o_in - 0.32, z_lo - 0.32], [0.64, ra_body_y + 2.5 + 6 - o_in, 0.64]);          // Steckstift unten
+    box([hx + i * p - 0.32, o_out - 0.32, z_hi - 0.32], [0.64, wanne_front_y - 0.5 - o_out, 0.64]);        // Stift oben bis in die Wanne
+    box([hx + i * p - 0.32, o_in - 0.32, z_lo - 0.32], [0.64, wanne_front_y - 0.5 - o_in, 0.64]);          // Stift unten
 }
-pin_tip_y = ra_body_y + 2.5 + 6;
-hdr_z = (z_hi + z_lo) / 2;                     // Mitte der beiden Stiftreihen
+pin_tip_y = wanne_front_y - 0.5;
 
 // ---------- Amp2 hochkant ----------
 // Echtes 3D-Modell aus dem HiFiBerry-STEP (hifiberry-amp2-1.0.1.step, als STL exportiert):
-// Platine 65 x 56 x 1,4 mm, Buchse 2x20 unten 7,15 mm tief, höchstes Bauteil (Klemmen) 14 mm.
-amp_y = pin_tip_y - 6 + 7.15;         // Rückseite der Amp2-Platine (Stifte ca. 6 mm in seiner Buchse)
+// Platine 65 x 56 (im STEP 1,4 mm, real 1,58 mm), Buchse 2x20 unten 7,15 mm hoch, Klemmen 14 mm.
+// Die Buchse des Amp2 steckt bis zum Boden in der Wanne, die Wanne hält den Amp2 unten.
+amp_d = 1.58;                         // Platinendicke Amp2 (gemessen)
+amp_y = wanne_boden_y + 7.15;         // Rückseite der Amp2-Platine
 amp_z0 = hdr_z - 3.51;                // Unterkante (Header-Mitte 3,51 mm vom Rand, laut STEP)
 amp_h = 56;
 if (show_amp) {
     // STEP-Koordinaten -> Welt: x' = x - 99.82, y' = amp_y + z, z' = amp_z0 - 100.2 - y
     P("#1d1f22") multmatrix([[1, 0, 0, -99.82], [0, 0, 1, amp_y], [0, -1, 0, amp_z0 - 100.2], [0, 0, 0, 1]])
         import("hifiberry-amp2.stl");
-    P("gold") for (i = [0:19], r = [0, 1]) box([hx + i * p - 0.32, amp_y + 1.4, hdr_z - p / 2 + r * p - 0.32], [0.64, 6.5, 0.64]);  // durchgehende Stifte vorne (laut Foto)
+    P("gold") for (i = [0:19], r = [0, 1]) box([hx + i * p - 0.32, amp_y + amp_d, hdr_z - p / 2 + r * p - 0.32], [0.64, 6.5, 0.64]);  // durchgehende Stifte vorne (laut Foto)
     // DuPont-2x20-Stecker auf den Stiften
-    P("#0e0e0e") box([hx - 1.4, amp_y + 2.0, hdr_z - 2.8], [20 * p + 0.3, 14, 5.6]);
+    P("#0e0e0e") box([hx - 1.4, amp_y + amp_d + 0.6, hdr_z - 2.8], [20 * p + 0.3, 14, 5.6]);
     wc = ["#d63a2f", "#2a2a2a", "#ee8a1c", "#e8c31a", "#2f9a4c", "#2f6fd1", "#8a4fc4", "#f4f4f0", "#8d9290", "#2a2a2a", "#e8c31a", "#2f9a4c"];
     for (k = [0:11]) P(wc[k]) hull() {
         translate([hx + 2 + k * 4, amp_y + 16.2, hdr_z]) sphere(d = 1.3, $fn = 10);
@@ -157,3 +172,5 @@ if (show_amp) {
         box([0, amp_y - 6, -8.6], [65, 42, 3]);
     }
 }
+
+echo(str("Wanne: Rückwand y ", wanne_rueck_y, ", Steckseite y ", wanne_front_y, ", Stiftmitte z ", hdr_z, ", Amp2-Rückseite y ", amp_y, ", Unterkante Amp2 z ", amp_z0));

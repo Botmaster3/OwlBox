@@ -34,8 +34,12 @@ liegt nicht auf, sondern sitzt auf vier **Distanzhülsen** 6 mm über dem Rahmen
   3,2 mm tiefen Senkung versenkt, wie beim Pi) in den 6 mm starken Fuß der Stütze. Der Fuß hat 2,5-mm-
   Kernlöcher, die Schrauben schneiden ihr Gewinde selbst. Mit `stuetze_befestigung = "einschmelz"`
   gibt es stattdessen Bohrungen für Einschmelzmuttern M3 im Fuß.
-- 4 × M2,5 × 6 Zylinderkopf (normale Maschinenschrauben) für den Amp2. Die Pfosten haben
-  Kernlöcher (2,2 mm), die Schrauben schneiden ihr Gewinde beim ersten Eindrehen selbst – langsam
+- **Wannenstecker WSC40** (40-pol., 90°, RM 2,54) von unten im äußeren Lochfeld des Nano HAT Hacker.
+  Die 2×20-Buchse des Amp2 steckt bis zum Boden in der Wanne; die Wanne hält den Amp2 unten.
+  Maße der Wanne im Modell angenommen (8,9 hoch, 9,0 tief, Steckweg 6,5) – bitte nachmessen.
+  Die unteren Amp2-Löcher liegen genau vor der Wanne und bleiben frei.
+- 2 × M2,5 × 6 Zylinderkopf (normale Maschinenschrauben) für den Amp2, nur in die **oberen** Löcher. Die Pfosten stehen neben der
+  Wanne, der Querriegel oben hat Kernlöcher (2,2 mm), die Schrauben schneiden ihr Gewinde beim ersten Eindrehen selbst – langsam
   eindrehen, nicht überdrehen. **Vorher anprobieren:** Amp2 auf die Winkelleiste stecken und prüfen,
   ob seine Löcher über den Bohrungen stehen; weicht die Höhe ab, `amp_hoehe_korr` in der `.scad`
   anpassen (+ = höher) und die Stütze neu drucken. Alternativen über `befestigung`:
