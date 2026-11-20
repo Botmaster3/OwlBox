@@ -42,7 +42,7 @@ def offsets(n, d):
     cols = math.ceil(n / 2)
     return [((k // 2 - (cols - 1) / 2) * d, ((k % 2) - 0.5) * d if n > 1 else 0) for k in range(n)]
 
-def smooth(p, it=2):
+def smooth(p, it=3):
     p = [np.array(x, float) for x in p]
     for _ in range(it):
         q = [p[0]]
@@ -51,14 +51,14 @@ def smooth(p, it=2):
         q.append(p[-1]); p = q
     return p
 
-def bundle(center, wires, d, start_out=4.0, end_in=None):
+def bundle(center, wires, d, start_out=8.0, end_in=None):
     """wires: Liste von (start, end, ...); Ader: Start -> raus aus dem Stecker -> Bündel -> Ende."""
     c = [V(*x) for x in center]
     N, B = frames(c)
     offs = offsets(len(wires), d)
     res = []
     for (s, e, approach), (a, b) in zip(wires, offs):
-        pts = [s, s + V(start_out, 0, 0)] if start_out else [s]
+        pts = [s, s + V(start_out * 0.5, 0, 0), s + V(start_out, 0, 0)] if start_out else [s]
         pts += [c[k] + a * N[k] + b * B[k] for k in range(len(c))]
         if approach is not None: pts.append(approach)
         pts.append(e)
@@ -76,7 +76,7 @@ def add(group, label, color, d, pts, pinno=None, kind="wire", width=None):
 # ---- RC522: Stecker unten am Leser (Pins in einer Reihe, x = -8,58 + 2,54*idx, Unterkante y = 40, z = -27,5)
 rc = [("SDA", 24, "weiß", 0), ("SCK", 23, "gelb", 1), ("MOSI", 19, "grün", 2), ("MISO", 21, "blau", 3),
       ("GND", 25, "schwarz", 5), ("RST", 37, "violett", 6), ("3.3V", 1, "orange", 7)]
-center = [(40, -24, -22), (45, -16, -20), (46, 24, -19), (24, 37, -19), (2, 36.5, -23)]
+center = [(46, -25, -21), (49, -14, -20), (48, 24, -19), (24, 37, -19), (2, 36.5, -23)]
 ws = [(pin(p), V(-8.58 + 2.54 * k, 40, -27.5), V(-8.58 + 2.54 * k, 37.5, -27.5)) for (_, p, _, k) in rc]
 for (lab, p, col, k), pts in zip(rc, bundle(center, ws, D_SIG)):
     add("rfid", f"RC522 {lab}", col, D_SIG, pts, p)
@@ -85,7 +85,7 @@ for (lab, p, col, k), pts in zip(rc, bundle(center, ws, D_SIG)):
 ky = [("CLK", 28, "gelb", -2), ("DT", 13, "grün", -1), ("SW", 15, "blau", 0), ("+", 17, "orange", 1), ("GND", 39, "schwarz", 2)]
 tw = [("Weiter Signal", 29, "rot", V(33.2, -42.5, 40.2)), ("Weiter GND", 30, "schwarz", V(39.5, -40, 40.2))]
 tz = [("Zurück Signal", 31, "rot", V(-40.8, -42.5, 40.2)), ("Zurück GND", 34, "schwarz", V(-34.5, -40, 40.2))]
-trunk = [(39, -39, -12), (44, -44, -6), (46, -50, 4), (46, -50, 30), (40, -50, 37)]
+trunk = [(46, -38, -12), (48, -45, -5), (47, -50, 4), (46, -50, 30), (40, -50, 37)]
 c = [V(*x) for x in trunk]; N, B = frames(c)
 order = [("tw", x) for x in tw] + [("ky", x) for x in ky] + [("tz", x) for x in tz]
 offs = offsets(len(order), D_SIG)
@@ -93,7 +93,7 @@ def branch(pts_trunk, extra, end, approach):
     return smooth(pts_trunk + [V(*q) for q in extra] + ([approach] if approach is not None else []) + [end])
 for (kind, item), (a, b) in zip(order, offs):
     p = item[1]
-    st = [pin(p), pin(p) + V(4, 0, 0)] + [c[k] + a * N[k] + b * B[k] for k in range(len(c))]
+    st = [pin(p), pin(p) + V(4, 0, 0), pin(p) + V(8, 0, 0)] + [c[k] + a * N[k] + b * B[k] for k in range(len(c))]
     if kind == "tw":
         e = item[3]; pts = branch(st, [(37 + a * 0.6, -45, 38.5)], e, e - V(0, 0, 3))
         add("taster", f"Taster „Weiter“ {item[0].split()[1]}", item[2], D_SIG, pts, p)
@@ -107,7 +107,7 @@ for (kind, item), (a, b) in zip(order, offs):
 
 # ---- Display-Strom (2-pol. Stecker an der Display-Rückseite)
 dsp = [("5 V", 4, "rot", V(72, 12.7, -20)), ("GND", 20, "schwarz", V(72, 15.2, -20))]
-for (lab, p, col, e), pts in zip(dsp, bundle([(38, -37, -33), (54, -34, -30), (66, 6, -22)], [(pin(p), e, e - V(3, 0, 0)) for (_, p, _, e) in dsp], D_PWR)):
+for (lab, p, col, e), pts in zip(dsp, bundle([(46, -37, -32), (56, -32, -29), (66, 6, -22)], [(pin(p), e, e - V(3, 0, 0)) for (_, p, _, e) in dsp], D_PWR)):
     add("display", f"Display {lab}", col, D_PWR, pts, p)
 
 # ---- Lautsprecher: Schraubklemmen oben am Amp2 (Eingang oben, y 22), Lautsprecher-Anschlüsse unten am Korb

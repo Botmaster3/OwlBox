@@ -156,21 +156,7 @@ if (show_amp) {
     P("gold") for (i = [0:19], r = [0, 1]) box([hx + i * p - 0.32, amp_y + amp_d, hdr_z - p / 2 + r * p - 0.32], [0.64, 6.5, 0.64]);  // durchgehende Stifte vorne (laut Foto)
     // DuPont-2x20-Stecker auf den Stiften
     P("#0e0e0e") box([hx - 1.4, amp_y + amp_d + 0.6, hdr_z - 2.8], [20 * p + 0.3, 14, 5.6]);
-    wc = ["#d63a2f", "#2a2a2a", "#ee8a1c", "#e8c31a", "#2f9a4c", "#2f6fd1", "#8a4fc4", "#f4f4f0", "#8d9290", "#2a2a2a", "#e8c31a", "#2f9a4c"];
-    for (k = [0:11]) P(wc[k]) hull() {
-        translate([hx + 2 + k * 4, amp_y + 16.2, hdr_z]) sphere(d = 1.3, $fn = 10);
-        translate([hx + 2 + k * 4, amp_y + 22, hdr_z - 4]) sphere(d = 1.3, $fn = 10);
-    }
-    for (k = [0:11]) P(wc[k]) hull() {
-        translate([hx + 2 + k * 4, amp_y + 22, hdr_z - 4]) sphere(d = 1.3, $fn = 10);
-        translate([20 + k * 1.8, amp_y + 34, -7]) sphere(d = 1.3, $fn = 10);
-    }
-    // Halterung
-    P("#3f6fb0") {
-        for (x = [0, 59.5]) box([x, amp_y - 6, -8.6], [5.5, 6, amp_z0 + amp_h + 8.6]);
-        box([0, amp_y - 6, amp_z0 + amp_h - 6], [65, 6, 6]);
-        box([0, amp_y - 6, -8.6], [65, 42, 3]);
-    }
+    // Die Adern am Stecker zeichnet adern.py einzeln, jede an ihrem Pin (Belegung laut Lötplan).
 }
 
 echo(str("Wanne: Rückwand y ", wanne_rueck_y, ", Steckseite y ", wanne_front_y, ", Stiftmitte z ", hdr_z, ", Amp2-Rückseite y ", amp_y, ", Unterkante Amp2 z ", amp_z0));
