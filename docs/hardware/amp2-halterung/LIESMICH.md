@@ -40,7 +40,7 @@ liegt nicht auf, sondern sitzt auf vier **Distanzhülsen** 6 mm über dem Rahmen
   Die unteren Amp2-Löcher liegen genau vor der Wanne und bleiben frei.
 - 2 × M2,5 × 6 Zylinderkopf (normale Maschinenschrauben) für den Amp2, nur in die **oberen** Löcher. Die Pfosten stehen neben der
   Wanne, der Querriegel oben hat Kernlöcher (2,2 mm), die Schrauben schneiden ihr Gewinde beim ersten Eindrehen selbst – langsam
-  eindrehen, nicht überdrehen. **Vorher anprobieren:** Amp2 auf die Winkelleiste stecken und prüfen,
+  eindrehen, nicht überdrehen. **Vorher anprobieren:** Amp2 in den Wannenstecker stecken und prüfen,
   ob seine Löcher über den Bohrungen stehen; weicht die Höhe ab, `amp_hoehe_korr` in der `.scad`
   anpassen (+ = höher) und die Stütze neu drucken. Alternativen über `befestigung`:
   `"einschmelz"` (Einschmelzmuttern M2,5, Bohrung 3,6 mm, dann M2,5 × 5) oder `"langloch"`
