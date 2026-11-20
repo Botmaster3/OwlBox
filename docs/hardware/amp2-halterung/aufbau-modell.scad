@@ -34,7 +34,41 @@ P("#1f7a3e") box([0, -56, -1.6], [85, 56, 1.6]);                      // Platine
 P("#c8ccd0") box([65, -54, 0], [21, 17, 13.5]);                       // LAN
 P("#c8ccd0") for (y = [-35, -17]) box([69, y, 0], [18, 14.5, 16]);    // USB
 P("#2b6bd6") for (y = [-35, -17]) box([86.5, y + 2, 2], [0.5, 10, 12]);
-P("#b8892f") for (x = [3.5, 61.5], y = [-3.5, -52.5]) translate([x, y, 0]) cylinder(d = 5, h = 8);   // Messing-Abstandshalter
+// ---------- GeeekPi-Kit: Befestigung (Lieferumfang laut Herstellerbild) ----------
+// Wärmeleitpad für die Platine (42 x 53 x 2) zwischen Alu-Unterteil und Pi
+P("#9cc6ee") box([8, -54.5, -1.65], [53, 42, 0.05]);
+// 2 Wärmeleitpads auf SoC (17 x 17 x 1,5) und RAM (15 x 12 x 2)
+P("#f2a7c3") box([20, -38, 1], [17, 17, 1.5]);
+P("#f2a7c3") box([21, -21, 1], [15, 12, 2]);
+// 4 Kupfersäulen M2,5 x 7 (+6 Gewindezapfen nach oben), Sechskant 5 mm
+P("#b8892f") for (x = [3.5, 61.5], y = [-3.5, -52.5]) translate([x, y, 0]) {
+    cylinder(d = 5.77, h = 7, $fn = 6);
+    cylinder(d = 2.4, h = 13, $fn = 12);
+}
+// Stahlbügel A (GPIO-Seite, gekröpft um die Stiftleiste) und B (gegenüber), 0,7 mm
+buegel_d = 0.7;
+P("#a9adb1") difference() {
+    union() {
+        // A: Laschen an den Säulen, dazwischen nach innen versetzt (Stiftleiste frei)
+        for (x = [3.5, 61.5]) translate([x, -3.5, 7]) cylinder(d = 6, h = buegel_d, $fn = 24);
+        hull() { translate([0.5, -6.5, 7]) cube([6, 3, buegel_d]); translate([0.5, -14, 7]) cube([6, 3, buegel_d]); }
+        translate([0.5, -14, 7]) cube([64, 5, buegel_d]);
+        hull() { translate([58.5, -6.5, 7]) cube([6, 3, buegel_d]); translate([58.5, -14, 7]) cube([6, 3, buegel_d]); }
+        // B: gerade an der Gegenseite
+        translate([0.5, -55.5, 7]) cube([64, 6, buegel_d]);
+    }
+    for (x = [3.5, 61.5], y = [-3.5, -52.5]) translate([x, y, 6]) cylinder(d = 2.7, h = 3, $fn = 16);
+    for (y = [-11.5, -52.5]) translate([32.5, y, 6]) cylinder(d = 2.7, h = 3, $fn = 16);
+}
+// 2 Hülsen 5,8 / 2,7 x 3,3 zwischen Bügel A und Nano HAT Hacker
+P("#e6e6e6") for (x = [3.5, 61.5]) translate([x, -3.5, 7 + buegel_d]) difference() { cylinder(d = 5.8, h = 3.3, $fn = 24); translate([0, 0, -1]) cylinder(d = 2.7, h = 6, $fn = 16); }
+// 4 Rändelmuttern M2,5 x 6 (handfest): GPIO-Seite auf dem Nano HAT Hacker, Gegenseite auf Bügel B
+P("#c9a227") for (x = [3.5, 61.5]) {
+    translate([x, -3.5, 11.8]) cylinder(d = 4.6, h = 6, $fn = 20);
+    translate([x, -52.5, 7 + buegel_d]) cylinder(d = 4.6, h = 6, $fn = 20);
+}
+// 2 Schrauben M2,5 x 6 in den Mittellöchern der Bügel (Kreuzschlitz)
+P("#8a8f94") for (y = [-11.5, -52.5]) translate([32.5, y, 7 + buegel_d]) cylinder(d = 4.5, h = 1.7, $fn = 20);
 P("#222") box([hx - 1.27, -6.04, 0], [20 * p, 5.08, 2.5]);            // Header-Sockel
 P("gold") for (i = [0:19], y = [row_even, row_odd]) box([hx + i * p - 0.32, y - 0.32, 0], [0.64, 0.64, 8.5]);
 P("#eee") box([60, -12, 0], [6, 4, 4]);                               // Lüfterstecker

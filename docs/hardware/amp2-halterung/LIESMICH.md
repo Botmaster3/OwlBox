@@ -18,6 +18,7 @@ liegt nicht auf, sondern sitzt auf vier **Distanzhülsen** 6 mm über dem Rahmen
 | `schlitten.scad` | Konstruktion aller Teile (Maße oben in der Datei) |
 | `schlitten.stl` | Teil 1: Rahmen, druckfertig ausgerichtet (Oberseite aufs Bett) |
 | `amp2-stuetze.stl` | Teil 2, druckfertig ausgerichtet (Amp2-Anlagefläche aufs Bett) |
+| `nhh-huelsen.stl` | 2 Hülsen Ø 5,8 / 2,7 × 3,3 mm zwischen Stahlbügel A des GeeekPi-Kühlers und dem Nano HAT Hacker |
 | `distanzhuelsen.stl` | Teil 4: 4 Distanzhülsen Ø 7 × 6 mm zwischen Rahmen und Alu-Platte |
 
 **Material/Druck:** PETG oder ASA, 4 Wände, 30–40 % Füllung, keine Stützen nötig.

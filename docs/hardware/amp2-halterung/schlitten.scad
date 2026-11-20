@@ -16,6 +16,7 @@
 // Ausgabe: openscad -D 'teil="schlitten"' -o schlitten.stl schlitten.scad
 //          openscad -D 'teil="stuetze"'   -o amp2-stuetze.stl schlitten.scad
 //          openscad -D 'teil="huelsen"'        -o distanzhuelsen.stl schlitten.scad
+//          openscad -D 'teil="nhh_huelsen"'    -o nhh-huelsen.stl schlitten.scad
 //          teil="alles" zeigt alles in Einbaulage.
 //
 // Mit abstand_hinten wird die Lage des Pi in Längsrichtung eingestellt; Holme und Füße reichen
@@ -199,6 +200,10 @@ module abstandshalter_alle() {
 // Stütze mit der Amp2-Anlagefläche aufs Bett.
 if (teil == "schlitten") multmatrix([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, oben_y], [0, 0, 0, 1]]) schlitten();
 else if (teil == "stuetze") multmatrix([[0, 0, 1, 0], [0, 1, 0, 0], [-1, 0, 0, amp_rueck_x], [0, 0, 0, 1]]) stuetze();
+else if (teil == "nhh_huelsen") {
+    // 2 Hülsen zwischen Stahlbügel A des GeeekPi-Kühlers und Nano HAT Hacker (innen 2,7, außen 5,8, 3,3 lang)
+    for (i = [0:1]) translate([i * 9, 0, 0]) difference() { cylinder(d = 5.8, h = 3.3, $fn = 48); translate([0, 0, -1]) cylinder(d = 2.7, h = 6, $fn = 32); }
+}
 else if (teil == "huelsen") { for (i = [0:3]) translate([i * (huelse_d + 4), 0, 0]) huelse(); }
 else {
     translate([0, 0, verschub]) { color("#e07b39") schlitten(); color("#3f6fb0") stuetze(); color("#c9c9c9") huelsen_einbau(); }
