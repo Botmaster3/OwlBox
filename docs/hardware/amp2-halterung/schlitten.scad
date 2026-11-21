@@ -8,8 +8,9 @@
 //   Querstege. Holme und Füße laufen über die ganze Nut von der Rückwand bis zur Frontplatte
 //   (die früheren Abstandshalter sind angeformt), so steht der Schlitten ohne Zusatzteile fest. Die Alu-Platte des GeeekPi-Kühlers mit dem Pi 5 (Pi längs, GPIO-Kante nach rechts)
 //   sitzt auf vier Distanzhülsen (Teil 4) über den Querstegen, darunter bleibt Luft. Verschraubung
-//   von unten mit Zylinderkopfschrauben M2,5 (Kopf versenkt) durch Steg, Hülse und Alu-Platte in die
-//   Messing-Abstandshalter des Kühlers.
+//   von unten mit Zylinderkopfschrauben M2,5 (Kopf versenkt) ganz durch: Steg, Hülse, Alu-Platte, Pi,
+//   gedruckter Abstandshalter (Teil 5, statt der Kupfersäulen), Stahlbügel und auf der GPIO-Seite
+//   Hülse + Nano HAT Hacker; oben je eine Mutter.
 // Teil 2 „stuetze“: zwei Pfosten + Querstrebe, an denen der Amp2 (65 x 56) mit 4 x M2,5
 //   festgeschraubt wird (normale Schrauben schneiden ihr Gewinde selbst, wahlweise Einschmelzmuttern), Fuß mit 2 x M3 von unten durch die Querstege des Rahmens verschraubt (Gewinde selbstschneidend im Fuß).
 //
@@ -17,12 +18,13 @@
 //          openscad -D 'teil="stuetze"'   -o amp2-stuetze.stl schlitten.scad
 //          openscad -D 'teil="huelsen"'        -o distanzhuelsen.stl schlitten.scad
 //          openscad -D 'teil="nhh_huelsen"'    -o nhh-huelsen.stl schlitten.scad
+//          openscad -D 'teil="pi_abstand"'     -o pi-abstandshalter.stl schlitten.scad
 //          teil="alles" zeigt alles in Einbaulage.
 //
 // Mit abstand_hinten wird die Lage des Pi in Längsrichtung eingestellt; Holme und Füße reichen
 //   immer über die ganze Nut (früher getrennte Abstandshalter, jetzt angeformt).
 
-teil = "alles";          // "schlitten" | "stuetze" | "huelsen" | "alles"
+teil = "alles";          // "schlitten" | "stuetze" | "huelsen" | "nhh_huelsen" | "pi_abstand" | "alles"
 
 /* [Gehäuse / Schienen] */
 nut_x = [-28.7, 28.3];   // Mitten der Bodennuten
@@ -55,7 +57,12 @@ steg_b = 10;             // Breite der Querstege
 holm_b = 10;             // Breite des linken Längsholms
 holm_rechts = [23.3, 33.3]; // rechter Holm über der rechten Nut
 huelse_d = 7;            // Außendurchmesser der Distanzhülsen
-schraube_alt = 10;       // Länge der GeeekPi-Schrauben unter der Alu-Platte (am eigenen Kit messen)
+alu_d = 7;               // Dicke der GeeekPi-Alu-Platte (Armor-Unterteil)
+pcb_d = 1.6;             // Pi-Platine
+abstand_h = 7;           // gedruckte Abstandshalter auf dem Pi (= Höhe der Kupfersäulen)
+abstand_d = 6;           // Außendurchmesser (Pi-Sperrfläche um die Löcher: Ø 6)
+buegel_d = 0.7;          // Stahlbügel A/B des Kühlers
+nhh_stapel = 3.3 + 0.8;  // GPIO-Seite: Hülse + Nano HAT Hacker
 
 /* [Pi 5 (längs), wie in der Einbauprüfung] */
 // Pi-Löcher im Gehäuse: X = 18 - (3,5 | 52,5), Z = -58 + (3,5 | 61,5)
@@ -107,7 +114,9 @@ laenge_vorne = front_z - (platte_z[1] + verschub) - spiel_laenge;
 hub = luft + platte_d - 3;                             // Pi und Amp2 sitzen so viel höher als ursprünglich gezeichnet
 amp_oben = amp_oben_y + hub;
 amp_loecher_y = [for (y = amp_loch_y) y + hub + amp_hoehe_korr];
-echo(str("Schrauben Alu-Platte: M2,5 Zylinderkopf ca. ", schraube_alt + platte_d - zk_h + luft, " mm (Originalschraube ", schraube_alt, " mm), Pi/Amp2 ", hub, " mm höher als ursprünglich"));
+klemm_b = platte_d - zk_h + luft + alu_d + pcb_d + abstand_h + buegel_d;   // Gegenseite bis Oberkante Bügel B
+klemm_a = klemm_b + nhh_stapel;                                          // GPIO-Seite bis Oberkante Nano HAT Hacker
+echo(str("Pi-Schrauben M2,5 Zylinderkopf von unten: GPIO-Seite Klemmlänge ", klemm_a, " mm -> M2,5 x 35 + Mutter, Gegenseite ", klemm_b, " mm -> M2,5 x 30 + Rändelmutter; Pi/Amp2 ", hub, " mm höher als ursprünglich"));
 echo(str("Amp2-Stütze: 2 x M3 x 8 Zylinderkopf von unten (", platte_d - m3_kopf_h, " mm Steg + ", flansch_d - 1, " mm Gewinde im Fuß)"));
 echo(str("Schlitten mit angeformten Abstandshaltern: ", front_z - rueck_z - 2 * spiel_laenge, " mm lang"));
 
@@ -202,6 +211,10 @@ else if (teil == "stuetze") multmatrix([[0, 0, 1, 0], [0, 1, 0, 0], [-1, 0, 0, a
 else if (teil == "nhh_huelsen") {
     // 2 Hülsen zwischen Stahlbügel A des GeeekPi-Kühlers und Nano HAT Hacker (innen 2,7, außen 5,8, 3,3 lang)
     for (i = [0:1]) translate([i * 9, 0, 0]) difference() { cylinder(d = 5.8, h = 3.3, $fn = 48); translate([0, 0, -1]) cylinder(d = 2.7, h = 6, $fn = 32); }
+}
+else if (teil == "pi_abstand") {
+    // 4 Abstandshalter zwischen Pi-Platine und Stahlbügeln (ersetzen die Kupfersäulen)
+    for (i = [0:3]) translate([i * (abstand_d + 4), 0, 0]) difference() { cylinder(d = abstand_d, h = abstand_h, $fn = 48); translate([0, 0, -1]) cylinder(d = schraube_pi, h = abstand_h + 2, $fn = 32); }
 }
 else if (teil == "huelsen") { for (i = [0:3]) translate([i * (huelse_d + 4), 0, 0]) huelse(); }
 else {

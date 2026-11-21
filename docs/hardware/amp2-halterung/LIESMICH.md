@@ -20,16 +20,21 @@ liegt nicht auf, sondern sitzt auf vier **Distanzhülsen** 6 mm über dem Rahmen
 | `amp2-stuetze.stl` | Teil 2, druckfertig ausgerichtet (Amp2-Anlagefläche aufs Bett) |
 | `nhh-huelsen.stl` | 2 Hülsen Ø 5,8 / 2,7 × 3,3 mm zwischen Stahlbügel A des GeeekPi-Kühlers und dem Nano HAT Hacker |
 | `distanzhuelsen.stl` | Teil 4: 4 Distanzhülsen Ø 7 × 6 mm zwischen Rahmen und Alu-Platte |
+| `pi-abstandshalter.stl` | Teil 5: 4 Abstandshalter Ø 6 / 2,8 × 7 mm auf dem Pi, ersetzen die Kupfersäulen des GeeekPi-Kits |
 
 **Material/Druck:** PETG oder ASA, 4 Wände, 30–40 % Füllung, keine Stützen nötig.
 
 **Schrauben/Teile:**
-- 4 × **M2,5 Zylinderkopf** (ISO 4762 / DIN 912), ca. **9 mm länger als die GeeekPi-Schrauben**
-  unter der Alu-Platte (bei 10-mm-Originalschrauben also M2,5 × 20, M2,5 × 18 geht auch) – von unten
-  durch Rahmen, Distanzhülse und Alu-Platte in die Messing-Abstandshalter des Kühlers. Der Kopf
-  sitzt in einer 2,8 mm tiefen Senkung (Ø 5 mm) ganz im Rahmen und schleift nicht auf den Schienen.
-  Die Länge der Originalschrauben am eigenen Kit messen (`schraube_alt` in der `.scad`, die passende
-  Länge steht im Konsolenfenster).
+- **Pi: von unten ganz durchgeschraubt.** Die Kupfersäulen des GeeekPi-Kits entfallen, an ihrer Stelle
+  sitzen 4 gedruckte Abstandshalter (Teil 5, 7 mm hoch wie die Säulen). Jede Schraube geht von unten durch
+  Rahmen, Distanzhülse, Alu-Platte, Pi, Abstandshalter und Stahlbügel, der Kopf sitzt in einer 2,8 mm
+  tiefen Senkung (Ø 5 mm) ganz im Rahmen.
+  - **GPIO-Seite:** 2 × **M2,5 × 35 Zylinderkopf** (ISO 4762 / DIN 912), zusätzlich durch Hülse und
+    Nano HAT Hacker, oben eine **flache Sechskantmutter M2,5** (DIN 934, 2 mm). Klemmlänge 29,1 mm, es
+    bleiben ca. 4 mm Überstand; am USB-Ende ist darüber nur 0,3 mm Luft zu den Kühlrippen, also nicht länger.
+  - **Gegenseite:** 2 × **M2,5 × 30 Zylinderkopf**, oben auf Stahlbügel B die Rändelmuttern aus dem Kit
+    (Klemmlänge 25 mm, knapp 5 mm Gewinde in der Rändelmutter).
+  - Die Muttern nur handfest anziehen, die gedruckten Abstandshalter tragen, quetschen aber nicht beliebig.
 - 2 × **M3 × 8 Zylinderkopf** für die Amp2-Stütze: von unten durch die beiden Querstege (Kopf in einer
   3,2 mm tiefen Senkung versenkt, wie beim Pi) in den 6 mm starken Fuß der Stütze. Der Fuß hat 2,5-mm-
   Kernlöcher, die Schrauben schneiden ihr Gewinde selbst. Mit `stuetze_befestigung = "einschmelz"`

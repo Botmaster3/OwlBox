@@ -40,10 +40,10 @@ P("#9cc6ee") box([8, -54.5, -1.65], [53, 42, 0.05]);
 // 2 Wärmeleitpads auf SoC (17 x 17 x 1,5) und RAM (15 x 12 x 2)
 P("#f2a7c3") box([20, -38, 1], [17, 17, 1.5]);
 P("#f2a7c3") box([21, -21, 1], [15, 12, 2]);
-// 4 Kupfersäulen M2,5 x 7 (+6 Gewindezapfen nach oben), Sechskant 5 mm
-P("#b8892f") for (x = [3.5, 61.5], y = [-3.5, -52.5]) translate([x, y, 0]) {
-    cylinder(d = 5.77, h = 7, $fn = 6);
-    cylinder(d = 2.4, h = 13, $fn = 12);
+// 4 gedruckte Abstandshalter Ø 6 / 2,8 x 7 (statt der GeeekPi-Kupfersäulen), M2,5 von unten durch
+P("#ece3c8") for (x = [3.5, 61.5], y = [-3.5, -52.5]) translate([x, y, 0]) difference() {
+    cylinder(d = 6, h = 7, $fn = 32);
+    translate([0, 0, -1]) cylinder(d = 2.8, h = 9, $fn = 16);
 }
 // Stahlbügel A (GPIO-Seite, gekröpft um die Stiftleiste) und B (gegenüber), 0,7 mm
 buegel_d = 0.7;
@@ -62,10 +62,14 @@ P("#a9adb1") difference() {
 }
 // 2 Hülsen 5,8 / 2,7 x 3,3 zwischen Bügel A und Nano HAT Hacker
 P("#e6e6e6") for (x = [3.5, 61.5]) translate([x, -3.5, 7 + buegel_d]) difference() { cylinder(d = 5.8, h = 3.3, $fn = 24); translate([0, 0, -1]) cylinder(d = 2.7, h = 6, $fn = 16); }
-// 4 Rändelmuttern M2,5 x 6 (handfest): GPIO-Seite auf dem Nano HAT Hacker, Gegenseite auf Bügel B
-P("#c9a227") for (x = [3.5, 61.5]) {
-    translate([x, -3.5, 11.8]) cylinder(d = 4.6, h = 6, $fn = 20);
-    translate([x, -52.5, 7 + buegel_d]) cylinder(d = 4.6, h = 6, $fn = 20);
+// GPIO-Seite: flache Sechskantmuttern M2,5 (DIN 934, SW 5, 2 hoch) auf dem Nano HAT Hacker,
+// Gegenseite: Rändelmuttern M2,5 x 6 aus dem Kit auf Bügel B
+P("#7d8288") for (x = [3.5, 61.5]) translate([x, -3.5, 11.8]) cylinder(d = 5.77, h = 2, $fn = 6);
+P("#c9a227") for (x = [3.5, 61.5]) translate([x, -52.5, 7 + buegel_d]) cylinder(d = 4.6, h = 6, $fn = 20);
+// Schäfte der durchgehenden Pi-Schrauben (Köpfe unten im Schlitten): GPIO-Seite M2,5 x 35, Gegenseite M2,5 x 30
+P("#5a5f66") for (x = [3.5, 61.5]) {
+    translate([x, -3.5, -8.6]) cylinder(d = 2.4, h = 25.8, $fn = 16);
+    translate([x, -52.5, -8.6]) cylinder(d = 2.4, h = 20.8, $fn = 16);
 }
 // 2 Schrauben M2,5 x 6 in den Mittellöchern der Bügel (Kreuzschlitz)
 P("#8a8f94") for (y = [-11.5, -52.5]) translate([32.5, y, 7 + buegel_d]) cylinder(d = 4.5, h = 1.7, $fn = 20);
@@ -111,7 +115,7 @@ P("#141414") box([hx - 1.27 - 0.1, -6.1, 2.5], [20 * p + 0.2, 5.2, 8.5]);    // 
 P("gold") for (i = [0:19], y = [row_even, row_odd]) box([hx + i * p - 0.32, y - 0.32, nhh_z], [0.64, 0.64, 2.2]);  // Beinchen der Buchse (oben)
 P("#101010") difference() {
     box([0, nhh_y0, nhh_z], [65, 19, 0.8]);
-    for (x = [3.5, 61.5], y = [nhh_y0 + 2.6, nhh_y0 + 15.2]) translate([x, y, nhh_z - 1]) cylinder(d = 2.7, h = 3);
+    for (x = [3.5, 61.5], y = [-3.5, -3.5 + 12.7]) translate([x, y, nhh_z - 1]) cylinder(d = 2.7, h = 3);   // Löcher auf der Säulenachse
 }
 P("#d9b44a") for (i = [0:19], y = [row_even, row_odd, o_in, o_out]) translate([hx + i * p, y, nhh_z + 0.8]) cylinder(d = 1.6, h = 0.05, $fn = 12);
 P("#eeeeee") for (i = [0:19]) box([hx + i * p - 0.05 + p / 2, nhh_y0 + 6.2, nhh_z + 0.8], [0.1, 6.5, 0.05]);
