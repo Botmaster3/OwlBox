@@ -152,7 +152,7 @@ bleibt in der Git-Historie dieser Datei erhalten, falls je wieder gebraucht.
 Wie beim bisherigen Display sitzt es **nicht** auf dem 40-Pin-Header - Bild
 und Touch laufen über das DSI-Flachbandkabel (eigener Steckplatz auf dem
 Pi, neben den HDMI-Buchsen), keine Steckplatz-Kollision mit dem HiFiBerry,
-der normal direkt auf dem 40-Pin-Header sitzt.
+der über Nano HAT Hacker und Wannenstecker am 40-Pin-Header hängt.
 
 Die Adapter-/Power-Platine des Displays braucht vermutlich weiterhin 4
 Jumper-/Dupont-Kabel zum Pi (Strom + I2C für den Touch-Controller), analog
@@ -430,78 +430,104 @@ zwei 2-polige Federklemmen direkt auf der Platine (eine pro Kanal, jeweils
 - Am Lautsprecher selbst hängt der Anschluss vom jeweiligen Modell ab
   (blanker Draht, Flachsteckhülsen/Bananas oder Lötfahnen).
 
-### Nicht mehr direkt aufgesteckt: Anschluss über Adapter-Platine
+### Nicht mehr direkt aufgesteckt: Anschluss über Nano HAT Hacker und Wannenstecker
 
 **Dieser Abschnitt ist noch nicht an echter Hardware verifiziert.** Wegen
 des Kühlkörpers auf dem Pi 5 sitzt der Amp2 nicht mehr direkt gestapelt auf
-dem Pi-eigenen 40-Pin-Header, sondern auf einem eigenen, auf der
-Adapter-Platine aufgelöteten 40-Pin-Stecker. Wichtig: Der Amp2 ist ein
-**HAT** und hat - anders als RC522/Taster/Encoder - keine einzelnen
-Lötpads für BCLK/LRCLK/SDA/etc., sondern ausschließlich diesen einen
-kompletten 40-Pin-Header als Schnittstelle. Er kann also nicht wie die
-übrigen Bauteile per Einzel-Jumperkabel angeschlossen werden.
+dem Pi-eigenen 40-Pin-Header, sondern steht hochkant daneben. Der Amp2 ist
+ein **HAT** und hat - anders als RC522/Taster/Encoder - keine einzelnen
+Lötpads für BCLK/LRCLK/SDA/etc., sondern ausschließlich seinen kompletten
+40-Pin-Header als Schnittstelle.
 
-Der Aufbau in zwei Schritten:
+Der Aufbau, alle 40 Pins gehen 1:1 durch:
 
-1. Auf die Adapter-Platine wird eine vollständige 40-Pin-Buchse gelötet.
-   Der Amp2 steckt komplett und mechanisch genau wie bei einem normalen
-   Pi-Stack auf diese Buchse - exakt wie sonst direkt auf den Pi.
-2. Von dieser 40-Pin-Buchse wird über einen zweiten Stecker **nur** die
-   tatsächlich benötigte Teilmenge der Pins (siehe Tabellen unten) mit
-   dünnerem Kabel zum Pi-eigenen Header weiterverbunden. Die übrigen
-   Pin-Positionen der Buchse bleiben mechanisch belegt, aber elektrisch
-   unbeschaltet.
+1. **Gerade 2×20-Buchse** auf dem Pi 5.
+2. Darauf der **Pimoroni Nano HAT Hacker**, der seine beiden Lochfelder 1:1
+   verbindet.
+3. **Winkel-Wannenstecker WSC40** (40-pol., 90°) **oben** auf dem Nano HAT
+   Hacker (Seite weg vom Pi), im äußeren Lochfeld, Steckseite nach außen zum
+   Amp2, gelötet auf der Unterseite.
+4. Der **Amp2** steckt hochkant mit seiner 2×20-Buchse in der Wanne.
 
-Eine bebilderte Übersicht dazu (inkl. aller anderen Bauteile) gibt es in
-`docs/owlbox-adapter-wiring-pi5.svg`.
+**Den Wannenstecker nie von unten einlöten.** Von unten eingelötet kommen
+die beiden Stiftreihen am Amp2 vertauscht an - Amp2-Pin 2 mit 5 V landet auf
+Pi-Pin 1 (3,3 V). Genau das hat einen Pi 5 zerstört. Kodiernut und Dreieck
+auf der Wanne taugen nicht zur Orientierung, nur die Messung.
 
-Alle sechs für diesen Anschluss relevanten Signal-/Steuerleitungen, wie
-oben schon einzeln erwähnt:
+Der frühere Weg über eine eigene Adapter-Platine bzw. Lochraster, von der
+nur eine Teilmenge der Pins zum Pi weiterverdrahtet wird, ist **abgelöst**.
+`docs/owlbox-adapter-wiring-pi5.svg` zeigt noch diesen alten Weg und ist für
+den Amp2-Anschluss überholt.
+
+Maßgeblich für Bau, Schrauben, Halterung und die Prüfung ist
+[`docs/hardware/amp2-halterung/LIESMICH.md`](hardware/amp2-halterung/LIESMICH.md).
+
+#### Pflicht vor dem ersten Einschalten (Kurzfassung)
+
+Jedes Mal, wenn Wannenstecker, Nano HAT Hacker, Amp2 oder DuPont-Stecker neu
+gelötet oder gesteckt wurden. **Der Pi ist dabei nicht eingesteckt.** Die
+vollständigen Messpunkte stehen in der LIESMICH, Abschnitt „Pflicht vor dem
+ersten Einschalten" - diese Kurzfassung ersetzt sie nicht.
+
+1. **Durchgang ohne Strom** (ohne Pi, ohne Netzteil, DuPont-Stecker ab): von
+   der Buchse unten am Nano HAT Hacker zu den Stiften vorn am Amp2 muss jeder
+   Pin auf sich selbst piepen (1→1, 2→2, ...), nie auf den Nachbarn (1→2,
+   2→1 = Reihen vertauscht). Lötstellen auf Zinnbrücken prüfen.
+2. **Spannung ohne Pi:** Netzteil an die Hohlbuchse des Amp2, an der Buchse
+   (Pi-Seite) gegen Pin 6 messen: Pin 2 und 4 etwa 5,0-5,2 V, an keinem
+   anderen Pin 5 V, alle Signal-Pins unter 3,6 V. Dann Netzteil ab.
+3. **DuPont-Stecker** erst danach aufstecken und Schritt 2 wiederholen.
+4. **Nie gleichzeitig** USB-C am Pi und Netzteil am Amp2.
+
+Erst danach den Pi aufstecken und einschalten.
+
+#### Belegte Signale
+
+Elektrisch verbunden sind alle 40 Pins; der Amp2 nutzt davon diese
+Signal-/Steuerleitungen:
 
 | HiFiBerry Amp2 | Pi-Pin (BCM) | Zweck |
 |---|---|---|
 | BCLK | GPIO18 | I2S-Bit-Clock |
 | LRCLK/WS | GPIO19 | I2S-Wortauswahl (links/rechts) |
-| DATA | GPIO21 (PCM_DOUT) | I2S-Audiodaten vom Pi zum Verstärker - ohne diese Ader kein Ton |
-| - | GPIO20 (PCM_DIN) | I2S-Eingang am Pi (vom Amp2 für reine Wiedergabe ungenutzt, trotzdem verbinden) |
+| DATA | GPIO21 (PCM_DOUT) | I2S-Audiodaten vom Pi zum Verstärker - ohne diese Leitung kein Ton |
+| - | GPIO20 (PCM_DIN) | I2S-Eingang am Pi (vom Amp2 für reine Wiedergabe ungenutzt) |
 | SDA | GPIO2 | I2C-Datenleitung (Verstärkersteuerung, Lautstärke/Mute-Register) |
 | SCL | GPIO3 | I2C-Taktleitung (Verstärkersteuerung) |
 
-Dazu **Stromversorgung, getrennt von den Signalleitungen zu betrachten**:
+**Offener Punkt GPIO17:** Laut HiFiBerry ist GPIO17 auf manchen ihrer Boards
+der Reset der Endstufe; für den Amp2 ist GPIO17 dort nicht als belegt
+angegeben. `config/config.example.yaml` legt den Taster des
+Helligkeits-Encoders auf GPIO17 (`gpio.brightness_encoder_switch: 17`, auch
+der Standardwert in `owlbox/config.py`). Weil jetzt alle 40 Pins zum Amp2
+durchgehen, hängt dieser Pin elektrisch auch am Amp2. Ob das am Amp2
+unkritisch ist oder der Taster auf einen anderen Pin umziehen sollte, ist
+**noch nicht entschieden und nicht an echter Hardware geprüft**.
 
-| HiFiBerry Amp2 | Pi-Pin (physisch) | Zweck |
-|---|---|---|
-| 5V | Pin 2 und Pin 4 (beide, siehe unten) | Versorgung des kompletten Verstärkers inkl. Lautsprecherausgang |
-| GND | mindestens 1-2 der GND-Pins (z.B. 6, 9, 14) | Masse |
+#### Stromversorgung: der Amp2 speist den Pi
 
-**Wichtig, unabhängig von echter Hardware ableitbar (Elektrotechnik, nicht
-projektspezifisch getestet):** Anders als bei RC522/Tastern/Encodern, die
-nur Milliampere-Signalpegel führen, zieht der Amp2 seine komplette
-Lautsprecher-Ausgangsleistung direkt aus der 5V-Schiene (Class-D-Verstärker
-- die Ausgangsleistung kommt praktisch 1:1 aus der Versorgungsspannung,
-nicht aus einer separaten Verstärkerstufe). Bei Zimmerlautstärke können das
-ohne Weiteres deutlich über 1A sein, kurzzeitig bei Bässen/hoher Lautstärke
-auch mehr. Für diese eine Verbindung **nicht** dieselben dünnen
-Jumper-/Dupont-Kabel wie für RC522/Taster/Encoder verwenden (typischerweise
-nur für < 1A ausgelegt, spürbarer Spannungsabfall bei mehr) - stattdessen:
+| Wo | Was |
+|---|---|
+| Hohlbuchse am Amp2 | Netzteil 12-24 V - die einzige Stromquelle der Box |
+| Pin 2 und Pin 4 (physisch) | 5 V **vom Amp2 zum Pi** |
+| GND-Pins | Masse, alle 1:1 durchverbunden |
 
-- Beide 5V-Pins (2 und 4) UND mehrere GND-Pins parallel nutzen, nicht nur je
-  einen - reduziert den Übergangswiderstand.
-- Kurze Silikon-Litze mit 0,25 mm² (AWG 24) pro Pin - dicker passt an einen
-  Pin im 2,54-mm-Raster meist nicht mehr, deshalb mehrere Pins parallel (siehe
-  `docs/loetplan/OwlBox-Loetplan.pdf`) - statt
-  Standard-Dupont-Kabel für genau diese beiden Adern.
+Die Lautsprecher-Ausgangsleistung kommt aus dem Netzteil an der Hohlbuchse,
+nicht aus der 5-V-Schiene des Pi. Über Pin 2/4 fließt in die andere Richtung
+der Strom für Pi 5, Lüfter und alles, was am Pi hängt. Deshalb:
+
+- **Nie gleichzeitig USB-C am Pi und Netzteil am Amp2** - auch nicht kurz zum
+  Testen.
+- Ein vertauschter Kontakt legt 5 V auf Pins, die nur 3,3 V vertragen -
+  daher die Pflicht-Prüfung oben.
 - Nach dem Zusammenbau prüfen: `vcgencmd get_throttled` sollte `0x0` zeigen
-  (keine Unterspannung); bei hörbarem Verzerren/Aussetzern unter Last zuerst
-  hier ansetzen, bevor andere Ursachen gesucht werden.
-- **Kein 3.3V-Pin nötig** - der Amp2 hat kein `ID_SD`/`ID_SC`-EEPROM, über
-  das dieses Projekt ihn erkennen lässt (der Overlay wird manuell in
-  `config.txt` eingetragen, s.o.), entsprechend bleibt auch der sonst dafür
-  reservierte 3.3V-Pin unbenutzt.
+  (keine Unterspannung); bei Aussetzern oder Neustarts unter Last zuerst hier
+  ansetzen. Ob die 5-V-Versorgung des Amp2 für den kompletten Aufbau reicht,
+  ist noch **nicht an echter Hardware verifiziert**.
 
-Die genaue Stromaufnahme steht im Datenblatt des Amp2 (HiFiBerry-eigene
-Seite) - vor dem endgültigen Verkabeln dort noch einmal gegenprüfen, welcher
-Peak-Strom bei voller Lautstärke/4-Ω-Last tatsächlich zu erwarten ist.
+Die genaue Belastbarkeit der 5-V-Versorgung und das zulässige Netzteil
+stehen im Datenblatt des Amp2 (HiFiBerry-eigene Seite) - vor dem
+endgültigen Aufbau dort noch einmal gegenprüfen.
 
 ## AirPlay (optional, shairport-sync)
 

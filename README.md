@@ -236,9 +236,15 @@ brauchte), aber bewusst *ohne* Desktop-Umgebung, da der Kiosk-Autostart X
 nur für Chromium selbst startet (kein lightdm/LXDE, das beim Boot nur
 unnötig Zeit kosten würde).
 
-Für die Standardhardware (Pi 5, HiFiBerry Amp2 über eigene Adapter-Platine
-statt direkt gestapelt, DSI-Touch-Display, RC522, Taster/Encoder auf den
-Standard-Pins - siehe
+**Vor dem ersten Einschalten Pflicht:** die Prüfung aus
+[docs/hardware/amp2-halterung/LIESMICH.md](docs/hardware/amp2-halterung/LIESMICH.md)
+(Abschnitt „Pflicht vor dem ersten Einschalten") - der Amp2 speist den Pi über
+Pin 2/4, ein falsch eingelöteter Wannenstecker zerstört den Pi; Strom nur über
+die Hohlbuchse des Amp2, nie gleichzeitig USB-C am Pi.
+
+Für die Standardhardware (Pi 5, HiFiBerry Amp2 hochkant über Nano HAT
+Hacker und Wannenstecker statt direkt gestapelt, DSI-Touch-Display, RC522,
+Taster/Encoder auf den Standard-Pins - siehe
 [docs/hardware.md](docs/hardware.md)) läuft die Einrichtung **gestaffelt**,
 und zwar nicht nur beim erstmaligen Testen, sondern als das Installations-
 Skript selbst: `scripts/install.sh` kennt vier unabhängige Stufen (`sound`,

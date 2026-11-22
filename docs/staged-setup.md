@@ -46,8 +46,17 @@ Ein-Kommando-Installation, für alle, die nicht schrittweise vorgehen wollen.
 ## Ablauf
 
 **1. Nur der HiFiBerry Amp2 ist angeschlossen** (noch kein Display, kein
-RC522, keine Taster/Encoder). Frisches Raspberry Pi OS Lite (64-bit)
-aufspielen, dann:
+RC522, keine Taster/Encoder).
+
+**Vorher Pflicht: die Prüfung vor dem ersten Einschalten** aus
+[`docs/hardware/amp2-halterung/LIESMICH.md`](hardware/amp2-halterung/LIESMICH.md),
+Abschnitt „Pflicht vor dem ersten Einschalten" - Durchgang ohne Strom,
+dann Spannung ohne Pi, erst danach den Pi aufstecken. Der Amp2 speist den
+Pi über Pin 2/4; ein von unten eingelöteter Wannenstecker legt 5 V auf
+Pi-Pin 1 und hat so schon einen Pi 5 zerstört. Strom nur über die
+Hohlbuchse des Amp2, **nie gleichzeitig USB-C am Pi**.
+
+Frisches Raspberry Pi OS Lite (64-bit) aufspielen, dann:
 
 ```bash
 sudo apt update && sudo apt install -y git
@@ -216,10 +225,14 @@ von Hand testen will, ohne `owlbox-stage` zu benutzen.
    angezeigt (`amixer sset Digital 80% unmute`). Das ist keine
    Hardware-Ursache, sondern ein Lautstärke-Zustand, der von einem
    vorherigen Lauf übrig geblieben sein kann.
-3. Sitzt beides richtig, aber es kommt trotzdem nichts: Lautsprecherklemmen
-   und Stromversorgung des Amp2 nachziehen (er braucht eine eigene
-   Spannungsversorgung, nicht nur den Pi-USB-C-Stecker), testweise ein
-   anderes Netzteil versuchen.
+3. Sitzt beides richtig, aber es kommt trotzdem nichts: **Box stromlos
+   machen und die Pflicht-Prüfung** aus
+   [`docs/hardware/amp2-halterung/LIESMICH.md`](hardware/amp2-halterung/LIESMICH.md)
+   („Pflicht vor dem ersten Einschalten") wiederholen, bevor du etwas neu
+   steckst oder lötest. Danach Lautsprecherklemmen und das Netzteil an der
+   Hohlbuchse des Amp2 prüfen (12-24 V; der Amp2 versorgt darüber auch den
+   Pi, **nie zusätzlich USB-C am Pi**), testweise ein anderes Netzteil
+   versuchen.
 
 ### Es knistert/knackt (bei jeder Stufe möglich)
 
