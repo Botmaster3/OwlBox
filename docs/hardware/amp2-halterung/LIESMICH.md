@@ -49,7 +49,7 @@ liegt nicht auf, sondern sitzt auf vier **Distanzhülsen** 6 mm über dem Rahmen
   Messung unten. Die 2×20-Buchse des Amp2 steckt bis zum Boden in der Wanne, mittig (sie hat in der Wanne
   seitlich Spiel, Spalte 1 auf Spalte 1). Maße der Wanne im Modell angenommen (8,9 hoch, 9,0 tief,
   Steckweg 6,5), bitte nachmessen. Durch die Lage oben steht der Amp2 9,7 mm höher als früher
-  gezeichnet (`wanne_oben = true` in `schlitten.scad`), Stütze und Adern sind darauf ausgelegt.
+  gezeichnet (`wanne_oben = true` in `schlitten.scad` und `aufbau-modell.scad`, `H = 9.7` in `adern.py` – alle drei gemeinsam ändern), Stütze und Adern sind darauf ausgelegt.
   Die unteren Amp2-Löcher liegen vor der Wanne und bleiben frei.
 - 2 × M2,5 × 6 Zylinderkopf (normale Maschinenschrauben) für den Amp2, nur in die **oberen** Löcher. Die Pfosten stehen neben der
   Wanne, der Querriegel oben hat Kernlöcher (2,2 mm), die Schrauben schneiden ihr Gewinde beim ersten Eindrehen selbst – langsam
@@ -70,24 +70,56 @@ Füße des Schlittens laufen über diese ganze Länge (je 0,3 mm Luft), die Quer
 
 Jedes Mal, wenn Wannenstecker, Nano HAT Hacker, Amp2 oder DuPont-Stecker neu gelötet oder gesteckt
 wurden. **Der Pi ist dabei nicht eingesteckt.** Der Amp2 versorgt den Pi über Pin 2/4 – ein vertauschter
-Kontakt legt 5 V auf Pins, die nur 3,3 V vertragen.
+oder versetzter Kontakt legt 5 V auf Pins, die nur 3,3 V vertragen. So ist schon ein Pi 5 kaputtgegangen.
 
-1. **Durchgang ohne Strom.** Nano HAT Hacker mit gerader Buchse, Wannenstecker und eingestecktem Amp2,
-   ohne Pi, ohne Netzteil, DuPont-Stecker ab. Von der Buchse unten am Nano HAT Hacker (Pi-Seite) zu den
-   durchgehenden Stiften vorn am Amp2 messen:
-   - muss piepen: 1→1, 2→2, 3→3, 6→6, 12→12, 35→35, 39→39, 40→40
-   - darf nicht piepen: 1→2, 2→1, 3→4 (Reihen vertauscht), 1→3, 40→38 (Spalte versetzt), 2→40 (gedreht)
-   - an der Buchse (Pi-Seite) darf nicht piepen: 1–2, 1–3, 2–6, 1–6, 5–6, 2–11, 2–17
-     (2–4 piept, beides 5 V; 1–17 piept, beides 3,3 V). Lötstellen mit der Lupe auf Zinnbrücken prüfen.
-2. **Spannung ohne Pi.** Netzteil an die Hohlbuchse des Amp2, Pi weiterhin nicht eingesteckt, schwarze
-   Messspitze an Pin 6 der Buchse (Pi-Seite): Pin 2 und 4 etwa 5,0–5,2 V, an keinem anderen Pin 5 V,
-   alle Signal-Pins unter 3,6 V. Dann Netzteil ab.
-3. **DuPont-Stecker** (mit Adern) erst danach aufstecken und Schritt 2 wiederholen. Von der Display-Seite
-   auf den Stecker am Amp2 gesehen: ungerade Pins oben, gerade unten, Pin 1/2 rechts (zur Rückwand).
-   Die 3,3-V-Ader des RC522 muss 0 V zeigen (ohne Pi gibt es keine 3,3 V), die Display-5-V-Ader 5 V.
-4. **Nie gleichzeitig** USB-C am Pi und Netzteil am Amp2.
+**Vorbereitung**
+- Multimeter: rote Messleitung in die Buchse „VΩ“, nie in „A“ oder „mA“. Durchgang (Lautsprechersymbol)
+  vorher testen: Spitzen zusammenhalten, es muss piepen. Für Spannungen „V⎓“, Bereich 20 V oder Auto.
+- Ein kurzes Zirpen, das sofort aufhört, kommt von Kondensatoren und ist in Ordnung. Nur ein Dauerton
+  ist Durchgang. Im Zweifel auf Ohm umschalten: Durchgang heißt wenige Ohm, die stehen bleiben.
+- Netzteil mindestens 1 Minute abgezogen, Lautsprecher abgeklemmt.
+- In der Buchse misst es sich am besten mit einem eingesteckten Stück Stiftleiste oder einem DuPont-Stift.
 
-Erst danach den Pi aufstecken und einschalten.
+**0. Pin 1 markieren.** Nano HAT Hacker ohne Strom kurz auf den Pi stecken. Pin 1 des Pi ist die Ecke
+am Ende **weg von USB/LAN**, in der Reihe **zur Pi-Mitte** (die Reihe am Platinenrand hat die geraden
+Pins; unten am Pi hat Pin 1 das eckige Lötauge). Die Ecke der Buchse über Pin 1 mit einem Stift markieren,
+wieder abziehen. Damit gilt für die Buchse: Pin 1/2 am Ende zur Rückwand, **gerade Reihe zur Wanne hin**,
+ungerade Reihe zur Pi-Mitte. Am Amp2 (von der Display-Seite auf die Stifte gesehen): ungerade oben, gerade
+unten, Pin 1/2 rechts. Ab hier nur nach dieser Markierung zählen, nicht nach Grafiken.
+
+**1. Lötbrücken, noch ohne Amp2.** Nano HAT Hacker mit Buchse und Wannenstecker, Amp2 nicht eingesteckt.
+Jeden Kontakt der Buchse gegen seine Nachbarn messen (links, rechts, gegenüber): **nichts darf piepen.**
+Dazu alle Lötstellen mit der Lupe ansehen.
+
+**2. Durchgang mit Amp2, ohne Strom.** Amp2 bis zum Boden in die Wanne, mittig (Spalte 1 auf Spalte 1,
+die Buchse hat in der Wanne seitlich Spiel). Von der Buchse unten (Pi-Seite) zu den Stiften vorn am Amp2:
+- muss piepen: **1→1, 3→3, 12→12, 35→35, 40→40** (diese zeigen Vertauschen und Versatz sicher an),
+  außerdem 2→2 und 6→6
+- darf nicht piepen: **1→2, 2→1, 3→4** (Reihen vertauscht), **1→3, 3→5, 40→38** (um eine Spalte versetzt)
+- Gegenprobe am Amp2: 6, 9, 14, 20, 25, 30, 34 und 39 piepen untereinander (Masse). Piept stattdessen
+  5 oder 7 mit 9, ist etwas vertauscht – nicht weitermachen.
+- an der Buchse: 1–2, 1–6, 2–6 und 4–6 dürfen keinen Dauerton geben. 2–4 piept (beides 5 V über den
+  Amp2). 1–17 darf piepen, muss aber nicht (hängt vom Amp2 ab), beides ist in Ordnung.
+
+**3. Spannung ohne Pi.** Amp2-Netzteil an die Hohlbuchse (Spannungsbereich laut HiFiBerry-Datenblatt),
+Pi weiterhin nicht eingesteckt, schwarze Messspitze an Pin 6 der Buchse.
+- Pin 2 und Pin 4: etwa 5 V (4,9–5,3 V). **Selbstkontrolle:** Es müssen genau die beiden Kontakte am
+  Rückwand-Ende in der Reihe zur Wanne sein. Ist es ein anderes Paar, war die Zählung falsch – zurück zu 0.
+- an keinem anderen Kontakt 5 V, alle übrigen höchstens 3,6 V
+- den Wert an Pin 1 notieren (0 V oder etwa 3,3 V, beides möglich). Dann Netzteil ab.
+
+**4. DuPont-Stecker, erst ohne Strom.** Die Geräte (RC522, Display, Encoder, Taster) noch nicht anschließen.
+Stecker so aufstecken, dass er alle 40 Stifte deckt, an beiden Enden bündig, Pin 1 an Pin 1. Jede Ader am
+freien Ende gegen ihren Kontakt an der Buchse unten messen: RC522 3,3 V → 1, Display 5 V → 4,
+Display GND → 20, RC522 GND → 25, Taster GND → 30 und 34, KY-040 GND → 39, KY-040 „+“ → 17. Jede
+GND-Ader piept zusätzlich mit Pin 6. Die RC522-3,3-V-Ader darf nicht mit Pin 2/4 piepen.
+Dann Netzteil an, Geräte weiterhin ab: Display-5-V-Ader etwa 5 V, RC522-3,3-V-Ader und KY-040-„+“ zeigen
+denselben Wert wie Pin 1 in Schritt 3, **nie über 3,6 V**. Netzteil ab, erst jetzt die Geräte anschließen.
+
+**5. Nie gleichzeitig** USB-C am Pi und Netzteil am Amp2.
+
+Erst danach den Pi aufstecken und einschalten. Nach dem ersten Start: `vcgencmd get_throttled` zeigt
+`0x0`, an Pin 1 liegen jetzt 3,3 V.
 
 Einbau: Schlitten mit Pi und Amp2 von hinten bis an die Frontplatte schieben, dann die Rückwand
 anschrauben. Die Rückwand hält den Schlitten.
@@ -104,6 +136,9 @@ Winkelstecker, dessen Abgang zur Display-Seite zeigt.
 ---
 
 # Ältere Variante: freistehende Halterung (überholt)
+
+> **Nicht mehr verwenden.** Für den Anschluss gilt nur noch der Abschnitt „Pflicht vor dem ersten
+> Einschalten“ oben; die Prüfung weiter unten (nur Pin 2 und 6) schützt nicht vor vertauschten Reihen.
 
 Der HiFiBerry Amp2 steckt über eine gewinkelte 2×20-Buchse auf dem Pi 5 und
 steht senkrecht neben der Header-Kante des Pi. Diese Halterung trägt ihn an

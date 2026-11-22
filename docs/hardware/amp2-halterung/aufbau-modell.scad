@@ -103,14 +103,14 @@ if (show_cooler) {
     }
 }
 
-// ---------- Adapter: gerade Buchse + Pimoroni Nano HAT Hacker + gewinkelte Stiftleiste ----------
+// ---------- Adapter: gerade Buchse + Pimoroni Nano HAT Hacker + Winkel-Wannenstecker WSC40 ----------
 // Nano HAT Hacker (PIM300): 65 x 19 x 0,8 mm, zwei 2x20-Lochfelder 12,7 mm auseinander,
 // Löcher M2,5 bei x = 3,5 / 61,5. Inneres Lochfeld über dem Pi-Header, äußeres über die Pi-Kante hinaus.
 nhh_z = 11;                                   // Unterseite (liegt auf der geraden Buchse)
 nhh_y0 = -3.5 - 3.15;                         // Innenkante
 outer_c = -3.5 + 12.7;                        // Mitte des äußeren Lochfelds (Y)
-o_in = outer_c - p / 2;                       // äußeres Feld: innere Reihe
-o_out = outer_c + p / 2;                      // äußeres Feld: äußere Reihe
+o_in = outer_c - p / 2;                       // äußeres Feld: innere Reihe = UNGERADE Pins (NHH verbindet 1:1, um 12,7 mm verschoben)
+o_out = outer_c + p / 2;                      // äußeres Feld: äußere Reihe = GERADE Pins (Pi-Randreihe -2,23 + 12,7)
 P("#141414") box([hx - 1.27 - 0.1, -6.1, 2.5], [20 * p + 0.2, 5.2, 8.5]);    // gerade 2x20-Buchse auf dem Header
 P("gold") for (i = [0:19], y = [row_even, row_odd]) box([hx + i * p - 0.32, y - 0.32, nhh_z], [0.64, 0.64, 2.2]);  // Beinchen der Buchse (oben)
 P("#101010") difference() {

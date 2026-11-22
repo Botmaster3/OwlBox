@@ -469,15 +469,18 @@ gelötet oder gesteckt wurden. **Der Pi ist dabei nicht eingesteckt.** Die
 vollständigen Messpunkte stehen in der LIESMICH, Abschnitt „Pflicht vor dem
 ersten Einschalten" - diese Kurzfassung ersetzt sie nicht.
 
-1. **Durchgang ohne Strom** (ohne Pi, ohne Netzteil, DuPont-Stecker ab): von
-   der Buchse unten am Nano HAT Hacker zu den Stiften vorn am Amp2 muss jeder
-   Pin auf sich selbst piepen (1→1, 2→2, ...), nie auf den Nachbarn (1→2,
-   2→1 = Reihen vertauscht). Lötstellen auf Zinnbrücken prüfen.
-2. **Spannung ohne Pi:** Netzteil an die Hohlbuchse des Amp2, an der Buchse
-   (Pi-Seite) gegen Pin 6 messen: Pin 2 und 4 etwa 5,0-5,2 V, an keinem
-   anderen Pin 5 V, alle Signal-Pins unter 3,6 V. Dann Netzteil ab.
-3. **DuPont-Stecker** erst danach aufstecken und Schritt 2 wiederholen.
-4. **Nie gleichzeitig** USB-C am Pi und Netzteil am Amp2.
+0. **Pin 1 markieren:** Nano HAT Hacker kurz ohne Strom auf den Pi stecken und
+   die Ecke der Buchse über Pi-Pin 1 markieren (Ende weg von USB/LAN, Reihe zur
+   Pi-Mitte). Nur nach dieser Markierung zählen.
+1. **Lötbrücken** ohne Amp2: kein Kontakt der Buchse piept mit einem Nachbarn.
+2. **Durchgang mit Amp2, ohne Strom:** 1→1, 3→3, 12→12, 35→35, 40→40 piepen;
+   1→2, 2→1, 3→4 (Reihen vertauscht) und 1→3, 40→38 (Spalte versetzt) nicht.
+3. **Spannung ohne Pi:** Netzteil an die Hohlbuchse des Amp2, gegen Pin 6:
+   genau Pin 2 und 4 (Rückwand-Ende, Reihe zur Wanne) etwa 5 V, sonst nirgends
+   5 V, alle übrigen höchstens 3,6 V. Dann Netzteil ab.
+4. **DuPont-Stecker** erst ohne Strom Ader für Ader durchmessen, dann mit
+   Netzteil (Geräte ab): RC522-3,3-V-Ader nie über 3,6 V.
+5. **Nie gleichzeitig** USB-C am Pi und Netzteil am Amp2.
 
 Erst danach den Pi aufstecken und einschalten.
 
