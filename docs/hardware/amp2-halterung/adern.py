@@ -18,7 +18,9 @@ H = 9.7   # Wannenstecker oben auf dem Nano HAT Hacker: Stecker und Amp2 stehen 
 def pin(n):
     i = (n - 1) // 2
     z = -45.13 + 2.54 * i
-    y = (-33.62 if n % 2 else -31.08) + H     # Stiftmitte (Wannenstecker oben auf dem Nano HAT Hacker)
+    # Amp2 hochkant, GPIO-Kante unten: die GERADE Reihe liegt wie auf jedem HAT am Platinenrand, also UNTEN,
+    # die ungerade Reihe oben (geprüft von pinnible-peter; vorher waren die Reihen hier vertauscht).
+    y = (-31.08 if n % 2 else -33.62) + H
     return np.array([34.28, y, z])
 
 def V(*p): return np.array(p, float)
