@@ -96,8 +96,8 @@ die Buchse hat in der Wanne seitlich Spiel). Von der Buchse unten (Pi-Seite) zu 
 - muss piepen: **1→1, 3→3, 12→12, 35→35, 40→40** (diese zeigen Vertauschen und Versatz sicher an),
   außerdem 2→2 und 6→6
 - darf nicht piepen: **1→2, 2→1, 3→4** (Reihen vertauscht), **1→3, 3→5, 40→38** (um eine Spalte versetzt)
-- Gegenprobe am Amp2: 6, 9, 14, 20, 25, 30, 34 und 39 piepen untereinander (Masse). Piept stattdessen
-  5 oder 7 mit 9, ist etwas vertauscht – nicht weitermachen.
+- Gegenprobe über die Masse: Buchse 6 piept mit Amp2 9, 14 und 39; Buchse 5 und Buchse 7 piepen
+  **nicht** mit Amp2 6 oder 9. Sonst ist etwas vertauscht – nicht weitermachen.
 - an der Buchse: 1–2, 1–6, 2–6 und 4–6 dürfen keinen Dauerton geben. 2–4 piept (beides 5 V über den
   Amp2). 1–17 darf piepen, muss aber nicht (hängt vom Amp2 ab), beides ist in Ordnung.
 
@@ -110,11 +110,12 @@ Pi weiterhin nicht eingesteckt, schwarze Messspitze an Pin 6 der Buchse.
 
 **4. DuPont-Stecker, erst ohne Strom.** Die Geräte (RC522, Display, Encoder, Taster) noch nicht anschließen.
 Stecker so aufstecken, dass er alle 40 Stifte deckt, an beiden Enden bündig, Pin 1 an Pin 1. Jede Ader am
-freien Ende gegen ihren Kontakt an der Buchse unten messen: RC522 3,3 V → 1, Display 5 V → 4,
-Display GND → 20, RC522 GND → 25, Taster GND → 30 und 34, KY-040 GND → 39, KY-040 „+“ → 17. Jede
-GND-Ader piept zusätzlich mit Pin 6. Die RC522-3,3-V-Ader darf nicht mit Pin 2/4 piepen.
-Dann Netzteil an, Geräte weiterhin ab: Display-5-V-Ader etwa 5 V, RC522-3,3-V-Ader und KY-040-„+“ zeigen
-denselben Wert wie Pin 1 in Schritt 3, **nie über 3,6 V**. Netzteil ab, erst jetzt die Geräte anschließen.
+freien Ende gegen ihren Kontakt an der Buchse unten messen (Belegung laut Lötplan): RC522 3,3 V → 1,
+Display 5 V → 4, Display GND → 20, RC522 GND → 25, Taster GND (beide) → 30, Lautstärke-Encoder GND → 39,
+Helligkeits-Encoder GND → 34, beide KY-040 „+“ → 17. Jede GND-Ader piept zusätzlich mit Pin 6. Die
+RC522-3,3-V-Ader darf nicht mit Pin 2/4 piepen.
+Dann Netzteil an, Geräte weiterhin ab: Display-5-V-Ader etwa 5 V; RC522-3,3-V-Ader höchstens der Wert von
+Pin 1 aus Schritt 3, KY-040-„+“ höchstens der Wert von Pin 17 – beide **nie über 3,6 V**. Netzteil ab, erst jetzt die Geräte anschließen.
 
 **5. Nie gleichzeitig** USB-C am Pi und Netzteil am Amp2.
 

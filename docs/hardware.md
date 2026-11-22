@@ -50,6 +50,10 @@ sich, siehe „Raspberry Pi 5: was sich geändert hat" unten.
 (bzw. die `.html` daneben) zeigt pro Bauteil eine eigene Zeichnung mit Tabelle -
 welcher Bauteil-Pin mit welcher Aderfarbe und welchem Querschnitt an welchen
 physischen Pin kommt. Erzeugt von `scripts/loetplan/build_loetplan.py`.
+**Achtung:** Der Amp2-Teil des Lötplans (Amp2-Buchse auf Lochraster, 5-V-Hauptleitung
+mit Spleißen, Stromrichtung „zum Amp2“) ist überholt. Für den Amp2 gilt der Aufbau mit Nano
+HAT Hacker und Wannenstecker unten und die Pflicht-Prüfung in
+`docs/hardware/amp2-halterung/LIESMICH.md`. Die Pin-Zuordnung der Bedienteile im Lötplan gilt weiter.
 
 **GPIO-Pinbelegung als Grafik**: `docs/owlbox-gpio-pinout.svg` zeigt den
 kompletten 40-Pin-Header (physische Nummerierung wie auf der Pi-Platine) mit
@@ -506,6 +510,11 @@ der Standardwert in `owlbox/config.py`). Weil jetzt alle 40 Pins zum Amp2
 durchgehen, hängt dieser Pin elektrisch auch am Amp2. Ob das am Amp2
 unkritisch ist oder der Taster auf einen anderen Pin umziehen sollte, ist
 **noch nicht entschieden und nicht an echter Hardware geprüft**.
+
+**Offener Punkt GPIO1 (Pin 28):** Der Lautstärke-Encoder (CLK) liegt auf
+BCM 1 = ID_SC, die Leitung des HAT-ID-EEPROMs, die die Firmware beim Booten
+abfragt. Auch dieser Pin geht jetzt 1:1 zum Amp2. Ob der Amp2 ein ID-EEPROM
+oder einen Pull-up darauf hat, ist nicht geprüft - ebenfalls **offen**.
 
 #### Stromversorgung: der Amp2 speist den Pi
 
