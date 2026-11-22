@@ -13,10 +13,12 @@ COL = {"rot": "#d63a2f", "schwarz": "#2a2a2a", "orange": "#ee8a1c", "gelb": "#e8
 D_SIG, D_PWR, D_LSP = 1.3, 1.5, 2.2
 
 # ---- Stecker 2x20 am Amp2: Pin n -> Austrittspunkt der Ader (Ader verlässt den Stecker nach +X)
+H = 9.7   # Wannenstecker oben auf dem Nano HAT Hacker: Stecker und Amp2 stehen 8,9 + 0,8 mm höher
+
 def pin(n):
     i = (n - 1) // 2
     z = -45.13 + 2.54 * i
-    y = -33.62 if n % 2 else -31.08          # Stiftmitte 4,45 mm unter dem Nano HAT Hacker (Wannenstecker)
+    y = (-33.62 if n % 2 else -31.08) + H     # Stiftmitte (Wannenstecker oben auf dem Nano HAT Hacker)
     return np.array([34.28, y, z])
 
 def V(*p): return np.array(p, float)
@@ -76,7 +78,7 @@ def add(group, label, color, d, pts, pinno=None, kind="wire", width=None):
 # ---- RC522: Stecker unten am Leser (Pins in einer Reihe, x = -8,58 + 2,54*idx, Unterkante y = 40, z = -27,5)
 rc = [("SDA", 24, "weiß", 0), ("SCK", 23, "gelb", 1), ("MOSI", 19, "grün", 2), ("MISO", 21, "blau", 3),
       ("GND", 25, "schwarz", 5), ("RST", 37, "violett", 6), ("3.3V", 1, "orange", 7)]
-center = [(46, -25, -21), (49, -14, -20), (48, 24, -19), (24, 37, -19), (2, 36.5, -23)]
+center = [(46, -25 + H, -21), (49, -14, -20), (48, 24, -19), (24, 37, -19), (2, 36.5, -23)]
 ws = [(pin(p), V(-8.58 + 2.54 * k, 40, -27.5), V(-8.58 + 2.54 * k, 37.5, -27.5)) for (_, p, _, k) in rc]
 for (lab, p, col, k), pts in zip(rc, bundle(center, ws, D_SIG)):
     add("rfid", f"RC522 {lab}", col, D_SIG, pts, p)
@@ -85,7 +87,7 @@ for (lab, p, col, k), pts in zip(rc, bundle(center, ws, D_SIG)):
 ky = [("CLK", 28, "gelb", -2), ("DT", 13, "grün", -1), ("SW", 15, "blau", 0), ("+", 17, "orange", 1), ("GND", 39, "schwarz", 2)]
 tw = [("Weiter Signal", 29, "rot", V(33.2, -42.5, 40.2)), ("Weiter GND", 30, "schwarz", V(39.5, -40, 40.2))]
 tz = [("Zurück Signal", 31, "rot", V(-40.8, -42.5, 40.2)), ("Zurück GND", 34, "schwarz", V(-34.5, -40, 40.2))]
-trunk = [(46, -38, -12), (48, -45, -5), (47, -50, 4), (46, -50, 30), (40, -50, 37)]
+trunk = [(46, -38 + H, -12), (48, -45, -5), (47, -50, 4), (46, -50, 30), (40, -50, 37)]
 c = [V(*x) for x in trunk]; N, B = frames(c)
 order = [("tw", x) for x in tw] + [("ky", x) for x in ky] + [("tz", x) for x in tz]
 offs = offsets(len(order), D_SIG)
@@ -107,18 +109,18 @@ for (kind, item), (a, b) in zip(order, offs):
 
 # ---- Display-Strom (2-pol. Stecker an der Display-Rückseite)
 dsp = [("5 V", 4, "rot", V(72, 12.7, -20)), ("GND", 20, "schwarz", V(72, 15.2, -20))]
-for (lab, p, col, e), pts in zip(dsp, bundle([(46, -37, -32), (56, -32, -29), (66, 6, -22)], [(pin(p), e, e - V(3, 0, 0)) for (_, p, _, e) in dsp], D_PWR)):
+for (lab, p, col, e), pts in zip(dsp, bundle([(46, -37 + H, -32), (56, -32, -29), (66, 6, -22)], [(pin(p), e, e - V(3, 0, 0)) for (_, p, _, e) in dsp], D_PWR)):
     add("display", f"Display {lab}", col, D_PWR, pts, p)
 
 # ---- Lautsprecher: Schraubklemmen oben am Amp2 (Eingang oben, y 22), Lautsprecher-Anschlüsse unten am Korb
 def lsp(side, poles, path, x0):
     for (pol, col, z), dx in zip(poles, (-3.5, 3.5)):
-        s = V(27.78, 20.09, z)
+        s = V(27.78, 20.09 + H, z)
         e = V(x0 + dx, -6, 57.5)
         pts = smooth([s, s + V(0, 5, 0)] + [V(*q) + V(0, 0, (z - poles[0][2]) * 0.0) for q in path] + [e - V(0, 0, 3), e])
         add("lautsprecher", f"Lautsprecher {side} {pol}", col, D_LSP, pts)
-lsp("rechts", [("+", "rot", 1.5), ("−", "schwarz", -3.6)], [(36, 26, 4), (44, 12, 14), (41, -9, 24), (39.5, -9, 50)], 37)
-lsp("links", [("+", "rot", -8.6), ("−", "schwarz", -13.7)], [(20, 29, -9), (0, 28, -6), (-20, 19, 12), (-30, -9, 24), (-35, -9, 50)], -37)
+lsp("rechts", [("+", "rot", 1.5), ("−", "schwarz", -3.6)], [(36, 26 + H, 4), (44, 12 + H, 14), (41, -9, 24), (39.5, -9, 50)], 37)
+lsp("links", [("+", "rot", -8.6), ("−", "schwarz", -13.7)], [(20, 29 + H, -9), (0, 28 + H, -6), (-20, 19, 12), (-30, -9, 24), (-35, -9, 50)], -37)
 # Adern eines Lautsprecherpaars nebeneinander legen (kleiner Versatz in x)
 for w in wires:
     if w["group"] == "lautsprecher" and w["label"].endswith("−"):
@@ -126,7 +128,7 @@ for w in wires:
 
 # ---- Netzteil: runde 2-adrige Leitung von der Einbaubuchse zum Winkelstecker
 add("netz", "Netzteil-Kabel (2-adrig, rund)", "schwarz", 4.5,
-    smooth([V(52.4, -42.4, -45), V(58, -36, -44), V(62, -20, -42), V(63, 8, -38), V(57.8, 28.1, -31.5), V(50.8, 28.1, -31.5)]))
+    smooth([V(52.4, -42.4, -45), V(58, -36, -44), V(62, -20, -42), V(63, 8, -38), V(57.8, 28.1 + H, -31.5), V(50.8, 28.1 + H, -31.5)]))
 
 # ---- DSI-Flachbandkabel (22-pol., ca. 12 mm breit)
 add("dsi", "DSI-Flachbandkabel", "#d9d0b8", 0.4,
@@ -145,7 +147,7 @@ NAMES = {"pi_9a9a96": "Wannenstecker", "mittelteil": "Gehäusewand", "frontplatt
          "mx_koerper": "Taster", "schlitten": "Schlitten", "stuetze": "Amp2-Stütze", "huelsen": "Distanzhülsen",
          "netzbuchse": "Netzteilbuchse", "winkelstecker": "Winkelstecker", "pi_1d1f22": "Amp2",
          "pi_d6d9dc": "Kühlrippen", "pi_26282b": "Lüfter", "pi_b87333": "Heatpipes", "pi_c8ccd0": "USB/LAN",
-         "pi_1d1d1f": "Alu-Platte", "pi_1f7a3e": "Pi-Platine", "pi_0e0e0e": "DuPont-Stecker", "pi_141414": "Winkelleiste",
+         "pi_1d1d1f": "Alu-Platte", "pi_1f7a3e": "Pi-Platine", "pi_0e0e0e": "DuPont-Stecker", "pi_141414": "Buchse auf dem Pi",
          "pi_101010": "Nano HAT Hacker"}
 cell = 4.0
 grid = {}

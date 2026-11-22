@@ -119,8 +119,12 @@ P("#101010") difference() {
 }
 P("#d9b44a") for (i = [0:19], y = [row_even, row_odd, o_in, o_out]) translate([hx + i * p, y, nhh_z + 0.8]) cylinder(d = 1.6, h = 0.05, $fn = 12);
 P("#eeeeee") for (i = [0:19]) box([hx + i * p - 0.05 + p / 2, nhh_y0 + 6.2, nhh_z + 0.8], [0.1, 6.5, 0.05]);
-// gewinkelter Wannenstecker 40-pol. (WSC40, RM 2,54, IDC-Pfostenstecker 90°) von UNTEN im äußeren Feld.
+// gewinkelter Wannenstecker 40-pol. (WSC40, RM 2,54, IDC-Pfostenstecker 90°) im äußeren Feld.
+// wanne_oben = true: OBEN auf den Nano HAT Hacker gelötet (so eingebaut: von unten kamen die Reihen
+// gespiegelt am Amp2 an). Die Reihe weiter weg von der Steckseite (o_in) liegt im Winkel oben.
 // Maße eines üblichen 40-pol. Winkel-Wannensteckers (ANNAHME, am Teil nachmessen):
+wanne_oben = true;
+nhh_d = 0.8;
 wanne_l = 20 * p + 10.16;      // Länge 60,96
 wanne_h = 8.9;                 // Höhe der Wanne (senkrecht zum Nano HAT Hacker)
 wanne_t = 9.0;                 // Tiefe von der Rückwand bis zur Steckseite
@@ -129,19 +133,24 @@ wanne_wand = 1.0;              // Wandstärke
 wanne_rueck_y = o_out + 1.0;   // Rückwand hinter den Lötbeinchen
 wanne_front_y = wanne_rueck_y + wanne_t;
 wanne_boden_y = wanne_front_y - wanne_innen_t;
-hdr_z = nhh_z - wanne_h / 2;   // Mitte der beiden Stiftreihen
+wanne_z0 = wanne_oben ? nhh_z + nhh_d : nhh_z - wanne_h;   // Unterkante der Wanne
+hdr_z = wanne_z0 + wanne_h / 2;   // Mitte der beiden Stiftreihen
 z_hi = hdr_z + p / 2; z_lo = hdr_z - p / 2;
+z_out = wanne_oben ? z_lo : z_hi;  // Höhe der Stiftreihe aus dem Loch o_out
+z_in = wanne_oben ? z_hi : z_lo;   // Höhe der Stiftreihe aus dem Loch o_in
 wanne_x0 = hx + 9.5 * p - wanne_l / 2;
 P("#9a9a96") difference() {
-    box([wanne_x0, wanne_rueck_y, nhh_z - wanne_h], [wanne_l, wanne_t, wanne_h]);
-    box([wanne_x0 + wanne_wand + 1.5, wanne_boden_y, nhh_z - wanne_h + wanne_wand], [wanne_l - 2 * (wanne_wand + 1.5), wanne_innen_t + 0.1, wanne_h - 2 * wanne_wand]);
-    box([hx + 9.5 * p - 2.25, wanne_front_y - 1.2, nhh_z - wanne_h - 0.1], [4.5, 1.3, wanne_wand + 0.2]);   // Kodiernut
+    box([wanne_x0, wanne_rueck_y, wanne_z0], [wanne_l, wanne_t, wanne_h]);
+    box([wanne_x0 + wanne_wand + 1.5, wanne_boden_y, wanne_z0 + wanne_wand], [wanne_l - 2 * (wanne_wand + 1.5), wanne_innen_t + 0.1, wanne_h - 2 * wanne_wand]);
+    box([hx + 9.5 * p - 2.25, wanne_front_y - 1.2, (wanne_oben ? wanne_z0 + wanne_h - wanne_wand : wanne_z0) - 0.1], [4.5, 1.3, wanne_wand + 0.2]);   // Kodiernut
 }
+// Beinchen: senkrecht durch den Nano HAT Hacker (1,2 mm Überstand auf der Gegenseite), dann waagrecht in die Wanne
+function bein(z) = wanne_oben ? [nhh_z - 1.2, z + 0.32] : [z - 0.32, nhh_z + nhh_d + 1.2];
 P("gold") for (i = [0:19]) {
-    box([hx + i * p - 0.32, o_out - 0.32, z_hi - 0.32], [0.64, 0.64, nhh_z + 0.8 + 1.2 - z_hi + 0.32]);   // Beinchen obere Reihe
-    box([hx + i * p - 0.32, o_in - 0.32, z_lo - 0.32], [0.64, 0.64, nhh_z + 0.8 + 1.2 - z_lo + 0.32]);    // Beinchen untere Reihe
-    box([hx + i * p - 0.32, o_out - 0.32, z_hi - 0.32], [0.64, wanne_front_y - 0.5 - o_out, 0.64]);        // Stift oben bis in die Wanne
-    box([hx + i * p - 0.32, o_in - 0.32, z_lo - 0.32], [0.64, wanne_front_y - 0.5 - o_in, 0.64]);          // Stift unten
+    box([hx + i * p - 0.32, o_out - 0.32, bein(z_out)[0]], [0.64, 0.64, bein(z_out)[1] - bein(z_out)[0]]);
+    box([hx + i * p - 0.32, o_in - 0.32, bein(z_in)[0]], [0.64, 0.64, bein(z_in)[1] - bein(z_in)[0]]);
+    box([hx + i * p - 0.32, o_out - 0.32, z_out - 0.32], [0.64, wanne_front_y - 0.5 - o_out, 0.64]);
+    box([hx + i * p - 0.32, o_in - 0.32, z_in - 0.32], [0.64, wanne_front_y - 0.5 - o_in, 0.64]);
 }
 pin_tip_y = wanne_front_y - 0.5;
 

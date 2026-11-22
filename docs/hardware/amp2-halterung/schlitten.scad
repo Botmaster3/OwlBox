@@ -76,8 +76,10 @@ zk_h = 2.8;              // Tiefe der Senkung von unten
 /* [Amp2-Stütze] */
 amp_rueck_x = 39.12 + pi_versatz;  // Rückseite der Amp2-Platine (Buchse steckt bis zum Boden der Wanne)
 amp_loch_z = [-54.5, 3.5];
-amp_loch_y = [-40.81, 8.14];   // untere / obere Löcher (Wannenstecker: Stiftmitte 4,45 unter dem Nano HAT Hacker)
-amp_oben_y = 11.59;
+wanne_oben = true;       // Wannenstecker oben auf dem Nano HAT Hacker (so eingebaut), false = von unten
+wanne_hub = wanne_oben ? 8.9 + 0.8 : 0;   // so viel höher steht der Amp2 dann (Wannenhöhe + Platine NHH)
+amp_loch_y = [-40.81 + wanne_hub, 8.14 + wanne_hub];   // untere / obere Löcher
+amp_oben_y = 11.59 + wanne_hub;
 pfosten_d = 6;           // Dicke in X (hinter dem Amp2)
 wanne_z = [-55.98, 4.98];   // Wannenstecker 40-pol. in Längsrichtung (60,96 lang, ohne Verschub)
 pfosten_z = [wanne_z[0] - 3.5, wanne_z[1] + 3.5];   // Pfostenmitten neben der Wanne
@@ -103,7 +105,8 @@ m3_kern = 2.5;           // Kernloch M3 zum Selbstschneiden
 m3_kopf_d = 6.2;         // Senkung für Zylinderkopf M3 (Kopf 5,5 x 3) von unten im Quersteg
 m3_kopf_h = 3.2;
 m3_durch = 3.4;
-stuetze_x = (flansch_x0 + amp_rueck_x) / 2; // M3-Schrauben von unten durch die Querstege in den Fuß der Stütze
+stuetze_versatz = -2.5;  // M3-Löcher aus der Fußmitte Richtung Pi verschoben (Wunsch nach der Anprobe)
+stuetze_x = (flansch_x0 + amp_rueck_x) / 2 + stuetze_versatz; // M3-Schrauben von unten durch die Querstege in den Fuß der Stütze
 stuetze_schrauben_z = [-54.5, 3.5]; // = Lage der Querstege
 
 $fn = 36;
