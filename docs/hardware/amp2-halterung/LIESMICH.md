@@ -8,7 +8,7 @@ reichen über die ganze Nut von der Rückwand bis zur Frontplatte (119,4 mm), di
 Abstandshalter sind angeformt – ein Bauteil, der Schlitten steht ohne Zusatzteile fest.
 Pi und Amp2 sitzen 21 mm links der ursprünglichen Lage, weg vom Display: vor dem 40-pol.
 DuPont-Stecker am Amp2 sind so ca. 28 mm Platz bis zur Display-Rückseite, und die Netzteilbuchse
-kann wieder **unten** in der Rückwand sitzen (von hinten gesehen links), mit ca. 6 mm Luft zum Stecker. Die Alu-Platte des Kühlers
+kann wieder **unten** in der Rückwand sitzen (von hinten gesehen links). Die Alu-Platte des Kühlers
 liegt nicht auf, sondern sitzt auf vier **Distanzhülsen** 6 mm über dem Rahmen, darunter ist Luft.
 
 ![Schlitten und Stütze](schlitten-vorschau.png)
@@ -38,11 +38,19 @@ liegt nicht auf, sondern sitzt auf vier **Distanzhülsen** 6 mm über dem Rahmen
 - 2 × **M3 × 8 Zylinderkopf** für die Amp2-Stütze: von unten durch die beiden Querstege (Kopf in einer
   3,2 mm tiefen Senkung versenkt, wie beim Pi) in den 6 mm starken Fuß der Stütze. Der Fuß hat 2,5-mm-
   Kernlöcher, die Schrauben schneiden ihr Gewinde selbst. Mit `stuetze_befestigung = "einschmelz"`
-  gibt es stattdessen Bohrungen für Einschmelzmuttern M3 im Fuß.
-- **Wannenstecker WSC40** (40-pol., 90°, RM 2,54) von unten im äußeren Lochfeld des Nano HAT Hacker.
-  Die 2×20-Buchse des Amp2 steckt bis zum Boden in der Wanne; die Wanne hält den Amp2 unten.
-  Maße der Wanne im Modell angenommen (8,9 hoch, 9,0 tief, Steckweg 6,5) – bitte nachmessen.
-  Die unteren Amp2-Löcher liegen genau vor der Wanne und bleiben frei.
+  gibt es stattdessen Bohrungen für Einschmelzmuttern M3 im Fuß. Die beiden M3-Löcher sitzen 2,5 mm
+  aus der Fußmitte Richtung Pi (`stuetze_versatz`); Rahmen und Stütze aus einem älteren Druck passen
+  deshalb nicht zusammen, beide neu drucken.
+- **Wannenstecker WSC40** (40-pol., 90°, RM 2,54) **oben** auf dem Nano HAT Hacker (Seite weg vom Pi),
+  im äußeren Lochfeld, Steckseite nach außen zum Amp2, gelötet auf der Unterseite. **Nicht von unten
+  einlöten:** Der Nano HAT Hacker verbindet seine beiden Lochfelder 1:1, von unten eingelötet kommen die
+  beiden Stiftreihen am Amp2 vertauscht an (Amp2-Pin 2 mit 5 V landet auf Pi-Pin 1 = 3,3 V). Genau das
+  hat einen Pi 5 zerstört. Kodiernut und Dreieck auf der Wanne taugen nicht zur Orientierung, nur die
+  Messung unten. Die 2×20-Buchse des Amp2 steckt bis zum Boden in der Wanne, mittig (sie hat in der Wanne
+  seitlich Spiel, Spalte 1 auf Spalte 1). Maße der Wanne im Modell angenommen (8,9 hoch, 9,0 tief,
+  Steckweg 6,5), bitte nachmessen. Durch die Lage oben steht der Amp2 9,7 mm höher als früher
+  gezeichnet (`wanne_oben = true` in `schlitten.scad`), Stütze und Adern sind darauf ausgelegt.
+  Die unteren Amp2-Löcher liegen vor der Wanne und bleiben frei.
 - 2 × M2,5 × 6 Zylinderkopf (normale Maschinenschrauben) für den Amp2, nur in die **oberen** Löcher. Die Pfosten stehen neben der
   Wanne, der Querriegel oben hat Kernlöcher (2,2 mm), die Schrauben schneiden ihr Gewinde beim ersten Eindrehen selbst – langsam
   eindrehen, nicht überdrehen. **Vorher anprobieren:** Amp2 in den Wannenstecker stecken und prüfen,
@@ -57,6 +65,29 @@ Klemmt es, `hals_b` / Kopfmaße in der `.scad` um 0,1–0,2 mm verkleinern.
 **Lage in Längsrichtung:** Die Nuten sind innen 120 mm lang (Rückwand bis Frontplatte). Holme und
 Füße des Schlittens laufen über diese ganze Länge (je 0,3 mm Luft), die Querstege mit dem Pi sitzen
 5 mm vor der Rückwand. Für eine andere Lage `abstand_hinten` in der `.scad` ändern.
+
+## Pflicht vor dem ersten Einschalten
+
+Jedes Mal, wenn Wannenstecker, Nano HAT Hacker, Amp2 oder DuPont-Stecker neu gelötet oder gesteckt
+wurden. **Der Pi ist dabei nicht eingesteckt.** Der Amp2 versorgt den Pi über Pin 2/4 – ein vertauschter
+Kontakt legt 5 V auf Pins, die nur 3,3 V vertragen.
+
+1. **Durchgang ohne Strom.** Nano HAT Hacker mit gerader Buchse, Wannenstecker und eingestecktem Amp2,
+   ohne Pi, ohne Netzteil, DuPont-Stecker ab. Von der Buchse unten am Nano HAT Hacker (Pi-Seite) zu den
+   durchgehenden Stiften vorn am Amp2 messen:
+   - muss piepen: 1→1, 2→2, 3→3, 6→6, 12→12, 35→35, 39→39, 40→40
+   - darf nicht piepen: 1→2, 2→1, 3→4 (Reihen vertauscht), 1→3, 40→38 (Spalte versetzt), 2→40 (gedreht)
+   - an der Buchse (Pi-Seite) darf nicht piepen: 1–2, 1–3, 2–6, 1–6, 5–6, 2–11, 2–17
+     (2–4 piept, beides 5 V; 1–17 piept, beides 3,3 V). Lötstellen mit der Lupe auf Zinnbrücken prüfen.
+2. **Spannung ohne Pi.** Netzteil an die Hohlbuchse des Amp2, Pi weiterhin nicht eingesteckt, schwarze
+   Messspitze an Pin 6 der Buchse (Pi-Seite): Pin 2 und 4 etwa 5,0–5,2 V, an keinem anderen Pin 5 V,
+   alle Signal-Pins unter 3,6 V. Dann Netzteil ab.
+3. **DuPont-Stecker** (mit Adern) erst danach aufstecken und Schritt 2 wiederholen. Von der Display-Seite
+   auf den Stecker am Amp2 gesehen: ungerade Pins oben, gerade unten, Pin 1/2 rechts (zur Rückwand).
+   Die 3,3-V-Ader des RC522 muss 0 V zeigen (ohne Pi gibt es keine 3,3 V), die Display-5-V-Ader 5 V.
+4. **Nie gleichzeitig** USB-C am Pi und Netzteil am Amp2.
+
+Erst danach den Pi aufstecken und einschalten.
 
 Einbau: Schlitten mit Pi und Amp2 von hinten bis an die Frontplatte schieben, dann die Rückwand
 anschrauben. Die Rückwand hält den Schlitten.
