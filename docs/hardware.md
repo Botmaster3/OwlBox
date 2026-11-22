@@ -16,10 +16,15 @@ Zielhardware:
   verifiziertes Setup ist noch in der Git-Historie dieser Datei zu finden,
   falls je wieder gebraucht. Noch **nicht an echter Hardware verifiziert**.
 - HiFiBerry Amp2 (I2S-Verstärker-HAT, TAS5756M-Chip) - sitzt wegen des
-  Kühlkörpers **nicht mehr direkt gestapelt** auf dem 40-Pin-Header, sondern
-  hängt über eine eigene Adapter-Platine dran, per Jumperkabel wie RC522/
-  Taster/Encoder auch (siehe eigener Abschnitt unter „HiFiBerry Amp2"
-  unten). Noch **nicht an echter Hardware verifiziert**.
+  Kühlkörpers **nicht mehr direkt gestapelt** auf dem Pi, sondern steht
+  hochkant neben ihm: Pi 5 → gerade 2×20-Buchse → Pimoroni Nano HAT Hacker →
+  Winkel-Wannenstecker WSC40 **oben** auf dem Nano HAT Hacker → Amp2. Alle 40
+  Pins gehen 1:1 durch. Der Amp2 wird über seine Hohlbuchse (12-24 V)
+  versorgt und **speist den Pi** über Pin 2/4 - nie gleichzeitig USB-C am Pi.
+  Maßgebliche Bauanleitung und **Pflicht-Prüfung vor dem ersten Einschalten**:
+  [`docs/hardware/amp2-halterung/LIESMICH.md`](hardware/amp2-halterung/LIESMICH.md),
+  Kurzfassung im Abschnitt „HiFiBerry Amp2" unten. Noch **nicht an echter
+  Hardware verifiziert**.
 - RC522 RFID-Modul (SPI, 13.56 MHz)
 - **Waveshare 5" DSI Capacitive Touch Display** (Modell 5-DSI-TOUCH-A,
   720×1280, DSI-Flachbandkabel für Bild und Touch, plus 4 Jumperkabel für
@@ -53,21 +58,20 @@ per Jumperkabel wie in diesem Dokument beschrieben. Die Display-Zeilen dort
 zeigen weiterhin nur die generische DSI-Display-Stromversorgung/-I2C-Adern
 (5V/GND/SDA/SCL) - die exakte Overlay-/Auflösungs-Konfiguration für das
 aktuelle Waveshare-Display steht ausschließlich hier im Text, nicht in der
-Grafik. Die Grafik zeigt noch nicht die neuen HiFiBerry-Adern (I2S/I2C/
-Strom) auf der Adapter-Platine - dafür bis auf Weiteres die Tabelle im
-HiFiBerry-Abschnitt unten verwenden, die Grafik selbst ist dafür noch nicht
-aktualisiert.
+Grafik. Die Grafik zeigt noch nicht den aktuellen Amp2-Anschluss (Nano HAT
+Hacker + Wannenstecker, alle 40 Pins 1:1, Amp2 speist den Pi) - dafür bis
+auf Weiteres den HiFiBerry-Abschnitt unten verwenden, die Grafik selbst ist
+dafür noch nicht aktualisiert.
 
 **Für den Aufbau mit eigener Adapter-Platine:** `docs/owlbox-wiring-diagram.svg`
 (Gesamtaufbau), `docs/owlbox-adapter-layout.svg` (Platinenlayout-Vorschlag) und
 `docs/hat-wiring.html` (kompletter Schaltplan, im Browser öffnen) zeigen eine
 Bauvariante, die RC522, Taster und beide Encoder statt per direktem
 Jumperkabel über eine eigene, separat verdrahtete Adapter-Platine anschließt
-- aktuell für RC522 (Hardware-SPI0/CE0). **Der HiFiBerry Amp2 gehört jetzt
-ebenfalls auf diese Adapter-Platine** (s.o.) - die drei genannten
-Diagramme zeigen das aber noch **nicht**, nur die Tabelle im HiFiBerry-
-Abschnitt unten ist dafür aktuell; die Diagramme selbst folgen, sobald der
-tatsächliche Aufbau feststeht. Das Display hängt weiterhin über sein
+- aktuell für RC522 (Hardware-SPI0/CE0). **Der HiFiBerry Amp2 hängt nicht
+an dieser Adapter-Platine**, sondern über Nano HAT Hacker und Wannenstecker
+mit allen 40 Pins 1:1 am Pi (s.o. und Abschnitt „HiFiBerry Amp2" unten) -
+die drei genannten Diagramme zeigen diesen Aufbau noch **nicht**. Das Display hängt weiterhin über sein
 eigenes DSI-Kabel direkt am Pi, nicht an der Adapter-Platine - nur seine
 vier Strom-/I2C-Adern lassen sich optional mit über die Adapter-Platine
 führen. Nur relevant, wer tatsächlich eine eigene Adapter-Platine bauen
@@ -108,14 +112,15 @@ dieses Projekt lief zum Zeitpunkt des Schreibens noch auf einem Pi 3B+.
   `install.sh` wählt das automatisch anhand von `/proc/device-tree/model`.
 - **Aktive Kühlung:** siehe eigener Absatz unten - läuft über den
   eingebauten 4-Pin-Lüfteranschluss, keine config.txt-/GPIO-Änderung nötig.
-- **Stromversorgung:** Der Pi 5 empfiehlt offiziell ein 5V/5A-USB-C-PD-
-  Netzteil (27W) - mit HiFiBerry Amp2 (kann bei Zimmerlautstärke durchaus
-  über 1A aus der 5V-Schiene ziehen) und aktivem Lüfter zusammen an einem
-  schwächeren Netzteil (die alten 5V/2,5-3A-Netzteile vom Pi-3B+-Aufbau)
-  drohen Unterspannungswarnungen/-drosselung. Ein 3A-Netzteil reicht laut
-  Raspberry Pi selbst nur bei geringerer Peripherie-Last - für diesen
-  Aufbau (Amp2 unter Last plus Lüfter) das offizielle 27W-Netzteil
-  verwenden.
+- **Stromversorgung:** In diesem Aufbau bekommt der Pi 5 **kein eigenes
+  USB-C-Netzteil**. Das Netzteil (12-24 V) steckt an der Hohlbuchse des
+  HiFiBerry Amp2; der Amp2 erzeugt daraus 5 V und **speist den Pi über Pin
+  2/4** des 40-Pin-Headers mit. **Nie gleichzeitig USB-C am Pi und Netzteil
+  am Amp2** - siehe Pflicht-Prüfung im Abschnitt „HiFiBerry Amp2" unten. Ob
+  die 5-V-Versorgung des Amp2 für Pi 5, Lüfter, Display und RC522 zusammen
+  unter Last reicht, ist noch **nicht an echter Hardware verifiziert** -
+  nach dem Zusammenbau `vcgencmd get_throttled` prüfen (sollte `0x0` zeigen,
+  also keine Unterspannung).
 
 ### Aktive Kühlung
 
@@ -263,12 +268,12 @@ dimmt jetzt auch tatsächlich das Display sichtbar.
 | Encoder CLK                     | 1       | Lautstärke-Encoder (17 ist inzwischen wieder belegt, s.u.) |
 | Encoder DT                      | 27      | Lautstärke-Encoder  |
 | Encoder SW                      | 22      | Lautstärke-Encoder  |
-| HiFiBerry 5V (Speiseleitung)     | Pin 2 und/oder 4 (physisch, nicht BCM) | HiFiBerry - jetzt über Adapter-Platine statt direkt gestapelt, s.u. |
-| HiFiBerry GND                   | z.B. Pin 6/9/14 (physisch) | HiFiBerry - über Adapter-Platine, s.u. |
+| 5V vom HiFiBerry zum Pi          | Pin 2 und 4 (physisch, nicht BCM) | Der Amp2 (Netzteil an seiner Hohlbuchse) **speist den Pi** - nie gleichzeitig USB-C am Pi, s.u. |
+| GND                              | alle GND-Pins (physisch) | über Nano HAT Hacker + Wannenstecker 1:1 durchverbunden, s.u. |
 | Display-Backlight               | -       | läuft über Sysfs, kein GPIO mehr - ob die Helligkeits-Änderung über den Encoder unten physisch etwas bewirkt, ist noch offen, s.u. |
 | Helligkeits-Encoder CLK         | 23      | Helligkeits-Encoder |
 | Helligkeits-Encoder DT          | 12      | Helligkeits-Encoder |
-| Helligkeits-Encoder SW          | 17      | Helligkeits-Encoder - Nachtmodus-Umschalter (`gpio.brightness_encoder_switch`), s.u. |
+| Helligkeits-Encoder SW          | 17      | Helligkeits-Encoder - Nachtmodus-Umschalter (`gpio.brightness_encoder_switch`), s.u. **Offener Punkt:** laut HiFiBerry ist GPIO17 auf manchen Boards der Reset der Endstufe, s. Abschnitt „HiFiBerry Amp2" |
 
 ## HiFiBerry Amp2
 
