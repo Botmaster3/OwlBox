@@ -2,8 +2,11 @@
 
 - Mit dem Nutzer auf Deutsch kommunizieren.
 - **Bei allen Änderungen immer alle Agenten aus `.claude/agents/` laufen lassen**
-  (baby-bjoern, docs-dieter, hardware-hans, pinnible-peter, test-timo, web-werner), bevor eine
-  Änderung als fertig gilt. Jeder Agent prüft die Änderung aus seiner Sicht; was er findet, wird
-  behoben oder dem Nutzer berichtet. Das gilt besonders für Hardware (Steckerbelegung,
-  Einbaurichtung, Spannungen): dort prüft pinnible-peter jede Änderung, bevor sie in Anleitung,
-  Modell oder Druckdateien geht.
+  (aenderungs-waechter, assistent, automatisierer, code-reviewer, datenanalyst, debugger,
+  doku-schreiber, modell-waehler, rechercheur, test-writer, texter), bevor eine Änderung als
+  fertig gilt. Jeder Agent prüft die Änderung aus seiner Sicht; was er findet, wird behoben oder
+  dem Nutzer berichtet.
+- Hardware (Steckerbelegung, Einbaurichtung, Spannungen) besonders streng: jede solche Änderung
+  wird vor der Übernahme in Anleitung, Modell oder Druckdateien geprüft (code-reviewer für die
+  Dateien, rechercheur gegen Datenblätter), und die Anleitung enthält immer eine Prüfung mit dem
+  Multimeter vor dem ersten Einschalten.
