@@ -11,10 +11,13 @@ fehlschlägt und von Hand nachgeholt werden muss.
 
 Zielhardware:
 
-- **Raspberry Pi 5 (4GB)** mit aktiver Kühlung (siehe eigener Abschnitt
+- **Raspberry Pi 5 (2 GB oder mehr)** mit aktiver Kühlung (siehe eigener Abschnitt
   unten). Ersetzt das früher hier dokumentierte Pi 3B+ - dessen vollständig
   verifiziertes Setup ist noch in der Git-Historie dieser Datei zu finden,
   falls je wieder gebraucht. Noch **nicht an echter Hardware verifiziert**.
+  2 GB reichen für Kiosk, Wiedergabe und Web-Oberfläche; bei weniger als 4 GB
+  richtet `scripts/install.sh` automatisch einen komprimierten Auslagerungsspeicher
+  im RAM ein (zram, statt Swap-Datei auf der SD-Karte). Belegung prüfen mit `free -h`.
 - HiFiBerry Amp2 (I2S-Verstärker-HAT, TAS5756M-Chip) - sitzt wegen des
   Kühlkörpers **nicht mehr direkt gestapelt** auf dem Pi, sondern steht
   hochkant neben ihm: Pi 5 → gerade 2×20-Buchse → Pimoroni Nano HAT Hacker →
@@ -129,7 +132,7 @@ dieses Projekt lief zum Zeitpunkt des Schreibens noch auf einem Pi 3B+.
 ### Aktive Kühlung
 
 Verbaut: **GeeekPi Low-Profile Plus CPU Cooler** (Aluminium-Kühlkörper mit
-Lüfter, für Pi 5 4GB/8GB/16GB). Steckt wie der offizielle Raspberry-Pi-
+Lüfter, für Pi 5 4GB/8GB/16GB; passt mechanisch genauso auf den Pi 5 mit 2 GB - gleiche Platine, gleiche Lage von Prozessor und Löchern). Steckt wie der offizielle Raspberry-Pi-
 „Active Cooler" auf den eigenen **4-Pin-JST-Lüfteranschluss** des Pi 5
 (rechts oben, zwischen 40-Pin-Header und den USB-2-Ports) - **kein GPIO-Pin,
 keine config.txt-Zeile nötig**. Die Drehzahl regelt die Pi-5-Firmware selbst

@@ -83,7 +83,7 @@ story.append(toc)
 # ============================================================ 1. Zielhardware
 h1("1. Zielhardware")
 bullets([
-    "Raspberry Pi 5 (4GB) mit aktiver Kühlung (siehe Kapitel 3). Ersetzt das früher hier "
+    "Raspberry Pi 5 (2 GB oder mehr) mit aktiver Kühlung (siehe Kapitel 3). Ersetzt das früher hier "
     "dokumentierte Pi 3B+; dessen vollständig verifiziertes Setup ist noch in der Git-Historie "
     "dieser Datei zu finden. Noch NICHT an echter Hardware verifiziert.",
     "HiFiBerry Amp2 (I2S-Verstärker-HAT, TAS5756M-Chip) - sitzt wegen des Kühlkörpers NICHT mehr "
@@ -215,13 +215,13 @@ p(
 
 h2("Zentraleinheit")
 story.append(parts_table([
-    ["Raspberry Pi 5 (4GB)", "Quad-Core Cortex-A76, 40-Pin-GPIO-Header, DSI- und "
+    ["Raspberry Pi 5 (2 GB oder mehr)", "Quad-Core Cortex-A76, 40-Pin-GPIO-Header, DSI- und "
      "CSI-Anschluss. Ersetzt das früher verbaute Pi 3B+.", "1×"],
     ["GeeekPi Low-Profile Plus CPU Cooler", "Aluminium-Kühlkörper mit Lüfter, steckt auf den "
      "eigenen 4-Pin-JST-Lüfteranschluss des Pi 5 (kein GPIO, keine config.txt-Zeile nötig, "
      "s. Kapitel 3.1).", "1×"],
-    ["USB-C-PD-Netzteil", "5V/5A (27W, offizielles Raspberry-Pi-Netzteil empfohlen) - ein "
-     "schwächeres 5V/2,5-3A-Netzteil reicht bei Amp2 unter Last plus Lüfter nicht sicher aus.", "1×"],
+    ["Netzteil für den Amp2", "12-24V DC (Hohlstecker) an die Hohlbuchse des Amp2 - der Amp2 versorgt "
+     "den Pi über GPIO-Pin 2/4 mit. KEIN zusätzliches USB-C-Netzteil am Pi, nie beide gleichzeitig.", "1×"],
     ["microSD-Karte", "Mind. 16GB, empfohlen 32GB+, Class 10 / A2 für flüssiges Booten und die "
      "Hörspiel-/Spiele-Bibliothek.", "1×"],
 ]))
@@ -422,7 +422,7 @@ story.append(note_box(
 ))
 p(
     "Verbaut: GeeekPi Low-Profile Plus CPU Cooler (Aluminium-Kühlkörper mit Lüfter, für Pi 5 "
-    "4GB/8GB/16GB). Steckt wie der offizielle Raspberry-Pi-„Active Cooler“ auf den eigenen "
+    "4GB/8GB/16GB, passt genauso auf den Pi 5 mit 2 GB). Steckt wie der offizielle Raspberry-Pi-„Active Cooler“ auf den eigenen "
     "4-Pin-JST-Lüfteranschluss des Pi 5 (rechts oben, zwischen 40-Pin-Header und den USB-2-Ports) "
     "- <b>kein GPIO-Pin, keine config.txt-Zeile nötig</b>. Die Drehzahl regelt die Pi-5-Firmware "
     "selbst temperaturabhängig (Stufen bei ca. 60°C/67,5°C/75°C), unabhängig vom Betriebssystem. "
@@ -436,11 +436,10 @@ story.append(note_box(
     "nicht relevant, der läuft komplett über den festen 4-Pin-Anschluss."
 ))
 story.append(note_box(
-    "Stromversorgung: Der Pi 5 empfiehlt offiziell ein 5V/5A-USB-C-PD-Netzteil (27W) - mit "
-    "HiFiBerry Amp2 (kann bei Zimmerlautstärke durchaus über 1A aus der 5V-Schiene ziehen) und "
-    "aktivem Lüfter zusammen an einem schwächeren Netzteil (z.B. die alten 5V/2,5-3A-Netzteile "
-    "vom Pi-3B+-Aufbau) drohen Unterspannungswarnungen/-drosselung. Für diesen Aufbau (Amp2 unter "
-    "Last plus Lüfter) das offizielle 27W-Netzteil verwenden.",
+    "Stromversorgung: Das Netzteil (12-24V) steckt an der Hohlbuchse des HiFiBerry Amp2. Der Amp2 "
+    "versorgt den Pi über GPIO-Pin 2/4 mit 5V. Nie zusätzlich ein USB-C-Netzteil am Pi anstecken. "
+    "Vor dem ersten Einschalten die Pflicht-Prüfung aus docs/hardware/amp2-halterung/LIESMICH.md "
+    "machen: ein vertauschter Stecker legt sonst 5V auf Pins, die nur 3,3V vertragen.",
     kind="warn",
 ))
 

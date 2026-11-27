@@ -106,14 +106,13 @@ story.append(toc)
 h1("1. Was du brauchst")
 h2("1.1 Hardware")
 bullets([
-    "Raspberry Pi 5 (4GB) mit aktiver Kühlung (z.B. GeeekPi Low-Profile Plus CPU Cooler, steckt "
+    "Raspberry Pi 5 (2 GB oder mehr) mit aktiver Kühlung (z.B. GeeekPi Low-Profile Plus CPU Cooler, steckt "
     "auf den eingebauten 4-Pin-Lüfteranschluss, kein GPIO nötig) - ersetzt das früher hier "
     "dokumentierte Pi 3B+. Noch nicht an echter Hardware verifiziert, siehe OwlBox-Verkabelung.pdf "
     "Kapitel 2.",
     "microSD-Karte, mindestens 8 GB (16 GB oder mehr empfohlen), Class 10",
-    "Offizielles Pi-5-Netzteil empfohlen (5V/5A USB-C PD, 27W) - mit HiFiBerry-Verstärker unter "
-    "Last und aktivem Lüfter zusammen reicht ein schwächeres Netzteil laut Raspberry Pi ggf. "
-    "nicht aus, siehe OwlBox-Verkabelung.pdf Kapitel 2.1",
+    "Netzteil 12-24V an die Hohlbuchse des HiFiBerry Amp2 - der Amp2 versorgt den Pi mit. "
+    "KEIN USB-C-Netzteil am Pi, nie beide gleichzeitig (siehe OwlBox-Verkabelung.pdf Kapitel 2.1)",
     "HiFiBerry Amp2 (I2S-Verstärker-HAT) + Lautsprecher - sitzt wegen der aktiven Kühlung nicht "
     "mehr direkt gestapelt auf dem Pi, sondern über eine eigene Adapter-Platine, siehe "
     "OwlBox-Verkabelung.pdf Kapitel 2.2",
