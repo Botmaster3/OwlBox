@@ -14,7 +14,7 @@ Modelle:
 - sonnet: normale Entwicklungs- und Analysearbeit (Code ändern, Tests, Fehlersuche, Recherche).
 - opus: nur für sehr schwierige Aufgaben (große Umbauten, heikle Logik, unklare Fehler nach erfolglosem Versuch).
 
-Agenten (in .claude/agents/): code-reviewer, test-writer, debugger, doku-schreiber, rechercheur, texter, automatisierer, datenanalyst, assistent, aenderungs-waechter – dazu die OwlBox-eigenen: baby-bjoern, docs-dieter, hardware-hans, pinnible-peter, test-timo, web-werner (bei passender Aufgabe bevorzugen).
+Agenten (in .claude/agents/): code-reviewer, test-writer, debugger, doku-schreiber, rechercheur, texter, automatisierer, datenanalyst, assistent, aenderungs-waechter – dazu die Hardware-Prüfer: hardware-spezialist, pinnible-peter (bei passender Aufgabe bevorzugen).
 
 Ausgabe (genau so):
 Agent: <name>
