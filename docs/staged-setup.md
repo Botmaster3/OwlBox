@@ -230,7 +230,7 @@ von Hand testen will, ohne `owlbox-stage` zu benutzen.
    [`docs/hardware/amp2-halterung/LIESMICH.md`](hardware/amp2-halterung/LIESMICH.md)
    („Pflicht vor dem ersten Einschalten") wiederholen, bevor du etwas neu
    steckst oder lötest. Danach Lautsprecherklemmen und das Netzteil an der
-   Hohlbuchse des Amp2 prüfen (12-24 V; der Amp2 versorgt darüber auch den
+   Hohlbuchse des Amp2 prüfen (18 V, bei 4-Ω-Lautsprechern 12–18 V, nie über 24 V; der Amp2 versorgt darüber auch den
    Pi, **nie zusätzlich USB-C am Pi**), testweise ein anderes Netzteil
    versuchen.
 

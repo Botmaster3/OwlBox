@@ -2,7 +2,7 @@
 # Installs OwlBox onto a Raspberry Pi (tested against Raspberry Pi OS Bookworm/Legacy Lite).
 # Run as root (sudo ./scripts/install.sh [stage]) from inside a checkout of this repo.
 #
-# Targets the project's standard hardware (see docs/hardware.md): Pi 5 (2GB or more),
+# Targets the project's standard hardware (see docs/hardware.md): Pi 5 (4GB),
 # with active cooling and the HiFiBerry Amp2 no longer stacked directly on the
 # 40-pin header (the cooler needs the clearance) - it now hangs off its own
 # adapter board instead, connected by jumper wires like the RC522/buttons/
@@ -181,23 +181,6 @@ echo "==> [Basis] Boot-speed trims (disabling services this box never uses)"
 for svc in bluetooth hciuart triggerhappy ModemManager dphys-swapfile; do
   systemctl disable --now "$svc" >/dev/null 2>&1 || true
 done
-# The dphys-swapfile service disabled above writes swap to the SD card. On a
-# Pi 5 with 2GB, Chromium (kiosk) + mpv + the Flask app leave little headroom,
-# so boxes with less than ~3.5GB RAM get a compressed swap in RAM (zram)
-# instead - no SD-card wear, and enough reserve that a memory spike doesn't
-# get Chromium or owlbox killed. 4GB+ boxes are left exactly as before.
-MEM_KB=$(awk '/^MemTotal:/ {print $2}' /proc/meminfo 2>/dev/null)
-if [ "${MEM_KB:-0}" -gt 0 ] && [ "${MEM_KB:-0}" -lt 3500000 ]; then
-  echo "==> [Basis] Less than 4GB RAM: setting up zram swap (compressed, in RAM)"
-  apt-get install -y zram-tools || true
-  if [ -f /etc/default/zramswap ]; then
-    sed -i -E 's/^#?[[:space:]]*ALGO=.*/ALGO=zstd/; s/^#?[[:space:]]*PERCENT=.*/PERCENT=50/' /etc/default/zramswap
-    grep -q '^ALGO=' /etc/default/zramswap || echo 'ALGO=zstd' >> /etc/default/zramswap
-    grep -q '^PERCENT=' /etc/default/zramswap || echo 'PERCENT=50' >> /etc/default/zramswap
-  fi
-  systemctl enable zramswap >/dev/null 2>&1 || true
-  systemctl restart zramswap >/dev/null 2>&1 || true
-fi
 if command -v raspi-config >/dev/null 2>&1; then
   # Don't block the rest of boot waiting for the network to come up - OwlBox
   # and the kiosk start independently of whether WLAN has associated yet.

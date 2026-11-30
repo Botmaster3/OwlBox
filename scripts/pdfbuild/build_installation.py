@@ -106,16 +106,16 @@ story.append(toc)
 h1("1. Was du brauchst")
 h2("1.1 Hardware")
 bullets([
-    "Raspberry Pi 5 (2 GB oder mehr) mit aktiver Kühlung (z.B. GeeekPi Low-Profile Plus CPU Cooler, steckt "
+    "Raspberry Pi 5 (4GB) mit aktiver Kühlung (z.B. GeeekPi Low-Profile Plus CPU Cooler, steckt "
     "auf den eingebauten 4-Pin-Lüfteranschluss, kein GPIO nötig) - ersetzt das früher hier "
     "dokumentierte Pi 3B+. Noch nicht an echter Hardware verifiziert, siehe OwlBox-Verkabelung.pdf "
     "Kapitel 2.",
     "microSD-Karte, mindestens 8 GB (16 GB oder mehr empfohlen), Class 10",
-    "Netzteil 12-24V an die Hohlbuchse des HiFiBerry Amp2 - der Amp2 versorgt den Pi mit. "
-    "KEIN USB-C-Netzteil am Pi, nie beide gleichzeitig (siehe OwlBox-Verkabelung.pdf Kapitel 2.1)",
+    "Netzteil 18 V (bei 4-Ω-Lautsprechern 12–18 V, nie über 24 V) an die Hohlbuchse des HiFiBerry Amp2 - der Amp2 versorgt den Pi mit. "
+    "KEIN USB-C-Netzteil am Pi, nie beide gleichzeitig (siehe OwlBox-Verkabelung.pdf Kapitel 3.1)",
     "HiFiBerry Amp2 (I2S-Verstärker-HAT) + Lautsprecher - sitzt wegen der aktiven Kühlung nicht "
     "mehr direkt gestapelt auf dem Pi, sondern über eine eigene Adapter-Platine, siehe "
-    "OwlBox-Verkabelung.pdf Kapitel 2.2",
+    "OwlBox-Verkabelung.pdf Kapitel 3.2",
     "RC522 RFID-Modul + mindestens ein RFID-Chip/-Karte (13,56 MHz, MIFARE-kompatibel)",
     "Waveshare 5″ DSI Touch Display (5-DSI-TOUCH-A, 720×1280) - noch nicht an echter "
     "Hardware verifiziert, siehe OwlBox-Verkabelung.pdf Kapitel 1.1",
@@ -274,7 +274,7 @@ def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_
     p(
         "Jetzt den Pi <b>vom Strom trennen</b> und die komplette restliche Hardware verkabeln: "
         "HiFiBerry Amp2 (wegen der aktiven Kühlung über eine eigene Adapter-Platine statt direkt "
-        "gestapelt, siehe OwlBox-Verkabelung.pdf Kapitel 2.2), RC522-RFID-Leser, beide Taster, "
+        "gestapelt, siehe OwlBox-Verkabelung.pdf Kapitel 3.2), RC522-RFID-Leser, beide Taster, "
         "beide Dreh-Encoder sowie das 5″-Waveshare-Touch-Display - per DSI-Flachbandkabel am "
         "eigenen DSI-Steckplatz (keine Steckplatzkollision mit dem HiFiBerry) plus 4 Jumperkabel "
         "für Strom und Touch-I2C."

@@ -101,7 +101,7 @@ die Buchse hat in der Wanne seitlich Spiel). Von der Buchse unten (Pi-Seite) zu 
 - an der Buchse: 1–2, 1–6, 2–6 und 4–6 dürfen keinen Dauerton geben. 2–4 piept (beides 5 V über den
   Amp2). 1–17 darf piepen, muss aber nicht (hängt vom Amp2 ab), beides ist in Ordnung.
 
-**3. Spannung ohne Pi.** Amp2-Netzteil an die Hohlbuchse (Spannungsbereich laut HiFiBerry-Datenblatt),
+**3. Spannung ohne Pi.** Amp2-Netzteil an die Hohlbuchse (18 V, bei 4-Ω-Lautsprechern 12–18 V, nie über 24 V; hier 18 V / 3,33 A),
 Pi weiterhin nicht eingesteckt, schwarze Messspitze an Pin 6 der Buchse.
 - Pin 2 und Pin 4: etwa 5 V (4,9–5,3 V). **Selbstkontrolle:** Es müssen genau die beiden Kontakte am
   Rückwand-Ende in der Reihe zur Wanne sein. Ist es ein anderes Paar, war die Zählung falsch – zurück zu 0.

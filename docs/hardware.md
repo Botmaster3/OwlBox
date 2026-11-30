@@ -11,18 +11,15 @@ fehlschlägt und von Hand nachgeholt werden muss.
 
 Zielhardware:
 
-- **Raspberry Pi 5 (2 GB oder mehr)** mit aktiver Kühlung (siehe eigener Abschnitt
+- **Raspberry Pi 5 (4GB)** mit aktiver Kühlung (siehe eigener Abschnitt
   unten). Ersetzt das früher hier dokumentierte Pi 3B+ - dessen vollständig
   verifiziertes Setup ist noch in der Git-Historie dieser Datei zu finden,
   falls je wieder gebraucht. Noch **nicht an echter Hardware verifiziert**.
-  2 GB reichen für Kiosk, Wiedergabe und Web-Oberfläche; bei weniger als 4 GB
-  richtet `scripts/install.sh` automatisch einen komprimierten Auslagerungsspeicher
-  im RAM ein (zram, statt Swap-Datei auf der SD-Karte). Belegung prüfen mit `free -h`.
 - HiFiBerry Amp2 (I2S-Verstärker-HAT, TAS5756M-Chip) - sitzt wegen des
   Kühlkörpers **nicht mehr direkt gestapelt** auf dem Pi, sondern steht
   hochkant neben ihm: Pi 5 → gerade 2×20-Buchse → Pimoroni Nano HAT Hacker →
   Winkel-Wannenstecker WSC40 **oben** auf dem Nano HAT Hacker → Amp2. Alle 40
-  Pins gehen 1:1 durch. Der Amp2 wird über seine Hohlbuchse (12-24 V)
+  Pins gehen 1:1 durch. Der Amp2 wird über seine Hohlbuchse (18 V, bei 4-Ω-Lautsprechern 12–18 V, nie über 24 V)
   versorgt und **speist den Pi** über Pin 2/4 - nie gleichzeitig USB-C am Pi.
   Maßgebliche Bauanleitung und **Pflicht-Prüfung vor dem ersten Einschalten**:
   [`docs/hardware/amp2-halterung/LIESMICH.md`](hardware/amp2-halterung/LIESMICH.md),
@@ -120,7 +117,7 @@ dieses Projekt lief zum Zeitpunkt des Schreibens noch auf einem Pi 3B+.
 - **Aktive Kühlung:** siehe eigener Absatz unten - läuft über den
   eingebauten 4-Pin-Lüfteranschluss, keine config.txt-/GPIO-Änderung nötig.
 - **Stromversorgung:** In diesem Aufbau bekommt der Pi 5 **kein eigenes
-  USB-C-Netzteil**. Das Netzteil (12-24 V) steckt an der Hohlbuchse des
+  USB-C-Netzteil**. Das Netzteil (18 V, bei 4-Ω-Lautsprechern 12–18 V, nie über 24 V) steckt an der Hohlbuchse des
   HiFiBerry Amp2; der Amp2 erzeugt daraus 5 V und **speist den Pi über Pin
   2/4** des 40-Pin-Headers mit. **Nie gleichzeitig USB-C am Pi und Netzteil
   am Amp2** - siehe Pflicht-Prüfung im Abschnitt „HiFiBerry Amp2" unten. Ob
@@ -132,7 +129,7 @@ dieses Projekt lief zum Zeitpunkt des Schreibens noch auf einem Pi 3B+.
 ### Aktive Kühlung
 
 Verbaut: **GeeekPi Low-Profile Plus CPU Cooler** (Aluminium-Kühlkörper mit
-Lüfter, für Pi 5 4GB/8GB/16GB; passt mechanisch genauso auf den Pi 5 mit 2 GB - gleiche Platine, gleiche Lage von Prozessor und Löchern). Steckt wie der offizielle Raspberry-Pi-
+Lüfter, für Pi 5 4GB/8GB/16GB). Steckt wie der offizielle Raspberry-Pi-
 „Active Cooler" auf den eigenen **4-Pin-JST-Lüfteranschluss** des Pi 5
 (rechts oben, zwischen 40-Pin-Header und den USB-2-Ports) - **kein GPIO-Pin,
 keine config.txt-Zeile nötig**. Die Drehzahl regelt die Pi-5-Firmware selbst
@@ -523,7 +520,7 @@ oder einen Pull-up darauf hat, ist nicht geprüft - ebenfalls **offen**.
 
 | Wo | Was |
 |---|---|
-| Hohlbuchse am Amp2 | Netzteil 12-24 V - die einzige Stromquelle der Box |
+| Hohlbuchse am Amp2 | Netzteil 18 V (bei 4-Ω-Lautsprechern 12–18 V, nie über 24 V), hier 18 V / 3,33 A - die einzige Stromquelle der Box |
 | Pin 2 und Pin 4 (physisch) | 5 V **vom Amp2 zum Pi** |
 | GND-Pins | Masse, alle 1:1 durchverbunden |
 
