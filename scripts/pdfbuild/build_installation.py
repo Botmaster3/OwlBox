@@ -109,7 +109,7 @@ bullets([
     "Raspberry Pi 5 (4GB) mit aktiver Kühlung (z.B. GeeekPi Low-Profile Plus CPU Cooler, steckt "
     "auf den eingebauten 4-Pin-Lüfteranschluss, kein GPIO nötig) - ersetzt das früher hier "
     "dokumentierte Pi 3B+. Noch nicht an echter Hardware verifiziert, siehe OwlBox-Verkabelung.pdf "
-    "Kapitel 2.",
+    "Kapitel 3.1.",
     "microSD-Karte, mindestens 8 GB (16 GB oder mehr empfohlen), Class 10",
     "Netzteil 18 V (bei 4-Ω-Lautsprechern 12–18 V, nie über 24 V) an die Hohlbuchse des HiFiBerry Amp2 - der Amp2 versorgt den Pi mit. "
     "KEIN USB-C-Netzteil am Pi, nie beide gleichzeitig (siehe OwlBox-Verkabelung.pdf Kapitel 3.1)",
@@ -599,7 +599,7 @@ story.append(spec_table(
          "ohne ,noaudio mit): sudo owlbox-install erneut ausführen (entfernt vorbestehende "
          "Duplikate automatisch, nicht cd owlbox && sudo ./scripts/install.sh - siehe Zeile "
          "„command not found“ oben) und neu starten. aplay -l sollte danach keine "
-         "vc4hdmi-Karte mehr zeigen, siehe OwlBox-Verkabelung.pdf, Kapitel 2."],
+         "vc4hdmi-Karte mehr zeigen, siehe OwlBox-Verkabelung.pdf, Kapitel 3."],
         ["aplay -l zeigt zusätzlich „card N: Headphones [bcm2835 Headphones]“",
          "Dieselbe Duplikat-Falle wie oben, nur für dtparam=audio=on statt dtoverlay=vc4-kms-v3d "
          "- grep -n dtparam=audio config.txt prüfen, sollte nur noch dtparam=audio=off zeigen. "
@@ -609,7 +609,7 @@ story.append(spec_table(
          "sizes“ bedeutet, dass in config.txt der displayspezifische Overlay fehlt oder falsch "
          "ist: neben dtoverlay=vc4-kms-v3d,noaudio wird zusätzlich "
          "dtoverlay=vc4-kms-dsi-waveshare-panel-v2,5_0_inch_a gebraucht (siehe "
-         "OwlBox-Verkabelung.pdf, Kapitel 8, dort auch der Hinweis, dass der genaue Overlay-Name "
+         "OwlBox-Verkabelung.pdf, Kapitel 10, dort auch der Hinweis, dass der genaue Overlay-Name "
          "noch nicht an echter Hardware verifiziert ist); sudo owlbox-install noch einmal "
          "ausführen, falls das noch nicht eingetragen ist (Abschnitt "
          "„OwlBox-Software installieren“)."],

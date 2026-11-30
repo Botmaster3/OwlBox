@@ -87,7 +87,7 @@ Referenz.
 
 **Dieser komplette Abschnitt ist noch nicht an echter Hardware
 verifiziert** - die Software-Anpassungen unten sind vorbereitet, aber
-dieses Projekt lief zum Zeitpunkt des Schreibens noch auf einem Pi 3B+.
+dieses Projekt lief bis zur Umstellung auf einem Pi 3B+.
 
 - **GPIO-Chip-Nummer:** Auf einem Pi 3B+/4 sitzen die 40-Pin-Header-GPIOs
   direkt auf dem SoC und damit auf `/dev/gpiochip0`. Auf einem Pi 5 hängen
@@ -120,7 +120,10 @@ dieses Projekt lief zum Zeitpunkt des Schreibens noch auf einem Pi 3B+.
   USB-C-Netzteil**. Das Netzteil (18 V, bei 4-Ω-Lautsprechern 12–18 V, nie über 24 V) steckt an der Hohlbuchse des
   HiFiBerry Amp2; der Amp2 erzeugt daraus 5 V und **speist den Pi über Pin
   2/4** des 40-Pin-Headers mit. **Nie gleichzeitig USB-C am Pi und Netzteil
-  am Amp2** - siehe Pflicht-Prüfung im Abschnitt „HiFiBerry Amp2" unten. Ob
+  am Amp2** - siehe Pflicht-Prüfung im Abschnitt „HiFiBerry Amp2" unten.
+  Ohne USB-PD-Aushandlung begrenzt der Pi 5 seine USB-Anschlüsse auf 600 mA
+  (Hinweis beim Booten) - für die OwlBox ohne USB-Geräte unkritisch,
+  `usb_max_current_enable` daher **nicht** setzen. Ob
   die 5-V-Versorgung des Amp2 für Pi 5, Lüfter, Display und RC522 zusammen
   unter Last reicht, ist noch **nicht an echter Hardware verifiziert** -
   nach dem Zusammenbau `vcgencmd get_throttled` prüfen (sollte `0x0` zeigen,

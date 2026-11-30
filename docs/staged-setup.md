@@ -232,7 +232,7 @@ von Hand testen will, ohne `owlbox-stage` zu benutzen.
    steckst oder lötest. Danach Lautsprecherklemmen und das Netzteil an der
    Hohlbuchse des Amp2 prüfen (18 V, bei 4-Ω-Lautsprechern 12–18 V, nie über 24 V; der Amp2 versorgt darüber auch den
    Pi, **nie zusätzlich USB-C am Pi**), testweise ein anderes Netzteil
-   versuchen.
+   mit derselben Spannung versuchen (18 V, mindestens 3,3 A).
 
 ### Es knistert/knackt (bei jeder Stufe möglich)
 
