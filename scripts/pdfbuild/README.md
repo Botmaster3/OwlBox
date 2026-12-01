@@ -10,6 +10,7 @@ pip install -r scripts/pdfbuild/requirements.txt
 python3 scripts/pdfbuild/build_schnellstart.py
 python3 scripts/pdfbuild/build_bedienung.py
 python3 scripts/pdfbuild/build_verkabelung.py
+python3 scripts/pdfbuild/build_installation.py
 ```
 
 Braucht die DejaVu-Schriftfamilie auf dem System (Debian/Ubuntu: `apt install
