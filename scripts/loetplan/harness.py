@@ -1,14 +1,13 @@
 """Kabelbaum-Zeichnung und Leitungsliste für den Lötplan.
 
 Stecker-Kennzeichen wie in einer Kfz-Kabelbaumzeichnung: X1 = 40-Pin-Stecker
-auf dem Pi, X2..X8 = Bauteile, S1..S6 = Spleiße, W01.. = Leitungen,
-L1..L14 = Längenmaße der Baum-Abschnitte (am Gehäuse ausmessen).
+vorn am Amp2 (DuPont 2×20, Pin-Nummern wie am Pi), X3..X8 = Bauteile, S1..S2 = Spleiße, W01.. = Leitungen,
+L1..L11 = Längenmaße der Baum-Abschnitte (am Gehäuse ausmessen).
 """
 from html import escape
 
 CONNECTORS = {
-    "X1": "40-Pin-Stecker Pi",
-    "X2": "Amp-Buchse (HiFiBerry Amp2)",
+    "X1": "DuPont 2×20 vorn am Amp2",
     "X3": "Display 5″ DSI",
     "X4": "RC522 RFID",
     "X5": "Taster Weiter",
@@ -18,28 +17,10 @@ CONNECTORS = {
 }
 
 # (Leitung, von, nach, Farbe, Querschnitt-Schlüssel, Funktion)
-# von/nach: ("X1", 4) = Stecker X1 Pin 4, ("S3", None) = Spleiß S3
+# von/nach: ("X1", 4) = Stecker X1 Pin 4, ("S1", None) = Spleiß S1
 RAW_WIRES = [
-    (("X1", 2), ("S4", None), "rot", "P", "5 V Stummel"),
-    (("X1", 4), ("S4", None), "rot", "P", "5 V Stummel"),
-    (("S4", None), ("S3", None), "rot", "T", "5 V Hauptleitung"),
-    (("S3", None), ("X2", 2), "rot", "P", "5 V Stummel"),
-    (("S3", None), ("X2", 4), "rot", "P", "5 V Stummel"),
-    (("S3", None), ("X3", "5V"), "rot", "P", "5 V Display"),
-    (("X1", 6), ("S5", None), "schwarz", "P", "GND Stummel"),
-    (("X1", 9), ("S5", None), "schwarz", "P", "GND Stummel"),
-    (("X1", 14), ("S5", None), "schwarz", "P", "GND Stummel"),
-    (("S5", None), ("S6", None), "schwarz", "T", "GND Hauptleitung"),
-    (("S6", None), ("X2", 6), "schwarz", "P", "GND Stummel"),
-    (("S6", None), ("X2", 9), "schwarz", "P", "GND Stummel"),
-    (("S6", None), ("X2", 14), "schwarz", "P", "GND Stummel"),
+    (("X1", 4), ("X3", "5V"), "rot", "P", "5 V Display (nur falls nötig)"),
     (("X1", 20), ("X3", "GND"), "schwarz", "P", "GND Display"),
-    (("X1", 3), ("X2", 3), "blau", "S", "I2C SDA"),
-    (("X1", 5), ("X2", 5), "violett", "S", "I2C SCL"),
-    (("X1", 12), ("X2", 12), "gelb", "S", "I2S BCLK"),
-    (("X1", 35), ("X2", 35), "grün", "S", "I2S LRCLK"),
-    (("X1", 40), ("X2", 40), "weiß", "S", "I2S Audiodaten"),
-    (("X1", 38), ("X2", 38), "grau", "S", "I2S DIN (ungenutzt)"),
     (("X1", 24), ("X4", "SDA"), "weiß", "S", "SPI CS"),
     (("X1", 23), ("X4", "SCK"), "gelb", "S", "SPI SCK"),
     (("X1", 19), ("X4", "MOSI"), "grün", "S", "SPI MOSI"),
@@ -68,20 +49,17 @@ WIRES = [(f"W{i:02d}",) + w for i, w in enumerate(RAW_WIRES, 1)]
 
 # Längenmaße der Baum-Abschnitte: (Maß, von, bis, Empfehlung)
 SEGMENTS = [
-    ("L1", "X1", "Abzw. A (Amp2)", "3–5 cm"),
-    ("L2", "Abzw. A", "S4 / S5", "Stummel ab X1 ≤ 8 cm"),
-    ("L3", "S4 / S5", "S3 / S6", "Hauptleitung"),
-    ("L4", "S3 / S6", "X2 Amp-Buchse", "3–5 cm"),
-    ("L5", "S3", "X3 Display", "nach Bedarf"),
-    ("L6", "Abzw. A", "Abzw. R (RFID)", "nach Bedarf"),
-    ("L7", "Abzw. R", "X4 RC522", "X1–X4 ≤ 30 cm"),
-    ("L8", "Abzw. R", "Abzw. F (Front)", "nach Bedarf"),
-    ("L9", "Abzw. F", "S2", "nach Bedarf"),
-    ("L10", "S2", "X5 Taster Weiter", "≥ 5 cm"),
-    ("L11", "S2", "X6 Taster Zurück", "≥ 5 cm"),
-    ("L12", "Abzw. F", "S1", "nach Bedarf"),
-    ("L13", "S1", "X7 Encoder L", "≥ 5 cm"),
-    ("L14", "S1", "X8 Encoder H", "≥ 5 cm"),
+    ("L1", "X1", "Abzw. A", "3–5 cm"),
+    ("L2", "Abzw. A", "X3 Display", "nach Bedarf"),
+    ("L3", "Abzw. A", "Abzw. R (RFID)", "nach Bedarf"),
+    ("L4", "Abzw. R", "X4 RC522", "X1–X4 ≤ 30 cm"),
+    ("L5", "Abzw. R", "Abzw. F (Front)", "nach Bedarf"),
+    ("L6", "Abzw. F", "S2", "nach Bedarf"),
+    ("L7", "S2", "X5 Taster Weiter", "≥ 5 cm"),
+    ("L8", "S2", "X6 Taster Zurück", "≥ 5 cm"),
+    ("L9", "Abzw. F", "S1", "nach Bedarf"),
+    ("L10", "S1", "X7 Encoder L", "≥ 5 cm"),
+    ("L11", "S1", "X8 Encoder H", "≥ 5 cm"),
 ]
 
 
@@ -141,44 +119,37 @@ def harness_svg(WIRE):
     # Punkte
     X1 = (215, 380)
     A, R, F = (300, 380), (470, 380), (700, 380)
-    S3, S6 = (440, 170), (480, 170)
-    S4, S5 = (300, 345), (300, 315)
     S2, S1 = (840, 250), (840, 520)
 
     # Bündel (vom Stamm nach außen)
-    bundle([X1, A], 31, "31 Ltg · L1", (257, 404))
-    bundle([A, S4], 12, "12 · L2", (291, 366), "end")
-    bundle([S5, (300, 170), S3], 9, "9 Ltg · L3", (310, 250), "start")
-    bundle([S3, (520, 170)], 9, "L4", (500, 158))
-    bundle([S3, (440, 92), (372, 92)], 2, "2 · L5", (448, 128), "start")
-    bundle([A, R], 19, "19 Ltg · L6", (385, 368))
-    bundle([R, (470, 585), (520, 585)], 7, "7 Ltg · L7", (482, 490), "start")
-    bundle([R, F], 12, "12 Ltg · L8", (585, 368))
-    bundle([F, (700, 250), S2], 3, "3 Ltg · L9", (711, 310), "start")
-    bundle([S2, (900, 250), (900, 120), (940, 120)], 2, "2 · L10", (891, 190), "end")
-    bundle([S2, (900, 250), (900, 300), (940, 300)], 2, "2 · L11", (891, 292), "end")
-    bundle([F, (700, 520), S1], 9, "9 Ltg · L12", (714, 455), "start")
-    bundle([S1, (900, 520), (900, 430), (940, 430)], 5, "5 · L13", (891, 480), "end")
-    bundle([S1, (900, 520), (900, 600), (940, 600)], 5, "5 · L14", (891, 568), "end")
+    n_all = len(WIRES)
+    bundle([X1, A], n_all, f"{n_all} Ltg · L1", (257, 404))
+    bundle([A, (300, 92), (372, 92)], 2, "2 · L2", (308, 200), "start")
+    bundle([A, R], 19, "19 Ltg · L3", (385, 368))
+    bundle([R, (470, 585), (520, 585)], 7, "7 Ltg · L4", (482, 490), "start")
+    bundle([R, F], 12, "12 Ltg · L5", (585, 368))
+    bundle([F, (700, 250), S2], 3, "3 Ltg · L6", (711, 310), "start")
+    bundle([S2, (900, 250), (900, 120), (940, 120)], 2, "2 · L7", (891, 190), "end")
+    bundle([S2, (900, 250), (900, 300), (940, 300)], 2, "2 · L8", (891, 292), "end")
+    bundle([F, (700, 520), S1], 9, "9 Ltg · L9", (714, 455), "start")
+    bundle([S1, (900, 520), (900, 430), (940, 430)], 5, "5 · L10", (891, 480), "end")
+    bundle([S1, (900, 520), (900, 600), (940, 600)], 5, "5 · L11", (891, 568), "end")
 
     # X1
     o.append(f'<rect x="30" y="300" width="185" height="160" rx="6" class="cbox"/>')
     o.append(f'<rect x="30" y="300" width="185" height="26" rx="6" class="chead"/>')
     o.append('<text x="40" y="318" class="cid">X1</text>')
-    o.append('<text x="70" y="318" class="cname">40-Pin-Stecker Pi</text>')
-    for i, t in enumerate(["31 Pins belegt, je 1 Ader", "Pin-Belegung: siehe", "Leitungsliste / Übersicht",
-                           "Stecker zum Löten", "vom Pi abziehen"]):
+    o.append('<text x="70" y="318" class="cname">DuPont 2×20 am Amp2</text>')
+    n_pins = len({e[1] for w in WIRES for e in (w[1], w[2]) if e[0] == "X1"})
+    for i, t in enumerate([f"{n_pins} Pins belegt, je 1 Ader", "Pin-Nummern wie am Pi", "Pin-Belegung: siehe",
+                           "Leitungsliste / Übersicht", "Pin 1/2 zur Rückwand"]):
         o.append(f'<text x="42" y="{350 + i * 20}" class="crow m">{t}</text>')
 
     for p, n in ((A, "Abzweig A"), (R, "Abzweig R"), (F, "Abzweig F")):
         node(*p, n, "bp")
-    for p, n in ((S3, "S3"), (S6, "S6"), (S2, "S2"), (S1, "S1")):
+    for p, n in ((S2, "S2"), (S1, "S1")):
         node(*p, n, "splice")
-    for p, n in ((S4, "S4"), (S5, "S5")):
-        o.append(f'<circle cx="{p[0]}" cy="{p[1]}" r="9" class="splice"/>')
-        o.append(f'<text x="{p[0] + 15}" y="{p[1] + 5}" class="splice-lbl" style="text-anchor:start">{n}</text>')
 
-    conn_box(520, 40, "X2", 210)
     conn_box(172, 50, "X3")
     conn_box(520, 520, "X4", 210)
     conn_box(940, 80, "X5")
@@ -192,7 +163,7 @@ def harness_svg(WIRE):
              '<rect x="34" y="734" width="11" height="11" class="bp" transform="rotate(45 39.5 739.5)"/>'
              '<text x="54" y="744">Abzweig (Adern verlassen den Baum, nichts verbunden)</text>'
              '<text x="560" y="716">Strichstärke ≈ Anzahl Leitungen im Abschnitt</text>'
-             '<text x="560" y="744">L1–L14 = Längen, am Gehäuse ausmessen und in die Tabelle eintragen</text>'
+             '<text x="560" y="744">L1–L11 = Längen, am Gehäuse ausmessen und in die Tabelle eintragen</text>'
              '</g>')
     return (f'<svg viewBox="0 0 {W} {H}" class="plan harness" role="img" '
             f'aria-label="Kabelbaum-Zeichnung OwlBox">' + "\n".join(o) + "</svg>")
@@ -261,7 +232,7 @@ def sections(WIRE, SIG, PWR):
     return [
         '<section class="sheet" id="kabelbaum-zeichnung">',
         '<div class="sheet-head"><h2>Kabelbaum-Zeichnung</h2>'
-        f'<span class="count">{len(WIRES)} Leitungen · 6 Spleiße · 8 Stecker</span></div>',
+        f'<span class="count">{len(WIRES)} Leitungen · 2 Spleiße · 7 Stecker</span></div>',
         "<p>Der ganze Baum auf einen Blick, so wie eine Kabelbaumzeichnung beim Auto: Vom Stecker X1 "
         "geht ein Stamm ab, der sich an den Abzweigen A, R und F aufteilt. In jedem Abschnitt steht, wie viele "
         "Leitungen darin laufen. In den Steckerkästen steht pro Kontakt die Leitungsnummer und Farbe. Die "
@@ -275,13 +246,13 @@ def sections(WIRE, SIG, PWR):
         wire_list(WIRE, SIG, PWR),
         '<div class="side">',
         '<div class="card"><h3>Stecker</h3><ul class="conn">' + connector_legend() + "</ul>"
-        '<p class="muted">X1:4 = Stecker X1, Pin 4. X4:MOSI = RC522, Anschluss MOSI. S1–S6 = Spleiße.</p></div>',
+        '<p class="muted">X1:4 = Stecker X1, Pin 4. X4:MOSI = RC522, Anschluss MOSI. S1–S2 = Spleiße.</p></div>',
         '<div class="card"><h3>Abschnittslängen</h3>' + segment_table() + "</div>",
         '<div class="card"><h3>Reihenfolge beim Bauen</h3><ul>'
-        "<li>Bauteile im Gehäuse montieren, Längen L1–L14 mit einer Schnur ausmessen und eintragen</li>"
+        "<li>Bauteile im Gehäuse montieren, Längen L1–L11 mit einer Schnur ausmessen und eintragen</li>"
         "<li>Jede Leitung = Summe der Abschnitte auf ihrem Weg + 3 cm Reserve, zuschneiden und an beiden "
         "Enden mit der Ltg-Nummer markieren (Malerkrepp)</li>"
-        "<li>Spleiße S1–S6 zuerst löten, dann die Bauteil-Enden, X1 zuletzt</li>"
+        "<li>Spleiße S1–S2 zuerst löten, dann die Bauteil-Enden, X1 zuletzt</li>"
         "<li>Nach dem Löten jede Leitung mit dem Durchgangsprüfer von X1 bis zum Bauteil messen, erst dann bündeln</li>"
         "</ul></div>",
         "</div></div>",

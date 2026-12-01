@@ -77,7 +77,7 @@ oder versetzter Kontakt legt 5 V auf Pins, die nur 3,3 V vertragen. So ist schon
   vorher testen: Spitzen zusammenhalten, es muss piepen. Für Spannungen „V⎓“, Bereich 20 V oder Auto.
 - Ein kurzes Zirpen, das sofort aufhört, kommt von Kondensatoren und ist in Ordnung. Nur ein Dauerton
   ist Durchgang. Im Zweifel auf Ohm umschalten: Durchgang heißt wenige Ohm, die stehen bleiben.
-- Netzteil mindestens 1 Minute abgezogen, Lautsprecher abgeklemmt.
+- Netzteil mindestens 1 Minute abgezogen, Lautsprecher bis einschließlich Schritt 5 abgeklemmt.
 - In der Buchse misst es sich am besten mit einem eingesteckten Stück Stiftleiste oder einem DuPont-Stift.
 
 **0. Pin 1 markieren.** Nano HAT Hacker ohne Strom kurz auf den Pi stecken. Pin 1 des Pi ist die Ecke
@@ -101,26 +101,46 @@ die Buchse hat in der Wanne seitlich Spiel). Von der Buchse unten (Pi-Seite) zu 
 - an der Buchse: 1–2, 1–6, 2–6 und 4–6 dürfen keinen Dauerton geben. 2–4 piept (beides 5 V über den
   Amp2). 1–17 darf piepen, muss aber nicht (hängt vom Amp2 ab), beides ist in Ordnung.
 
-**3. Spannung ohne Pi.** Amp2-Netzteil an die Hohlbuchse (18 V, bei 4-Ω-Lautsprechern 12–18 V, nie über 24 V; hier 18 V / 3,33 A),
+**3. Netzteilkabel: Polarität.** Der Winkelstecker steckt **nicht** am Amp2. Netzteil in die Einbaubuchse
+der Rückwand. Rote Messspitze in den Innenkontakt des Winkelsteckers (das Loch in der Mitte, notfalls mit
+einer dünnen Nadel an der Spitze), schwarze an die äußere Hülse: etwa **18 V (17–19 V) ohne Minuszeichen**.
+Steht ein Minus davor, sind die Adern vertauscht – nicht weitermachen. Netzteil ab.
+
+**4. Spannung ohne Pi.** Winkelstecker an die Hohlbuchse des Amp2, Netzteil an (18 V, bei 4-Ω-Lautsprechern 12–18 V, nie über 24 V; hier 18 V / 3,33 A),
 Pi weiterhin nicht eingesteckt, schwarze Messspitze an Pin 6 der Buchse.
 - Pin 2 und Pin 4: etwa 5 V (4,9–5,3 V). **Selbstkontrolle:** Es müssen genau die beiden Kontakte am
   Rückwand-Ende in der Reihe zur Wanne sein. Ist es ein anderes Paar, war die Zählung falsch – zurück zu 0.
 - an keinem anderen Kontakt 5 V, alle übrigen höchstens 3,6 V
-- den Wert an Pin 1 notieren (0 V oder etwa 3,3 V, beides möglich). Dann Netzteil ab.
+- die Werte an Pin 1 und Pin 17 notieren (0 V oder etwa 3,3 V, beides möglich). Dann Netzteil ab.
 
-**4. DuPont-Stecker, erst ohne Strom.** Die Geräte (RC522, Display, Encoder, Taster) noch nicht anschließen.
+**5. DuPont-Stecker, erst ohne Strom.** Die Geräte (RC522, Display, Encoder, Taster) noch nicht anschließen.
 Stecker so aufstecken, dass er alle 40 Stifte deckt, an beiden Enden bündig, Pin 1 an Pin 1. Jede Ader am
 freien Ende gegen ihren Kontakt an der Buchse unten messen (Belegung laut Lötplan): RC522 3,3 V → 1,
 Display 5 V → 4, Display GND → 20, RC522 GND → 25, Taster GND (beide) → 30, Lautstärke-Encoder GND → 39,
 Helligkeits-Encoder GND → 34, beide KY-040 „+“ → 17. Jede GND-Ader piept zusätzlich mit Pin 6. Die
 RC522-3,3-V-Ader darf nicht mit Pin 2/4 piepen.
-Dann Netzteil an, Geräte weiterhin ab: Display-5-V-Ader etwa 5 V; RC522-3,3-V-Ader höchstens der Wert von
-Pin 1 aus Schritt 3, KY-040-„+“ höchstens der Wert von Pin 17 – beide **nie über 3,6 V**. Netzteil ab, erst jetzt die Geräte anschließen.
+Dann Netzteil an, Geräte weiterhin ab: Display-5-V-Ader (falls vorhanden) etwa 5 V; RC522-3,3-V-Ader höchstens der Wert von
+Pin 1 aus Schritt 4, KY-040-„+“ höchstens der Wert von Pin 17 aus Schritt 4 – beide **nie über 3,6 V**. Netzteil ab, erst jetzt die Geräte anschließen.
 
-**5. Nie gleichzeitig** USB-C am Pi und Netzteil am Amp2.
+**6. Pi aufstecken, noch ohne Strom.** Netzteil ab. Nano HAT Hacker auf den Pi stecken und die vier
+Schrauben mit den Muttern einsetzen (Muttern nur handfest, die gedruckten Abstandshalter nicht quetschen).
+- Seitlich auf die Buchse schauen: keine Stiftreihe des Pi steht frei heraus, an beiden Enden bündig.
+- Die Lötstellen an Pin 1/2 und 39/40 flach halten: Schraube und Mutter sitzen dort nur gut 1 mm daneben.
+  Schraube/Mutter gegen Buchse 1, 2 und 40: **kein Durchgang**. Piept die Schraube mit Pin 6, liegt das Loch auf Masse – das ist in Ordnung, dann zählen nur 1, 2 und 40.
+- Durchgang: Amp2-Stift 6 gegen das Blech einer USB-Buchse des Pi piept; Amp2-Stift 2 gegen dieses Blech
+  gibt keinen Dauerton.
 
-Erst danach den Pi aufstecken und einschalten. Nach dem ersten Start: `vcgencmd get_throttled` zeigt
-`0x0`, an Pin 1 liegen jetzt 3,3 V.
+**7. Nie gleichzeitig** USB-C am Pi und Netzteil am Amp2. Erst jetzt das Netzteil anstecken.
+
+**Nach dem ersten Start**
+- Grüne LED blinkt, das Bild kommt. An der Leiste: Pin 1 etwa 3,3 V, Pin 2/4 etwa 5 V.
+- `aplay -l` zeigt die HiFiBerry-Karte. `sudo i2cdetect -y 1` zeigt bei 0x4d **`UU`** (Treiber aktiv, richtig).
+  Steht dort `4d`, antwortet der Chip, aber der Treiber ist nicht geladen (Overlay prüfen); `--` heißt:
+  der Amp2 antwortet nicht.
+- Lasttest: Musik laut, Display hell, Lüfter läuft; dabei `watch -n1 vcgencmd get_throttled` – muss `0x0`
+  bleiben. Ein anderer Wert heißt Unterspannung: Amp2-5-V-Ausgang reicht nicht, melden.
+- Der Hinweis beim Booten, dass USB auf 600 mA begrenzt ist, ist bei Versorgung über Pin 2/4 normal.
+  `usb_max_current_enable` nicht setzen.
 
 Einbau: Schlitten mit Pi und Amp2 von hinten bis an die Frontplatte schieben, dann die Rückwand
 anschrauben. Die Rückwand hält den Schlitten.

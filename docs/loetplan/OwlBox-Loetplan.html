@@ -135,47 +135,44 @@ table.wl td { padding: 4px 8px; }
 <span class="eyebrow">OwlBox · Raspberry Pi 5 · 40-Pin-Lötstecker</span>
 <h1>Lötplan: alle Bauteile an den 40-Pin-Stecker</h1>
 <p>Pro Bauteil eine Seite mit Zeichnung und Tabelle: welcher Bauteil-Pin mit welcher Aderfarbe und welchem Querschnitt an welchen Pin des Steckers kommt. Alle Pin-Nummern sind die <b>physischen</b> Nummern 1–40 auf dem Stecker, nicht die GPIO-Nummern. Die Belegung entspricht der Standard-config.yaml, die Software muss also nicht angepasst werden.</p>
-<nav class="toc"><a href="#kabel">Kabel</a><a href="#uebersicht">Übersicht</a><a href="#kabelbaum">Kabelbaum</a><a href="#kabelbaum-zeichnung">Baum-Zeichnung</a><a href="#leitungsliste">Leitungsliste</a><a href="#amp">Verstärker</a><a href="#display">Display</a><a href="#rfid">RFID</a><a href="#next">Taster vor</a><a href="#prev">Taster zurück</a><a href="#vol">Encoder Lautstärke</a><a href="#bright">Encoder Helligkeit</a></nav>
+<nav class="toc"><a href="#kabel">Kabel</a><a href="#uebersicht">Übersicht</a><a href="#kabelbaum">Kabelbaum</a><a href="#kabelbaum-zeichnung">Baum-Zeichnung</a><a href="#leitungsliste">Leitungsliste</a><a href="#display">Display</a><a href="#rfid">RFID</a><a href="#next">Taster vor</a><a href="#prev">Taster zurück</a><a href="#vol">Encoder Lautstärke</a><a href="#bright">Encoder Helligkeit</a></nav>
 </header>
 <section class="sheet first" id="kabel">
 <div class="sheet-head"><h2>Welche Kabel?</h2></div>
-<div class="kpis"><span><b>31</b>Adern am Stecker</span><span><b>25</b>× 0,14 mm² Signal</span><span><b>6</b>× 0,25 mm² Strom</span><span><b>2</b>× 0,75 mm² Hauptleitung</span><span><b>2</b>× 0,75 mm² Lautsprecher</span></div>
+<div class="kpis"><span><b>21</b>Adern am Stecker</span><span><b>19</b>× 0,14 mm² Signal</span><span><b>2</b>× 0,25 mm² Strom</span><span><b>2</b>× 0,75 mm² Lautsprecher</span></div>
 <div class="grid2">
-<div class="card"><h3>Signal-Adern: 0,14 mm² (AWG 26)</h3><p>Für alles außer der Stromversorgung von Amp2 und Display: RFID, Taster, Encoder, I2C, I2S. Es fließen nur Milliampere.</p><ul><li><b>Silikon-Litze</b> (hochflexibel, Isolierung schmilzt beim Löten nicht weg) oder PVC-Schaltlitze LiY</li><li>Set mit 10 Farben, je ca. 2 m reicht</li><li>Außendurchmesser ≤ 1,2 mm, damit benachbarte Pins (2,54 mm Abstand) Platz haben</li></ul></div>
-<div class="card"><h3>Strom-Adern: 0,25 mm² (AWG 24)</h3><p>Nur für 5 V und GND zum Amp2 (5 Adern) und zum Display (2 Adern). Über diese Adern fließen bis zu ca. 3 A.</p><ul><li>Silikon-Litze in Rot und Schwarz</li><li>So kurz wie möglich, max. ca. 20 cm</li><li>Dicker (AWG 22/20) passt meist nicht mehr an einen 2,54-mm-Pin. Deshalb nur kurze Stummel (5–8 cm) an den Pins, danach Spleiß auf eine dicke Hauptleitung</li></ul></div>
-<div class="card"><h3>Dick: 0,75 mm² (AWG 18)</h3><ul><li><b>Hauptleitung Amp2:</b> je eine rote (5 V) und schwarze (GND) Leitung von den Spleißen S4/S5 am Pi zu S3/S6 an der Amp-Buchse. Trägt den ganzen Verstärkerstrom</li><li><b>Lautsprecher:</b> 2-adrig von den Federklemmen des Amp2, nicht am 40-Pin-Stecker. Polarität an beiden Lautsprechern gleich (+ zu +)</li></ul></div>
-<div class="card"><h3>Zubehör</h3><ul><li>Schrumpfschlauch 1,5 mm (über jede Lötstelle am Stecker) und 3 mm (Bündel)</li><li>2×20-Buchsenleiste RM 2,54 + Stück Lochraster für den Amp2</li><li>Kabelbinder bzw. Gewebeband zum Bündeln pro Bauteil</li><li>Lötzinn 0,5–0,8 mm mit Flussmittel, Lötkolben ca. 330 °C</li></ul></div>
+<div class="card"><h3>Signal-Adern: 0,14 mm² (AWG 26)</h3><p>Für alles außer der Display-Versorgung: RFID, Taster, Encoder. Es fließen nur Milliampere.</p><ul><li><b>Silikon-Litze</b> (hochflexibel, Isolierung schmilzt beim Löten nicht weg) oder PVC-Schaltlitze LiY</li><li>Set mit 10 Farben, je ca. 2 m reicht</li><li>Außendurchmesser ≤ 1,2 mm, damit benachbarte Pins (2,54 mm Abstand) Platz haben</li></ul></div>
+<div class="card"><h3>Strom-Adern: 0,25 mm² (AWG 24)</h3><p>Nur für 5 V und GND zum Display (2 Adern, falls das Display sie braucht).</p><ul><li>Silikon-Litze in Rot und Schwarz</li><li>So kurz wie möglich, max. ca. 20 cm</li></ul></div>
+<div class="card"><h3>Dick: 0,75 mm² (AWG 18)</h3><ul><li><b>Lautsprecher:</b> 2-adrig von den Schraubklemmen des Amp2, nicht am 40-Pin-Stecker. Polarität an beiden Lautsprechern gleich (+ zu +)</li></ul></div>
+<div class="card"><h3>Zubehör</h3><ul><li>Schrumpfschlauch 1,5 mm (über jede Lötstelle am Stecker) und 3 mm (Bündel)</li><li>DuPont-Gehäuse 2×20 mit Crimpkontakten (X1, steckt vorn auf den Stiften des Amp2)</li><li>Für den Amp2: gerade 2×20-Buchse, Pimoroni Nano HAT Hacker, Wannenstecker WSC40 (90°, oben einlöten)</li><li>Kabelbinder bzw. Gewebeband zum Bündeln pro Bauteil</li><li>Lötzinn 0,5–0,8 mm mit Flussmittel, Lötkolben ca. 330 °C</li></ul></div>
 </div>
-<div class="warn"><b>Vor dem Löten:</b> Pi ausschalten und Netzteil ab. Den Stecker zum Löten <b>vom Pi abziehen</b>, die Hitze kann sonst den Pi beschädigen. Pin 1 ist der Pin mit dem eckigen Lötauge, auf der Seite weg von USB/LAN. Gerade Pins (2, 4, 6 …) liegen in der Reihe am Platinenrand. Alle Zeichnungen zeigen den Stecker <b>von oben, so wie er auf dem Pi sitzt</b>. Lötest du von unten, ist alles spiegelverkehrt.</div>
+<div class="warn"><b>So hängt alles zusammen:</b> Der Amp2 steckt über Nano HAT Hacker und den Wannenstecker <b>oben</b> (nie von unten einlöten – dann sind die Reihen vertauscht und 5 V landen auf Pin 1, so ist ein Pi zerstört worden) an allen 40 Pins des Pi, 1:1. Stecker X1 dieses Plans ist ein DuPont-Gehäuse 2×20 auf den durchgehenden Stiften vorn am Amp2: gleiche Pin-Nummern wie am Pi. Von der Display-Seite gesehen: ungerade Pins oben, gerade unten, Pin 1/2 rechts (zur Rückwand). Alle Zeichnungen zeigen die Pin-Nummern wie am Pi von oben. Netzteil 18 V an die Hohlbuchse des Amp2, nie zusätzlich USB-C am Pi. Vor dem ersten Strom die Pflicht-Prüfung aus docs/hardware/amp2-halterung/LIESMICH.md machen.</div>
 </section>
 <section class="sheet" id="uebersicht">
 <div class="sheet-head"><h2>Übersicht: alle 40 Pins</h2><span class="count">Farbe = Aderfarbe des ersten Bauteils am Pin</span></div>
 <div class="fig"><svg viewBox="0 0 766 164" class="plan" role="img" aria-label="Übersicht 40-Pin-Stecker"><rect x="36.0" y="46.0" width="694" height="82" rx="6" class="hdr-body"/>
 <rect x="48.0" y="92.0" width="24" height="24" rx="3" fill="#ee8a1c" class="pin-used"/>
 <text x="60" y="108" class="pin-num on-light">1</text>
-<rect x="48.0" y="58.0" width="24" height="24" rx="3" fill="#d63a2f" class="pin-used"/>
+<rect x="48.0" y="58.0" width="24" height="24" rx="3" fill="#8d9290" class="pin-used"/>
 <text x="60" y="74" class="pin-num on-dark">2</text>
-<rect x="82.0" y="92.0" width="24" height="24" rx="3" fill="#2f6fd1" class="pin-used"/>
+<rect x="82.0" y="92.0" width="24" height="24" rx="3" fill="#8d9290" class="pin-used"/>
 <text x="94" y="108" class="pin-num on-dark">3</text>
-<rect x="82.0" y="58.0" width="24" height="24" rx="3" fill="#d63a2f" class="pin-used"/>
+<rect x="82.0" y="58.0" width="24" height="24" rx="3" fill="#8d9290" class="pin-used"/>
 <text x="94" y="74" class="pin-num on-dark">4</text>
-<rect x="116.0" y="92.0" width="24" height="24" rx="3" fill="#8a4fc4" class="pin-used"/>
+<rect x="116.0" y="92.0" width="24" height="24" rx="3" fill="#8d9290" class="pin-used"/>
 <text x="128" y="108" class="pin-num on-dark">5</text>
-<rect x="116.0" y="58.0" width="24" height="24" rx="3" fill="#2a2a2a" class="pin-used"/>
-<text x="128" y="74" class="pin-num on-dark">6</text>
+<circle cx="128" cy="70" r="7" class="pin-free"/>
 <circle cx="162" cy="104" r="7" class="pin-free"/>
 <circle cx="162" cy="70" r="7" class="pin-free"/>
-<rect x="184.0" y="92.0" width="24" height="24" rx="3" fill="#2a2a2a" class="pin-used"/>
-<text x="196" y="108" class="pin-num on-dark">9</text>
+<circle cx="196" cy="104" r="7" class="pin-free"/>
 <circle cx="196" cy="70" r="7" class="pin-free"/>
 <rect x="218.0" y="92.0" width="24" height="24" rx="3" fill="#2f6fd1" class="pin-used"/>
 <text x="230" y="108" class="pin-num on-dark">11</text>
-<rect x="218.0" y="58.0" width="24" height="24" rx="3" fill="#e8c31a" class="pin-used"/>
-<text x="230" y="74" class="pin-num on-light">12</text>
+<rect x="218.0" y="58.0" width="24" height="24" rx="3" fill="#8d9290" class="pin-used"/>
+<text x="230" y="74" class="pin-num on-dark">12</text>
 <rect x="252.0" y="92.0" width="24" height="24" rx="3" fill="#2f9a4c" class="pin-used"/>
 <text x="264" y="108" class="pin-num on-dark">13</text>
-<rect x="252.0" y="58.0" width="24" height="24" rx="3" fill="#2a2a2a" class="pin-used"/>
-<text x="264" y="74" class="pin-num on-dark">14</text>
+<circle cx="264" cy="70" r="7" class="pin-free"/>
 <rect x="286.0" y="92.0" width="24" height="24" rx="3" fill="#2f6fd1" class="pin-used"/>
 <text x="298" y="108" class="pin-num on-dark">15</text>
 <rect x="286.0" y="58.0" width="24" height="24" rx="3" fill="#e8c31a" class="pin-used"/>
@@ -211,7 +208,7 @@ table.wl td { padding: 4px 8px; }
 <circle cx="604" cy="104" r="7" class="pin-free"/>
 <rect x="592.0" y="58.0" width="24" height="24" rx="3" fill="#2a2a2a" class="pin-used"/>
 <text x="604" y="74" class="pin-num on-dark">34</text>
-<rect x="626.0" y="92.0" width="24" height="24" rx="3" fill="#2f9a4c" class="pin-used"/>
+<rect x="626.0" y="92.0" width="24" height="24" rx="3" fill="#8d9290" class="pin-used"/>
 <text x="638" y="108" class="pin-num on-dark">35</text>
 <circle cx="638" cy="70" r="7" class="pin-free"/>
 <rect x="660.0" y="92.0" width="24" height="24" rx="3" fill="#8a4fc4" class="pin-used"/>
@@ -220,149 +217,84 @@ table.wl td { padding: 4px 8px; }
 <text x="672" y="74" class="pin-num on-dark">38</text>
 <rect x="694.0" y="92.0" width="24" height="24" rx="3" fill="#2a2a2a" class="pin-used"/>
 <text x="706" y="108" class="pin-num on-dark">39</text>
-<rect x="694.0" y="58.0" width="24" height="24" rx="3" fill="#f4f4f0" class="pin-used"/>
-<text x="706" y="74" class="pin-num on-light">40</text>
+<rect x="694.0" y="58.0" width="24" height="24" rx="3" fill="#8d9290" class="pin-used"/>
+<text x="706" y="74" class="pin-num on-dark">40</text>
 <text x="36.0" y="40" class="cap" text-anchor="start">40-Pin-Stecker auf dem Pi (Draufsicht)</text>
 <text x="730.0" y="40" class="cap muted" text-anchor="end">Platinenrand ↑ · USB/LAN →</text>
 <text x="60" y="140" class="cap muted" text-anchor="middle">Pin 1</text>
 <text x="706" y="140" class="cap muted" text-anchor="middle">Pin 39</text></svg></div>
-<div class="tbl"><table class="ov"><thead><tr><th class="r">Bauteil</th><th class="r">Signal</th><th class="pn">ungerade</th><th class="pn">gerade</th><th>Signal</th><th>Bauteil</th></tr></thead><tbody><tr><td class='r'><span class="sw" style="background:#ee8a1c"></span>RFID: 3.3V</td><td class='mono r muted'>3,3 V</td><td class='pn'>1</td><td class='pn'>2</td><td class='mono muted'>5 V</td><td><span class="sw" style="background:#d63a2f"></span>Verstärker: 5 V</td></tr><tr><td class='r'><span class="sw" style="background:#2f6fd1"></span>Verstärker: SDA<br><span class="sw" style="background:#2f6fd1"></span>Display (opt.): SDA</td><td class='mono r muted'>GPIO2 · SDA</td><td class='pn'>3</td><td class='pn'>4</td><td class='mono muted'>5 V</td><td><span class="sw" style="background:#d63a2f"></span>Verstärker: 5 V<br><span class="sw" style="background:#d63a2f"></span>Display: 5V</td></tr><tr><td class='r'><span class="sw" style="background:#8a4fc4"></span>Verstärker: SCL<br><span class="sw" style="background:#8a4fc4"></span>Display (opt.): SCL</td><td class='mono r muted'>GPIO3 · SCL</td><td class='pn'>5</td><td class='pn'>6</td><td class='mono muted'>GND</td><td><span class="sw" style="background:#2a2a2a"></span>Verstärker: GND</td></tr><tr><td class='r'><span class="muted">frei</span></td><td class='mono r muted'>GPIO4</td><td class='pn'>7</td><td class='pn'>8</td><td class='mono muted'>GPIO14</td><td><span class="muted">frei</span></td></tr><tr><td class='r'><span class="sw" style="background:#2a2a2a"></span>Verstärker: GND</td><td class='mono r muted'>GND</td><td class='pn'>9</td><td class='pn'>10</td><td class='mono muted'>GPIO15</td><td><span class="muted">frei</span></td></tr><tr><td class='r'><span class="sw" style="background:#2f6fd1"></span>Encoder Helligkeit: SW</td><td class='mono r muted'>GPIO17</td><td class='pn'>11</td><td class='pn'>12</td><td class='mono muted'>GPIO18</td><td><span class="sw" style="background:#e8c31a"></span>Verstärker: BCLK</td></tr><tr><td class='r'><span class="sw" style="background:#2f9a4c"></span>Encoder Lautstärke: DT</td><td class='mono r muted'>GPIO27</td><td class='pn'>13</td><td class='pn'>14</td><td class='mono muted'>GND</td><td><span class="sw" style="background:#2a2a2a"></span>Verstärker: GND</td></tr><tr><td class='r'><span class="sw" style="background:#2f6fd1"></span>Encoder Lautstärke: SW</td><td class='mono r muted'>GPIO22</td><td class='pn'>15</td><td class='pn'>16</td><td class='mono muted'>GPIO23</td><td><span class="sw" style="background:#e8c31a"></span>Encoder Helligkeit: CLK</td></tr><tr><td class='r'><span class="sw" style="background:#ee8a1c"></span>Encoder Lautstärke: +<br><span class="sw" style="background:#ee8a1c"></span>Encoder Helligkeit: +</td><td class='mono r muted'>3,3 V</td><td class='pn'>17</td><td class='pn'>18</td><td class='mono muted'>GPIO24</td><td><span class="muted">frei</span></td></tr><tr><td class='r'><span class="sw" style="background:#2f9a4c"></span>RFID: MOSI</td><td class='mono r muted'>GPIO10 · MOSI</td><td class='pn'>19</td><td class='pn'>20</td><td class='mono muted'>GND</td><td><span class="sw" style="background:#2a2a2a"></span>Display: GND</td></tr><tr><td class='r'><span class="sw" style="background:#2f6fd1"></span>RFID: MISO</td><td class='mono r muted'>GPIO9 · MISO</td><td class='pn'>21</td><td class='pn'>22</td><td class='mono muted'>GPIO25</td><td><span class="muted">frei</span></td></tr><tr><td class='r'><span class="sw" style="background:#e8c31a"></span>RFID: SCK</td><td class='mono r muted'>GPIO11 · SCLK</td><td class='pn'>23</td><td class='pn'>24</td><td class='mono muted'>GPIO8 · CE0</td><td><span class="sw" style="background:#f4f4f0"></span>RFID: SDA</td></tr><tr><td class='r'><span class="sw" style="background:#2a2a2a"></span>RFID: GND</td><td class='mono r muted'>GND</td><td class='pn'>25</td><td class='pn'>26</td><td class='mono muted'>GPIO7 · CE1</td><td><span class="muted">frei</span></td></tr><tr><td class='r'><span class="muted">frei</span></td><td class='mono r muted'>GPIO0 · ID_SD</td><td class='pn'>27</td><td class='pn'>28</td><td class='mono muted'>GPIO1 · ID_SC</td><td><span class="sw" style="background:#e8c31a"></span>Encoder Lautstärke: CLK</td></tr><tr><td class='r'><span class="sw" style="background:#f4f4f0"></span>Taster vor: Kontakt A</td><td class='mono r muted'>GPIO5</td><td class='pn'>29</td><td class='pn'>30</td><td class='mono muted'>GND</td><td><span class="sw" style="background:#2a2a2a"></span>Taster vor: Kontakt B<br><span class="sw" style="background:#2a2a2a"></span>Taster zurück: Kontakt B</td></tr><tr><td class='r'><span class="sw" style="background:#8d9290"></span>Taster zurück: Kontakt A</td><td class='mono r muted'>GPIO6</td><td class='pn'>31</td><td class='pn'>32</td><td class='mono muted'>GPIO12</td><td><span class="sw" style="background:#2f9a4c"></span>Encoder Helligkeit: DT</td></tr><tr><td class='r'><span class="muted">frei</span></td><td class='mono r muted'>GPIO13</td><td class='pn'>33</td><td class='pn'>34</td><td class='mono muted'>GND</td><td><span class="sw" style="background:#2a2a2a"></span>Encoder Helligkeit: GND</td></tr><tr><td class='r'><span class="sw" style="background:#2f9a4c"></span>Verstärker: LRCLK</td><td class='mono r muted'>GPIO19</td><td class='pn'>35</td><td class='pn'>36</td><td class='mono muted'>GPIO16</td><td><span class="muted">frei</span></td></tr><tr><td class='r'><span class="sw" style="background:#8a4fc4"></span>RFID: RST</td><td class='mono r muted'>GPIO26</td><td class='pn'>37</td><td class='pn'>38</td><td class='mono muted'>GPIO20</td><td><span class="sw" style="background:#8d9290"></span>Verstärker: DIN</td></tr><tr><td class='r'><span class="sw" style="background:#2a2a2a"></span>Encoder Lautstärke: GND</td><td class='mono r muted'>GND</td><td class='pn'>39</td><td class='pn'>40</td><td class='mono muted'>GPIO21</td><td><span class="sw" style="background:#f4f4f0"></span>Verstärker: DATA</td></tr></tbody></table></div>
+<div class="tbl"><table class="ov"><thead><tr><th class="r">Bauteil</th><th class="r">Signal</th><th class="pn">ungerade</th><th class="pn">gerade</th><th>Signal</th><th>Bauteil</th></tr></thead><tbody><tr><td class='r'><span class="sw" style="background:#ee8a1c"></span>RFID: 3.3V</td><td class='mono r muted'>3,3 V</td><td class='pn'>1</td><td class='pn'>2</td><td class='mono muted'>5 V</td><td><span class="sw" style="background:#8d9290"></span>Amp2 über Wanne: 5 V (speist den Pi)</td></tr><tr><td class='r'><span class="sw" style="background:#8d9290"></span>Amp2 über Wanne: I2C SDA</td><td class='mono r muted'>GPIO2 · SDA</td><td class='pn'>3</td><td class='pn'>4</td><td class='mono muted'>5 V</td><td><span class="sw" style="background:#8d9290"></span>Amp2 über Wanne: 5 V (speist den Pi)<br><span class="sw" style="background:#d63a2f"></span>Display: 5V</td></tr><tr><td class='r'><span class="sw" style="background:#8d9290"></span>Amp2 über Wanne: I2C SCL</td><td class='mono r muted'>GPIO3 · SCL</td><td class='pn'>5</td><td class='pn'>6</td><td class='mono muted'>GND</td><td><span class="muted">frei</span></td></tr><tr><td class='r'><span class="muted">frei</span></td><td class='mono r muted'>GPIO4</td><td class='pn'>7</td><td class='pn'>8</td><td class='mono muted'>GPIO14</td><td><span class="muted">frei</span></td></tr><tr><td class='r'><span class="muted">frei</span></td><td class='mono r muted'>GND</td><td class='pn'>9</td><td class='pn'>10</td><td class='mono muted'>GPIO15</td><td><span class="muted">frei</span></td></tr><tr><td class='r'><span class="sw" style="background:#2f6fd1"></span>Encoder Helligkeit: SW</td><td class='mono r muted'>GPIO17</td><td class='pn'>11</td><td class='pn'>12</td><td class='mono muted'>GPIO18</td><td><span class="sw" style="background:#8d9290"></span>Amp2 über Wanne: I2S BCLK</td></tr><tr><td class='r'><span class="sw" style="background:#2f9a4c"></span>Encoder Lautstärke: DT</td><td class='mono r muted'>GPIO27</td><td class='pn'>13</td><td class='pn'>14</td><td class='mono muted'>GND</td><td><span class="muted">frei</span></td></tr><tr><td class='r'><span class="sw" style="background:#2f6fd1"></span>Encoder Lautstärke: SW</td><td class='mono r muted'>GPIO22</td><td class='pn'>15</td><td class='pn'>16</td><td class='mono muted'>GPIO23</td><td><span class="sw" style="background:#e8c31a"></span>Encoder Helligkeit: CLK</td></tr><tr><td class='r'><span class="sw" style="background:#ee8a1c"></span>Encoder Lautstärke: +<br><span class="sw" style="background:#ee8a1c"></span>Encoder Helligkeit: +</td><td class='mono r muted'>3,3 V</td><td class='pn'>17</td><td class='pn'>18</td><td class='mono muted'>GPIO24</td><td><span class="muted">frei</span></td></tr><tr><td class='r'><span class="sw" style="background:#2f9a4c"></span>RFID: MOSI</td><td class='mono r muted'>GPIO10 · MOSI</td><td class='pn'>19</td><td class='pn'>20</td><td class='mono muted'>GND</td><td><span class="sw" style="background:#2a2a2a"></span>Display: GND</td></tr><tr><td class='r'><span class="sw" style="background:#2f6fd1"></span>RFID: MISO</td><td class='mono r muted'>GPIO9 · MISO</td><td class='pn'>21</td><td class='pn'>22</td><td class='mono muted'>GPIO25</td><td><span class="muted">frei</span></td></tr><tr><td class='r'><span class="sw" style="background:#e8c31a"></span>RFID: SCK</td><td class='mono r muted'>GPIO11 · SCLK</td><td class='pn'>23</td><td class='pn'>24</td><td class='mono muted'>GPIO8 · CE0</td><td><span class="sw" style="background:#f4f4f0"></span>RFID: SDA</td></tr><tr><td class='r'><span class="sw" style="background:#2a2a2a"></span>RFID: GND</td><td class='mono r muted'>GND</td><td class='pn'>25</td><td class='pn'>26</td><td class='mono muted'>GPIO7 · CE1</td><td><span class="muted">frei</span></td></tr><tr><td class='r'><span class="muted">frei</span></td><td class='mono r muted'>GPIO0 · ID_SD</td><td class='pn'>27</td><td class='pn'>28</td><td class='mono muted'>GPIO1 · ID_SC</td><td><span class="sw" style="background:#e8c31a"></span>Encoder Lautstärke: CLK</td></tr><tr><td class='r'><span class="sw" style="background:#f4f4f0"></span>Taster vor: Kontakt A</td><td class='mono r muted'>GPIO5</td><td class='pn'>29</td><td class='pn'>30</td><td class='mono muted'>GND</td><td><span class="sw" style="background:#2a2a2a"></span>Taster vor: Kontakt B<br><span class="sw" style="background:#2a2a2a"></span>Taster zurück: Kontakt B</td></tr><tr><td class='r'><span class="sw" style="background:#8d9290"></span>Taster zurück: Kontakt A</td><td class='mono r muted'>GPIO6</td><td class='pn'>31</td><td class='pn'>32</td><td class='mono muted'>GPIO12</td><td><span class="sw" style="background:#2f9a4c"></span>Encoder Helligkeit: DT</td></tr><tr><td class='r'><span class="muted">frei</span></td><td class='mono r muted'>GPIO13</td><td class='pn'>33</td><td class='pn'>34</td><td class='mono muted'>GND</td><td><span class="sw" style="background:#2a2a2a"></span>Encoder Helligkeit: GND</td></tr><tr><td class='r'><span class="sw" style="background:#8d9290"></span>Amp2 über Wanne: I2S LRCLK</td><td class='mono r muted'>GPIO19</td><td class='pn'>35</td><td class='pn'>36</td><td class='mono muted'>GPIO16</td><td><span class="muted">frei</span></td></tr><tr><td class='r'><span class="sw" style="background:#8a4fc4"></span>RFID: RST</td><td class='mono r muted'>GPIO26</td><td class='pn'>37</td><td class='pn'>38</td><td class='mono muted'>GPIO20</td><td><span class="sw" style="background:#8d9290"></span>Amp2 über Wanne: I2S DIN (ungenutzt)</td></tr><tr><td class='r'><span class="sw" style="background:#2a2a2a"></span>Encoder Lautstärke: GND</td><td class='mono r muted'>GND</td><td class='pn'>39</td><td class='pn'>40</td><td class='mono muted'>GPIO21</td><td><span class="sw" style="background:#8d9290"></span>Amp2 über Wanne: I2S Daten</td></tr></tbody></table></div>
 </section>
 <section class="sheet" id="kabelbaum">
 <div class="sheet-head"><h2>Kabelbaum: an jedem Pin nur eine Ader</h2></div>
-<div class="card"><p>Wo sich mehrere Adern eine Leitung teilen, werden sie im Kabelbaum zusammengeführt (Spleiß, wie beim Auto). Am Stecker kommt immer nur eine Ader pro Pin an:</p><ul><li><b>S1 · Pin 17 (3,3 V, orange):</b> eine Ader zu S1 in der Nähe der Encoder, von dort je eine zum „+“ beider Encoder</li><li><b>S2 · Pin 30 (GND, schwarz):</b> eine Ader zu S2 in der Nähe der Taster, von dort zu Kontakt B beider Taster</li><li><b>S4 · Pin 2 + 4 (5 V, rot):</b> zwei 0,25-mm²-Stummel (5–8 cm) auf die 0,75-mm²-Hauptleitung</li><li><b>S5 · Pin 6 + 9 + 14 (GND, schwarz):</b> drei 0,25-mm²-Stummel auf die 0,75-mm²-Hauptleitung</li><li><b>S3 / S6 (kurz vor der Amp-Buchse):</b> die Hauptleitungen teilen sich wieder auf Buchsen-Pin 2 + 4 bzw. 6 + 9 + 14 auf. An S3 geht zusätzlich die 5-V-Ader zum Display ab</li><li>So spleißen: Schrumpfschlauch vorher aufschieben, 8 mm abisolieren, Adern verdrillen oder die Abzweigader um die Hauptader wickeln, verlöten, Schrumpfschlauch drüber</li><li>Spleiße mindestens 5 cm vom Stecker entfernt und gegeneinander versetzt setzen, damit der Baum nicht an einer Stelle dick wird und nichts direkt am Stecker knickt</li><li>Die Stummel an den Pins kurz halten: Der Engpass ist der einzelne Pin mit seiner dünnen Ader, nicht die Hauptleitung. Deshalb bleiben es mehrere Pins parallel</li></ul></div>
+<div class="card"><p>Wo sich mehrere Adern eine Leitung teilen, werden sie im Kabelbaum zusammengeführt (Spleiß, wie beim Auto). Am Stecker kommt immer nur eine Ader pro Pin an:</p><ul><li><b>S1 · Pin 17 (3,3 V, orange):</b> eine Ader zu S1 in der Nähe der Encoder, von dort je eine zum „+“ beider Encoder</li><li><b>S2 · Pin 30 (GND, schwarz):</b> eine Ader zu S2 in der Nähe der Taster, von dort zu Kontakt B beider Taster</li><li>So spleißen: Schrumpfschlauch vorher aufschieben, 8 mm abisolieren, Adern verdrillen oder die Abzweigader um die Hauptader wickeln, verlöten, Schrumpfschlauch drüber</li><li>Spleiße mindestens 5 cm vom Stecker entfernt und gegeneinander versetzt setzen, damit der Baum nicht an einer Stelle dick wird und nichts direkt am Stecker knickt</li></ul></div>
 </section>
 <section class="sheet" id="kabelbaum-zeichnung">
-<div class="sheet-head"><h2>Kabelbaum-Zeichnung</h2><span class="count">43 Leitungen · 6 Spleiße · 8 Stecker</span></div>
+<div class="sheet-head"><h2>Kabelbaum-Zeichnung</h2><span class="count">25 Leitungen · 2 Spleiße · 7 Stecker</span></div>
 <p>Der ganze Baum auf einen Blick, so wie eine Kabelbaumzeichnung beim Auto: Vom Stecker X1 geht ein Stamm ab, der sich an den Abzweigen A, R und F aufteilt. In jedem Abschnitt steht, wie viele Leitungen darin laufen. In den Steckerkästen steht pro Kontakt die Leitungsnummer und Farbe. Die Leitungsliste auf der nächsten Seite sagt, wo jede Leitung anfängt und endet.</p>
-<div class="fig"><svg viewBox="0 0 1200 760" class="plan harness" role="img" aria-label="Kabelbaum-Zeichnung OwlBox"><path d="M215,380 L300,380" class="hb-edge" stroke-width="24.05"/>
-<path d="M215,380 L300,380" class="hb" stroke-width="21.05"/>
-<text x="257" y="404" class="hb-lbl" text-anchor="middle">31 Ltg · L1</text>
-<path d="M300,380 L300,345" class="hb-edge" stroke-width="13.600000000000001"/>
-<path d="M300,380 L300,345" class="hb" stroke-width="10.600000000000001"/>
-<text x="291" y="366" class="hb-lbl" text-anchor="end">12 · L2</text>
-<path d="M300,315 L300,170 L440,170" class="hb-edge" stroke-width="11.95"/>
-<path d="M300,315 L300,170 L440,170" class="hb" stroke-width="8.95"/>
-<text x="310" y="250" class="hb-lbl" text-anchor="start">9 Ltg · L3</text>
-<path d="M440,170 L520,170" class="hb-edge" stroke-width="11.95"/>
-<path d="M440,170 L520,170" class="hb" stroke-width="8.95"/>
-<text x="500" y="158" class="hb-lbl" text-anchor="middle">L4</text>
-<path d="M440,170 L440,92 L372,92" class="hb-edge" stroke-width="8.1"/>
-<path d="M440,170 L440,92 L372,92" class="hb" stroke-width="5.1"/>
-<text x="448" y="128" class="hb-lbl" text-anchor="start">2 · L5</text>
+<div class="fig"><svg viewBox="0 0 1200 760" class="plan harness" role="img" aria-label="Kabelbaum-Zeichnung OwlBox"><path d="M215,380 L300,380" class="hb-edge" stroke-width="20.75"/>
+<path d="M215,380 L300,380" class="hb" stroke-width="17.75"/>
+<text x="257" y="404" class="hb-lbl" text-anchor="middle">25 Ltg · L1</text>
+<path d="M300,380 L300,92 L372,92" class="hb-edge" stroke-width="8.1"/>
+<path d="M300,380 L300,92 L372,92" class="hb" stroke-width="5.1"/>
+<text x="308" y="200" class="hb-lbl" text-anchor="start">2 · L2</text>
 <path d="M300,380 L470,380" class="hb-edge" stroke-width="17.450000000000003"/>
 <path d="M300,380 L470,380" class="hb" stroke-width="14.450000000000001"/>
-<text x="385" y="368" class="hb-lbl" text-anchor="middle">19 Ltg · L6</text>
+<text x="385" y="368" class="hb-lbl" text-anchor="middle">19 Ltg · L3</text>
 <path d="M470,380 L470,585 L520,585" class="hb-edge" stroke-width="10.850000000000001"/>
 <path d="M470,380 L470,585 L520,585" class="hb" stroke-width="7.8500000000000005"/>
-<text x="482" y="490" class="hb-lbl" text-anchor="start">7 Ltg · L7</text>
+<text x="482" y="490" class="hb-lbl" text-anchor="start">7 Ltg · L4</text>
 <path d="M470,380 L700,380" class="hb-edge" stroke-width="13.600000000000001"/>
 <path d="M470,380 L700,380" class="hb" stroke-width="10.600000000000001"/>
-<text x="585" y="368" class="hb-lbl" text-anchor="middle">12 Ltg · L8</text>
+<text x="585" y="368" class="hb-lbl" text-anchor="middle">12 Ltg · L5</text>
 <path d="M700,380 L700,250 L840,250" class="hb-edge" stroke-width="8.65"/>
 <path d="M700,380 L700,250 L840,250" class="hb" stroke-width="5.65"/>
-<text x="711" y="310" class="hb-lbl" text-anchor="start">3 Ltg · L9</text>
+<text x="711" y="310" class="hb-lbl" text-anchor="start">3 Ltg · L6</text>
 <path d="M840,250 L900,250 L900,120 L940,120" class="hb-edge" stroke-width="8.1"/>
 <path d="M840,250 L900,250 L900,120 L940,120" class="hb" stroke-width="5.1"/>
-<text x="891" y="190" class="hb-lbl" text-anchor="end">2 · L10</text>
+<text x="891" y="190" class="hb-lbl" text-anchor="end">2 · L7</text>
 <path d="M840,250 L900,250 L900,300 L940,300" class="hb-edge" stroke-width="8.1"/>
 <path d="M840,250 L900,250 L900,300 L940,300" class="hb" stroke-width="5.1"/>
-<text x="891" y="292" class="hb-lbl" text-anchor="end">2 · L11</text>
+<text x="891" y="292" class="hb-lbl" text-anchor="end">2 · L8</text>
 <path d="M700,380 L700,520 L840,520" class="hb-edge" stroke-width="11.95"/>
 <path d="M700,380 L700,520 L840,520" class="hb" stroke-width="8.95"/>
-<text x="714" y="455" class="hb-lbl" text-anchor="start">9 Ltg · L12</text>
+<text x="714" y="455" class="hb-lbl" text-anchor="start">9 Ltg · L9</text>
 <path d="M840,520 L900,520 L900,430 L940,430" class="hb-edge" stroke-width="9.75"/>
 <path d="M840,520 L900,520 L900,430 L940,430" class="hb" stroke-width="6.75"/>
-<text x="891" y="480" class="hb-lbl" text-anchor="end">5 · L13</text>
+<text x="891" y="480" class="hb-lbl" text-anchor="end">5 · L10</text>
 <path d="M840,520 L900,520 L900,600 L940,600" class="hb-edge" stroke-width="9.75"/>
 <path d="M840,520 L900,520 L900,600 L940,600" class="hb" stroke-width="6.75"/>
-<text x="891" y="568" class="hb-lbl" text-anchor="end">5 · L14</text>
+<text x="891" y="568" class="hb-lbl" text-anchor="end">5 · L11</text>
 <rect x="30" y="300" width="185" height="160" rx="6" class="cbox"/>
 <rect x="30" y="300" width="185" height="26" rx="6" class="chead"/>
 <text x="40" y="318" class="cid">X1</text>
-<text x="70" y="318" class="cname">40-Pin-Stecker Pi</text>
-<text x="42" y="350" class="crow m">31 Pins belegt, je 1 Ader</text>
-<text x="42" y="370" class="crow m">Pin-Belegung: siehe</text>
-<text x="42" y="390" class="crow m">Leitungsliste / Übersicht</text>
-<text x="42" y="410" class="crow m">Stecker zum Löten</text>
-<text x="42" y="430" class="crow m">vom Pi abziehen</text>
+<text x="70" y="318" class="cname">DuPont 2×20 am Amp2</text>
+<text x="42" y="350" class="crow m">21 Pins belegt, je 1 Ader</text>
+<text x="42" y="370" class="crow m">Pin-Nummern wie am Pi</text>
+<text x="42" y="390" class="crow m">Pin-Belegung: siehe</text>
+<text x="42" y="410" class="crow m">Leitungsliste / Übersicht</text>
+<text x="42" y="430" class="crow m">Pin 1/2 zur Rückwand</text>
 <rect x="294" y="374" width="12" height="12" class="bp" transform="rotate(45 300 380)"/>
 <text x="312" y="402" class="bp-lbl">Abzweig A</text>
 <rect x="464" y="374" width="12" height="12" class="bp" transform="rotate(45 470 380)"/>
 <text x="482" y="402" class="bp-lbl">Abzweig R</text>
 <rect x="694" y="374" width="12" height="12" class="bp" transform="rotate(45 700 380)"/>
 <text x="712" y="402" class="bp-lbl">Abzweig F</text>
-<circle cx="440" cy="170" r="9" class="splice"/>
-<text x="440" y="155" class="splice-lbl">S3</text>
-<circle cx="480" cy="170" r="9" class="splice"/>
-<text x="480" y="155" class="splice-lbl">S6</text>
 <circle cx="840" cy="250" r="9" class="splice"/>
 <text x="840" y="235" class="splice-lbl">S2</text>
 <circle cx="840" cy="520" r="9" class="splice"/>
 <text x="840" y="505" class="splice-lbl">S1</text>
-<circle cx="300" cy="345" r="9" class="splice"/>
-<text x="315" y="350" class="splice-lbl" style="text-anchor:start">S4</text>
-<circle cx="300" cy="315" r="9" class="splice"/>
-<text x="315" y="320" class="splice-lbl" style="text-anchor:start">S5</text>
-<rect x="520" y="40" width="210" height="223" rx="6" class="cbox"/>
-<rect x="520" y="40" width="210" height="26" rx="6" class="chead"/>
-<text x="530" y="58" class="cid">X2</text>
-<text x="560" y="58" class="cname">Amp-Buchse (HiFiBerry Amp2)</text>
-<text x="530" y="82" class="crow">2</text>
-<rect x="590" y="73" width="22" height="10" rx="2" fill="#d63a2f" class="cw"/>
-<text x="620" y="82" class="crow b">W04</text>
-<text x="660" y="82" class="crow m">rot</text>
-<text x="530" y="99" class="crow">4</text>
-<rect x="590" y="90" width="22" height="10" rx="2" fill="#d63a2f" class="cw"/>
-<text x="620" y="99" class="crow b">W05</text>
-<text x="660" y="99" class="crow m">rot</text>
-<text x="530" y="116" class="crow">6</text>
-<rect x="590" y="107" width="22" height="10" rx="2" fill="#2a2a2a" class="cw"/>
-<text x="620" y="116" class="crow b">W11</text>
-<text x="660" y="116" class="crow m">schwarz</text>
-<text x="530" y="133" class="crow">9</text>
-<rect x="590" y="124" width="22" height="10" rx="2" fill="#2a2a2a" class="cw"/>
-<text x="620" y="133" class="crow b">W12</text>
-<text x="660" y="133" class="crow m">schwarz</text>
-<text x="530" y="150" class="crow">14</text>
-<rect x="590" y="141" width="22" height="10" rx="2" fill="#2a2a2a" class="cw"/>
-<text x="620" y="150" class="crow b">W13</text>
-<text x="660" y="150" class="crow m">schwarz</text>
-<text x="530" y="167" class="crow">3</text>
-<rect x="590" y="158" width="22" height="10" rx="2" fill="#2f6fd1" class="cw"/>
-<text x="620" y="167" class="crow b">W15</text>
-<text x="660" y="167" class="crow m">blau</text>
-<text x="530" y="184" class="crow">5</text>
-<rect x="590" y="175" width="22" height="10" rx="2" fill="#8a4fc4" class="cw"/>
-<text x="620" y="184" class="crow b">W16</text>
-<text x="660" y="184" class="crow m">violett</text>
-<text x="530" y="201" class="crow">12</text>
-<rect x="590" y="192" width="22" height="10" rx="2" fill="#e8c31a" class="cw"/>
-<text x="620" y="201" class="crow b">W17</text>
-<text x="660" y="201" class="crow m">gelb</text>
-<text x="530" y="218" class="crow">35</text>
-<rect x="590" y="209" width="22" height="10" rx="2" fill="#2f9a4c" class="cw"/>
-<text x="620" y="218" class="crow b">W18</text>
-<text x="660" y="218" class="crow m">grün</text>
-<text x="530" y="235" class="crow">40</text>
-<rect x="590" y="226" width="22" height="10" rx="2" fill="#f4f4f0" class="cw"/>
-<text x="620" y="235" class="crow b">W19</text>
-<text x="660" y="235" class="crow m">weiß</text>
-<text x="530" y="252" class="crow">38</text>
-<rect x="590" y="243" width="22" height="10" rx="2" fill="#8d9290" class="cw"/>
-<text x="620" y="252" class="crow b">W20</text>
-<text x="660" y="252" class="crow m">grau</text>
 <rect x="172" y="50" width="200" height="70" rx="6" class="cbox"/>
 <rect x="172" y="50" width="200" height="26" rx="6" class="chead"/>
 <text x="182" y="68" class="cid">X3</text>
 <text x="212" y="68" class="cname">Display 5″ DSI</text>
 <text x="182" y="92" class="crow">5V</text>
 <rect x="242" y="83" width="22" height="10" rx="2" fill="#d63a2f" class="cw"/>
-<text x="272" y="92" class="crow b">W06</text>
+<text x="272" y="92" class="crow b">W01</text>
 <text x="312" y="92" class="crow m">rot</text>
 <text x="182" y="109" class="crow">GND</text>
 <rect x="242" y="100" width="22" height="10" rx="2" fill="#2a2a2a" class="cw"/>
-<text x="272" y="109" class="crow b">W14</text>
+<text x="272" y="109" class="crow b">W02</text>
 <text x="312" y="109" class="crow m">schwarz</text>
 <rect x="520" y="520" width="210" height="155" rx="6" class="cbox"/>
 <rect x="520" y="520" width="210" height="26" rx="6" class="chead"/>
@@ -370,31 +302,31 @@ table.wl td { padding: 4px 8px; }
 <text x="560" y="538" class="cname">RC522 RFID</text>
 <text x="530" y="562" class="crow">SDA</text>
 <rect x="590" y="553" width="22" height="10" rx="2" fill="#f4f4f0" class="cw"/>
-<text x="620" y="562" class="crow b">W21</text>
+<text x="620" y="562" class="crow b">W03</text>
 <text x="660" y="562" class="crow m">weiß</text>
 <text x="530" y="579" class="crow">SCK</text>
 <rect x="590" y="570" width="22" height="10" rx="2" fill="#e8c31a" class="cw"/>
-<text x="620" y="579" class="crow b">W22</text>
+<text x="620" y="579" class="crow b">W04</text>
 <text x="660" y="579" class="crow m">gelb</text>
 <text x="530" y="596" class="crow">MOSI</text>
 <rect x="590" y="587" width="22" height="10" rx="2" fill="#2f9a4c" class="cw"/>
-<text x="620" y="596" class="crow b">W23</text>
+<text x="620" y="596" class="crow b">W05</text>
 <text x="660" y="596" class="crow m">grün</text>
 <text x="530" y="613" class="crow">MISO</text>
 <rect x="590" y="604" width="22" height="10" rx="2" fill="#2f6fd1" class="cw"/>
-<text x="620" y="613" class="crow b">W24</text>
+<text x="620" y="613" class="crow b">W06</text>
 <text x="660" y="613" class="crow m">blau</text>
 <text x="530" y="630" class="crow">GND</text>
 <rect x="590" y="621" width="22" height="10" rx="2" fill="#2a2a2a" class="cw"/>
-<text x="620" y="630" class="crow b">W25</text>
+<text x="620" y="630" class="crow b">W07</text>
 <text x="660" y="630" class="crow m">schwarz</text>
 <text x="530" y="647" class="crow">RST</text>
 <rect x="590" y="638" width="22" height="10" rx="2" fill="#8a4fc4" class="cw"/>
-<text x="620" y="647" class="crow b">W26</text>
+<text x="620" y="647" class="crow b">W08</text>
 <text x="660" y="647" class="crow m">violett</text>
 <text x="530" y="664" class="crow">3.3V</text>
 <rect x="590" y="655" width="22" height="10" rx="2" fill="#ee8a1c" class="cw"/>
-<text x="620" y="664" class="crow b">W27</text>
+<text x="620" y="664" class="crow b">W09</text>
 <text x="660" y="664" class="crow m">orange</text>
 <rect x="940" y="80" width="200" height="70" rx="6" class="cbox"/>
 <rect x="940" y="80" width="200" height="26" rx="6" class="chead"/>
@@ -402,11 +334,11 @@ table.wl td { padding: 4px 8px; }
 <text x="980" y="98" class="cname">Taster Weiter</text>
 <text x="950" y="122" class="crow">A</text>
 <rect x="1010" y="113" width="22" height="10" rx="2" fill="#f4f4f0" class="cw"/>
-<text x="1040" y="122" class="crow b">W28</text>
+<text x="1040" y="122" class="crow b">W10</text>
 <text x="1080" y="122" class="crow m">weiß</text>
 <text x="950" y="139" class="crow">B</text>
 <rect x="1010" y="130" width="22" height="10" rx="2" fill="#2a2a2a" class="cw"/>
-<text x="1040" y="139" class="crow b">W31</text>
+<text x="1040" y="139" class="crow b">W13</text>
 <text x="1080" y="139" class="crow m">schwarz</text>
 <rect x="940" y="262" width="200" height="70" rx="6" class="cbox"/>
 <rect x="940" y="262" width="200" height="26" rx="6" class="chead"/>
@@ -414,11 +346,11 @@ table.wl td { padding: 4px 8px; }
 <text x="980" y="280" class="cname">Taster Zurück</text>
 <text x="950" y="304" class="crow">A</text>
 <rect x="1010" y="295" width="22" height="10" rx="2" fill="#8d9290" class="cw"/>
-<text x="1040" y="304" class="crow b">W29</text>
+<text x="1040" y="304" class="crow b">W11</text>
 <text x="1080" y="304" class="crow m">grau</text>
 <text x="950" y="321" class="crow">B</text>
 <rect x="1010" y="312" width="22" height="10" rx="2" fill="#2a2a2a" class="cw"/>
-<text x="1040" y="321" class="crow b">W32</text>
+<text x="1040" y="321" class="crow b">W14</text>
 <text x="1080" y="321" class="crow m">schwarz</text>
 <rect x="940" y="362" width="200" height="121" rx="6" class="cbox"/>
 <rect x="940" y="362" width="200" height="26" rx="6" class="chead"/>
@@ -426,23 +358,23 @@ table.wl td { padding: 4px 8px; }
 <text x="980" y="380" class="cname">Encoder Lautstärke</text>
 <text x="950" y="404" class="crow">+</text>
 <rect x="1010" y="395" width="22" height="10" rx="2" fill="#ee8a1c" class="cw"/>
-<text x="1040" y="404" class="crow b">W34</text>
+<text x="1040" y="404" class="crow b">W16</text>
 <text x="1080" y="404" class="crow m">orange</text>
 <text x="950" y="421" class="crow">CLK</text>
 <rect x="1010" y="412" width="22" height="10" rx="2" fill="#e8c31a" class="cw"/>
-<text x="1040" y="421" class="crow b">W36</text>
+<text x="1040" y="421" class="crow b">W18</text>
 <text x="1080" y="421" class="crow m">gelb</text>
 <text x="950" y="438" class="crow">DT</text>
 <rect x="1010" y="429" width="22" height="10" rx="2" fill="#2f9a4c" class="cw"/>
-<text x="1040" y="438" class="crow b">W37</text>
+<text x="1040" y="438" class="crow b">W19</text>
 <text x="1080" y="438" class="crow m">grün</text>
 <text x="950" y="455" class="crow">SW</text>
 <rect x="1010" y="446" width="22" height="10" rx="2" fill="#2f6fd1" class="cw"/>
-<text x="1040" y="455" class="crow b">W38</text>
+<text x="1040" y="455" class="crow b">W20</text>
 <text x="1080" y="455" class="crow m">blau</text>
 <text x="950" y="472" class="crow">GND</text>
 <rect x="1010" y="463" width="22" height="10" rx="2" fill="#2a2a2a" class="cw"/>
-<text x="1040" y="472" class="crow b">W39</text>
+<text x="1040" y="472" class="crow b">W21</text>
 <text x="1080" y="472" class="crow m">schwarz</text>
 <rect x="940" y="548" width="200" height="121" rx="6" class="cbox"/>
 <rect x="940" y="548" width="200" height="26" rx="6" class="chead"/>
@@ -450,197 +382,51 @@ table.wl td { padding: 4px 8px; }
 <text x="980" y="566" class="cname">Encoder Helligkeit</text>
 <text x="950" y="590" class="crow">+</text>
 <rect x="1010" y="581" width="22" height="10" rx="2" fill="#ee8a1c" class="cw"/>
-<text x="1040" y="590" class="crow b">W35</text>
+<text x="1040" y="590" class="crow b">W17</text>
 <text x="1080" y="590" class="crow m">orange</text>
 <text x="950" y="607" class="crow">CLK</text>
 <rect x="1010" y="598" width="22" height="10" rx="2" fill="#e8c31a" class="cw"/>
-<text x="1040" y="607" class="crow b">W40</text>
+<text x="1040" y="607" class="crow b">W22</text>
 <text x="1080" y="607" class="crow m">gelb</text>
 <text x="950" y="624" class="crow">DT</text>
 <rect x="1010" y="615" width="22" height="10" rx="2" fill="#2f9a4c" class="cw"/>
-<text x="1040" y="624" class="crow b">W41</text>
+<text x="1040" y="624" class="crow b">W23</text>
 <text x="1080" y="624" class="crow m">grün</text>
 <text x="950" y="641" class="crow">SW</text>
 <rect x="1010" y="632" width="22" height="10" rx="2" fill="#2f6fd1" class="cw"/>
-<text x="1040" y="641" class="crow b">W42</text>
+<text x="1040" y="641" class="crow b">W24</text>
 <text x="1080" y="641" class="crow m">blau</text>
 <text x="950" y="658" class="crow">GND</text>
 <rect x="1010" y="649" width="22" height="10" rx="2" fill="#2a2a2a" class="cw"/>
-<text x="1040" y="658" class="crow b">W43</text>
+<text x="1040" y="658" class="crow b">W25</text>
 <text x="1080" y="658" class="crow m">schwarz</text>
-<g class="legend"><circle cx="40" cy="712" r="7" class="splice"/><text x="54" y="716">Spleiß (Lötverbindung, Schrumpfschlauch)</text><rect x="34" y="734" width="11" height="11" class="bp" transform="rotate(45 39.5 739.5)"/><text x="54" y="744">Abzweig (Adern verlassen den Baum, nichts verbunden)</text><text x="560" y="716">Strichstärke ≈ Anzahl Leitungen im Abschnitt</text><text x="560" y="744">L1–L14 = Längen, am Gehäuse ausmessen und in die Tabelle eintragen</text></g></svg></div>
+<g class="legend"><circle cx="40" cy="712" r="7" class="splice"/><text x="54" y="716">Spleiß (Lötverbindung, Schrumpfschlauch)</text><rect x="34" y="734" width="11" height="11" class="bp" transform="rotate(45 39.5 739.5)"/><text x="54" y="744">Abzweig (Adern verlassen den Baum, nichts verbunden)</text><text x="560" y="716">Strichstärke ≈ Anzahl Leitungen im Abschnitt</text><text x="560" y="744">L1–L11 = Längen, am Gehäuse ausmessen und in die Tabelle eintragen</text></g></svg></div>
 </section>
 <section class="sheet" id="leitungsliste">
 <div class="sheet-head"><h2>Leitungsliste</h2><span class="count">Länge beim Zuschneiden eintragen</span></div>
 <div class="wl-cols">
-<div class="tbl"><table class="wl"><thead><tr><th>Ltg</th><th>von</th><th>nach</th><th>Farbe</th><th>Quer&shy;schnitt</th><th>Funktion</th><th>Länge cm</th></tr></thead><tbody><tr><td class='mono nw'><b>W01</b></td><td class='mono nw'>X1:2</td><td class='mono nw'>S4</td><td class='nw'><span class='sw' style='background:#d63a2f'></span>rot</td><td class='mono nw'>0,25 mm²</td><td>5 V Stummel</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W02</b></td><td class='mono nw'>X1:4</td><td class='mono nw'>S4</td><td class='nw'><span class='sw' style='background:#d63a2f'></span>rot</td><td class='mono nw'>0,25 mm²</td><td>5 V Stummel</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W03</b></td><td class='mono nw'>S4</td><td class='mono nw'>S3</td><td class='nw'><span class='sw' style='background:#d63a2f'></span>rot</td><td class='mono nw'>0,75 mm²</td><td>5 V Hauptleitung</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W04</b></td><td class='mono nw'>S3</td><td class='mono nw'>X2:2</td><td class='nw'><span class='sw' style='background:#d63a2f'></span>rot</td><td class='mono nw'>0,25 mm²</td><td>5 V Stummel</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W05</b></td><td class='mono nw'>S3</td><td class='mono nw'>X2:4</td><td class='nw'><span class='sw' style='background:#d63a2f'></span>rot</td><td class='mono nw'>0,25 mm²</td><td>5 V Stummel</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W06</b></td><td class='mono nw'>S3</td><td class='mono nw'>X3:5V</td><td class='nw'><span class='sw' style='background:#d63a2f'></span>rot</td><td class='mono nw'>0,25 mm²</td><td>5 V Display</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W07</b></td><td class='mono nw'>X1:6</td><td class='mono nw'>S5</td><td class='nw'><span class='sw' style='background:#2a2a2a'></span>schwarz</td><td class='mono nw'>0,25 mm²</td><td>GND Stummel</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W08</b></td><td class='mono nw'>X1:9</td><td class='mono nw'>S5</td><td class='nw'><span class='sw' style='background:#2a2a2a'></span>schwarz</td><td class='mono nw'>0,25 mm²</td><td>GND Stummel</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W09</b></td><td class='mono nw'>X1:14</td><td class='mono nw'>S5</td><td class='nw'><span class='sw' style='background:#2a2a2a'></span>schwarz</td><td class='mono nw'>0,25 mm²</td><td>GND Stummel</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W10</b></td><td class='mono nw'>S5</td><td class='mono nw'>S6</td><td class='nw'><span class='sw' style='background:#2a2a2a'></span>schwarz</td><td class='mono nw'>0,75 mm²</td><td>GND Hauptleitung</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W11</b></td><td class='mono nw'>S6</td><td class='mono nw'>X2:6</td><td class='nw'><span class='sw' style='background:#2a2a2a'></span>schwarz</td><td class='mono nw'>0,25 mm²</td><td>GND Stummel</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W12</b></td><td class='mono nw'>S6</td><td class='mono nw'>X2:9</td><td class='nw'><span class='sw' style='background:#2a2a2a'></span>schwarz</td><td class='mono nw'>0,25 mm²</td><td>GND Stummel</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W13</b></td><td class='mono nw'>S6</td><td class='mono nw'>X2:14</td><td class='nw'><span class='sw' style='background:#2a2a2a'></span>schwarz</td><td class='mono nw'>0,25 mm²</td><td>GND Stummel</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W14</b></td><td class='mono nw'>X1:20</td><td class='mono nw'>X3:GND</td><td class='nw'><span class='sw' style='background:#2a2a2a'></span>schwarz</td><td class='mono nw'>0,25 mm²</td><td>GND Display</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W15</b></td><td class='mono nw'>X1:3</td><td class='mono nw'>X2:3</td><td class='nw'><span class='sw' style='background:#2f6fd1'></span>blau</td><td class='mono nw'>0,14 mm²</td><td>I2C SDA</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W16</b></td><td class='mono nw'>X1:5</td><td class='mono nw'>X2:5</td><td class='nw'><span class='sw' style='background:#8a4fc4'></span>violett</td><td class='mono nw'>0,14 mm²</td><td>I2C SCL</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W17</b></td><td class='mono nw'>X1:12</td><td class='mono nw'>X2:12</td><td class='nw'><span class='sw' style='background:#e8c31a'></span>gelb</td><td class='mono nw'>0,14 mm²</td><td>I2S BCLK</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W18</b></td><td class='mono nw'>X1:35</td><td class='mono nw'>X2:35</td><td class='nw'><span class='sw' style='background:#2f9a4c'></span>grün</td><td class='mono nw'>0,14 mm²</td><td>I2S LRCLK</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W19</b></td><td class='mono nw'>X1:40</td><td class='mono nw'>X2:40</td><td class='nw'><span class='sw' style='background:#f4f4f0'></span>weiß</td><td class='mono nw'>0,14 mm²</td><td>I2S Audiodaten</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W20</b></td><td class='mono nw'>X1:38</td><td class='mono nw'>X2:38</td><td class='nw'><span class='sw' style='background:#8d9290'></span>grau</td><td class='mono nw'>0,14 mm²</td><td>I2S DIN (ungenutzt)</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W21</b></td><td class='mono nw'>X1:24</td><td class='mono nw'>X4:SDA</td><td class='nw'><span class='sw' style='background:#f4f4f0'></span>weiß</td><td class='mono nw'>0,14 mm²</td><td>SPI CS</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W22</b></td><td class='mono nw'>X1:23</td><td class='mono nw'>X4:SCK</td><td class='nw'><span class='sw' style='background:#e8c31a'></span>gelb</td><td class='mono nw'>0,14 mm²</td><td>SPI SCK</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W23</b></td><td class='mono nw'>X1:19</td><td class='mono nw'>X4:MOSI</td><td class='nw'><span class='sw' style='background:#2f9a4c'></span>grün</td><td class='mono nw'>0,14 mm²</td><td>SPI MOSI</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W24</b></td><td class='mono nw'>X1:21</td><td class='mono nw'>X4:MISO</td><td class='nw'><span class='sw' style='background:#2f6fd1'></span>blau</td><td class='mono nw'>0,14 mm²</td><td>SPI MISO</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W25</b></td><td class='mono nw'>X1:25</td><td class='mono nw'>X4:GND</td><td class='nw'><span class='sw' style='background:#2a2a2a'></span>schwarz</td><td class='mono nw'>0,14 mm²</td><td>GND</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W26</b></td><td class='mono nw'>X1:37</td><td class='mono nw'>X4:RST</td><td class='nw'><span class='sw' style='background:#8a4fc4'></span>violett</td><td class='mono nw'>0,14 mm²</td><td>Reset</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W27</b></td><td class='mono nw'>X1:1</td><td class='mono nw'>X4:3.3V</td><td class='nw'><span class='sw' style='background:#ee8a1c'></span>orange</td><td class='mono nw'>0,14 mm²</td><td>3,3 V</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W28</b></td><td class='mono nw'>X1:29</td><td class='mono nw'>X5:A</td><td class='nw'><span class='sw' style='background:#f4f4f0'></span>weiß</td><td class='mono nw'>0,14 mm²</td><td>Taster Weiter</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W29</b></td><td class='mono nw'>X1:31</td><td class='mono nw'>X6:A</td><td class='nw'><span class='sw' style='background:#8d9290'></span>grau</td><td class='mono nw'>0,14 mm²</td><td>Taster Zurück</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W30</b></td><td class='mono nw'>X1:30</td><td class='mono nw'>S2</td><td class='nw'><span class='sw' style='background:#2a2a2a'></span>schwarz</td><td class='mono nw'>0,14 mm²</td><td>GND Taster</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W31</b></td><td class='mono nw'>S2</td><td class='mono nw'>X5:B</td><td class='nw'><span class='sw' style='background:#2a2a2a'></span>schwarz</td><td class='mono nw'>0,14 mm²</td><td>GND</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W32</b></td><td class='mono nw'>S2</td><td class='mono nw'>X6:B</td><td class='nw'><span class='sw' style='background:#2a2a2a'></span>schwarz</td><td class='mono nw'>0,14 mm²</td><td>GND</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W33</b></td><td class='mono nw'>X1:17</td><td class='mono nw'>S1</td><td class='nw'><span class='sw' style='background:#ee8a1c'></span>orange</td><td class='mono nw'>0,14 mm²</td><td>3,3 V Encoder</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W34</b></td><td class='mono nw'>S1</td><td class='mono nw'>X7:+</td><td class='nw'><span class='sw' style='background:#ee8a1c'></span>orange</td><td class='mono nw'>0,14 mm²</td><td>3,3 V</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W35</b></td><td class='mono nw'>S1</td><td class='mono nw'>X8:+</td><td class='nw'><span class='sw' style='background:#ee8a1c'></span>orange</td><td class='mono nw'>0,14 mm²</td><td>3,3 V</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W36</b></td><td class='mono nw'>X1:28</td><td class='mono nw'>X7:CLK</td><td class='nw'><span class='sw' style='background:#e8c31a'></span>gelb</td><td class='mono nw'>0,14 mm²</td><td>Drehen A</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W37</b></td><td class='mono nw'>X1:13</td><td class='mono nw'>X7:DT</td><td class='nw'><span class='sw' style='background:#2f9a4c'></span>grün</td><td class='mono nw'>0,14 mm²</td><td>Drehen B</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W38</b></td><td class='mono nw'>X1:15</td><td class='mono nw'>X7:SW</td><td class='nw'><span class='sw' style='background:#2f6fd1'></span>blau</td><td class='mono nw'>0,14 mm²</td><td>Taster</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W39</b></td><td class='mono nw'>X1:39</td><td class='mono nw'>X7:GND</td><td class='nw'><span class='sw' style='background:#2a2a2a'></span>schwarz</td><td class='mono nw'>0,14 mm²</td><td>GND</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W40</b></td><td class='mono nw'>X1:16</td><td class='mono nw'>X8:CLK</td><td class='nw'><span class='sw' style='background:#e8c31a'></span>gelb</td><td class='mono nw'>0,14 mm²</td><td>Drehen A</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W41</b></td><td class='mono nw'>X1:32</td><td class='mono nw'>X8:DT</td><td class='nw'><span class='sw' style='background:#2f9a4c'></span>grün</td><td class='mono nw'>0,14 mm²</td><td>Drehen B</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W42</b></td><td class='mono nw'>X1:11</td><td class='mono nw'>X8:SW</td><td class='nw'><span class='sw' style='background:#2f6fd1'></span>blau</td><td class='mono nw'>0,14 mm²</td><td>Taster / Nachtmodus</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W43</b></td><td class='mono nw'>X1:34</td><td class='mono nw'>X8:GND</td><td class='nw'><span class='sw' style='background:#2a2a2a'></span>schwarz</td><td class='mono nw'>0,14 mm²</td><td>GND</td><td class='blank'></td></tr></tbody></table></div>
+<div class="tbl"><table class="wl"><thead><tr><th>Ltg</th><th>von</th><th>nach</th><th>Farbe</th><th>Quer&shy;schnitt</th><th>Funktion</th><th>Länge cm</th></tr></thead><tbody><tr><td class='mono nw'><b>W01</b></td><td class='mono nw'>X1:4</td><td class='mono nw'>X3:5V</td><td class='nw'><span class='sw' style='background:#d63a2f'></span>rot</td><td class='mono nw'>0,25 mm²</td><td>5 V Display (nur falls nötig)</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W02</b></td><td class='mono nw'>X1:20</td><td class='mono nw'>X3:GND</td><td class='nw'><span class='sw' style='background:#2a2a2a'></span>schwarz</td><td class='mono nw'>0,25 mm²</td><td>GND Display</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W03</b></td><td class='mono nw'>X1:24</td><td class='mono nw'>X4:SDA</td><td class='nw'><span class='sw' style='background:#f4f4f0'></span>weiß</td><td class='mono nw'>0,14 mm²</td><td>SPI CS</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W04</b></td><td class='mono nw'>X1:23</td><td class='mono nw'>X4:SCK</td><td class='nw'><span class='sw' style='background:#e8c31a'></span>gelb</td><td class='mono nw'>0,14 mm²</td><td>SPI SCK</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W05</b></td><td class='mono nw'>X1:19</td><td class='mono nw'>X4:MOSI</td><td class='nw'><span class='sw' style='background:#2f9a4c'></span>grün</td><td class='mono nw'>0,14 mm²</td><td>SPI MOSI</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W06</b></td><td class='mono nw'>X1:21</td><td class='mono nw'>X4:MISO</td><td class='nw'><span class='sw' style='background:#2f6fd1'></span>blau</td><td class='mono nw'>0,14 mm²</td><td>SPI MISO</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W07</b></td><td class='mono nw'>X1:25</td><td class='mono nw'>X4:GND</td><td class='nw'><span class='sw' style='background:#2a2a2a'></span>schwarz</td><td class='mono nw'>0,14 mm²</td><td>GND</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W08</b></td><td class='mono nw'>X1:37</td><td class='mono nw'>X4:RST</td><td class='nw'><span class='sw' style='background:#8a4fc4'></span>violett</td><td class='mono nw'>0,14 mm²</td><td>Reset</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W09</b></td><td class='mono nw'>X1:1</td><td class='mono nw'>X4:3.3V</td><td class='nw'><span class='sw' style='background:#ee8a1c'></span>orange</td><td class='mono nw'>0,14 mm²</td><td>3,3 V</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W10</b></td><td class='mono nw'>X1:29</td><td class='mono nw'>X5:A</td><td class='nw'><span class='sw' style='background:#f4f4f0'></span>weiß</td><td class='mono nw'>0,14 mm²</td><td>Taster Weiter</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W11</b></td><td class='mono nw'>X1:31</td><td class='mono nw'>X6:A</td><td class='nw'><span class='sw' style='background:#8d9290'></span>grau</td><td class='mono nw'>0,14 mm²</td><td>Taster Zurück</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W12</b></td><td class='mono nw'>X1:30</td><td class='mono nw'>S2</td><td class='nw'><span class='sw' style='background:#2a2a2a'></span>schwarz</td><td class='mono nw'>0,14 mm²</td><td>GND Taster</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W13</b></td><td class='mono nw'>S2</td><td class='mono nw'>X5:B</td><td class='nw'><span class='sw' style='background:#2a2a2a'></span>schwarz</td><td class='mono nw'>0,14 mm²</td><td>GND</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W14</b></td><td class='mono nw'>S2</td><td class='mono nw'>X6:B</td><td class='nw'><span class='sw' style='background:#2a2a2a'></span>schwarz</td><td class='mono nw'>0,14 mm²</td><td>GND</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W15</b></td><td class='mono nw'>X1:17</td><td class='mono nw'>S1</td><td class='nw'><span class='sw' style='background:#ee8a1c'></span>orange</td><td class='mono nw'>0,14 mm²</td><td>3,3 V Encoder</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W16</b></td><td class='mono nw'>S1</td><td class='mono nw'>X7:+</td><td class='nw'><span class='sw' style='background:#ee8a1c'></span>orange</td><td class='mono nw'>0,14 mm²</td><td>3,3 V</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W17</b></td><td class='mono nw'>S1</td><td class='mono nw'>X8:+</td><td class='nw'><span class='sw' style='background:#ee8a1c'></span>orange</td><td class='mono nw'>0,14 mm²</td><td>3,3 V</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W18</b></td><td class='mono nw'>X1:28</td><td class='mono nw'>X7:CLK</td><td class='nw'><span class='sw' style='background:#e8c31a'></span>gelb</td><td class='mono nw'>0,14 mm²</td><td>Drehen A</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W19</b></td><td class='mono nw'>X1:13</td><td class='mono nw'>X7:DT</td><td class='nw'><span class='sw' style='background:#2f9a4c'></span>grün</td><td class='mono nw'>0,14 mm²</td><td>Drehen B</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W20</b></td><td class='mono nw'>X1:15</td><td class='mono nw'>X7:SW</td><td class='nw'><span class='sw' style='background:#2f6fd1'></span>blau</td><td class='mono nw'>0,14 mm²</td><td>Taster</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W21</b></td><td class='mono nw'>X1:39</td><td class='mono nw'>X7:GND</td><td class='nw'><span class='sw' style='background:#2a2a2a'></span>schwarz</td><td class='mono nw'>0,14 mm²</td><td>GND</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W22</b></td><td class='mono nw'>X1:16</td><td class='mono nw'>X8:CLK</td><td class='nw'><span class='sw' style='background:#e8c31a'></span>gelb</td><td class='mono nw'>0,14 mm²</td><td>Drehen A</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W23</b></td><td class='mono nw'>X1:32</td><td class='mono nw'>X8:DT</td><td class='nw'><span class='sw' style='background:#2f9a4c'></span>grün</td><td class='mono nw'>0,14 mm²</td><td>Drehen B</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W24</b></td><td class='mono nw'>X1:11</td><td class='mono nw'>X8:SW</td><td class='nw'><span class='sw' style='background:#2f6fd1'></span>blau</td><td class='mono nw'>0,14 mm²</td><td>Taster / Nachtmodus</td><td class='blank'></td></tr><tr><td class='mono nw'><b>W25</b></td><td class='mono nw'>X1:34</td><td class='mono nw'>X8:GND</td><td class='nw'><span class='sw' style='background:#2a2a2a'></span>schwarz</td><td class='mono nw'>0,14 mm²</td><td>GND</td><td class='blank'></td></tr></tbody></table></div>
 <div class="side">
-<div class="card"><h3>Stecker</h3><ul class="conn"><li><b class='mono'>X1</b> 40-Pin-Stecker Pi</li><li><b class='mono'>X2</b> Amp-Buchse (HiFiBerry Amp2)</li><li><b class='mono'>X3</b> Display 5″ DSI</li><li><b class='mono'>X4</b> RC522 RFID</li><li><b class='mono'>X5</b> Taster Weiter</li><li><b class='mono'>X6</b> Taster Zurück</li><li><b class='mono'>X7</b> Encoder Lautstärke</li><li><b class='mono'>X8</b> Encoder Helligkeit</li></ul><p class="muted">X1:4 = Stecker X1, Pin 4. X4:MOSI = RC522, Anschluss MOSI. S1–S6 = Spleiße.</p></div>
-<div class="card"><h3>Abschnittslängen</h3><div class="tbl"><table class="wl"><thead><tr><th>Maß</th><th>von</th><th>bis</th><th>Richtwert</th><th>Länge cm</th></tr></thead><tbody><tr><td class='mono'><b>L1</b></td><td>X1</td><td>Abzw. A (Amp2)</td><td class='muted'>3–5 cm</td><td class='blank'></td></tr><tr><td class='mono'><b>L2</b></td><td>Abzw. A</td><td>S4 / S5</td><td class='muted'>Stummel ab X1 ≤ 8 cm</td><td class='blank'></td></tr><tr><td class='mono'><b>L3</b></td><td>S4 / S5</td><td>S3 / S6</td><td class='muted'>Hauptleitung</td><td class='blank'></td></tr><tr><td class='mono'><b>L4</b></td><td>S3 / S6</td><td>X2 Amp-Buchse</td><td class='muted'>3–5 cm</td><td class='blank'></td></tr><tr><td class='mono'><b>L5</b></td><td>S3</td><td>X3 Display</td><td class='muted'>nach Bedarf</td><td class='blank'></td></tr><tr><td class='mono'><b>L6</b></td><td>Abzw. A</td><td>Abzw. R (RFID)</td><td class='muted'>nach Bedarf</td><td class='blank'></td></tr><tr><td class='mono'><b>L7</b></td><td>Abzw. R</td><td>X4 RC522</td><td class='muted'>X1–X4 ≤ 30 cm</td><td class='blank'></td></tr><tr><td class='mono'><b>L8</b></td><td>Abzw. R</td><td>Abzw. F (Front)</td><td class='muted'>nach Bedarf</td><td class='blank'></td></tr><tr><td class='mono'><b>L9</b></td><td>Abzw. F</td><td>S2</td><td class='muted'>nach Bedarf</td><td class='blank'></td></tr><tr><td class='mono'><b>L10</b></td><td>S2</td><td>X5 Taster Weiter</td><td class='muted'>≥ 5 cm</td><td class='blank'></td></tr><tr><td class='mono'><b>L11</b></td><td>S2</td><td>X6 Taster Zurück</td><td class='muted'>≥ 5 cm</td><td class='blank'></td></tr><tr><td class='mono'><b>L12</b></td><td>Abzw. F</td><td>S1</td><td class='muted'>nach Bedarf</td><td class='blank'></td></tr><tr><td class='mono'><b>L13</b></td><td>S1</td><td>X7 Encoder L</td><td class='muted'>≥ 5 cm</td><td class='blank'></td></tr><tr><td class='mono'><b>L14</b></td><td>S1</td><td>X8 Encoder H</td><td class='muted'>≥ 5 cm</td><td class='blank'></td></tr></tbody></table></div></div>
-<div class="card"><h3>Reihenfolge beim Bauen</h3><ul><li>Bauteile im Gehäuse montieren, Längen L1–L14 mit einer Schnur ausmessen und eintragen</li><li>Jede Leitung = Summe der Abschnitte auf ihrem Weg + 3 cm Reserve, zuschneiden und an beiden Enden mit der Ltg-Nummer markieren (Malerkrepp)</li><li>Spleiße S1–S6 zuerst löten, dann die Bauteil-Enden, X1 zuletzt</li><li>Nach dem Löten jede Leitung mit dem Durchgangsprüfer von X1 bis zum Bauteil messen, erst dann bündeln</li></ul></div>
-</div></div>
-</section>
-<section class="sheet stack" id="amp">
-<div class="sheet-head"><h2>HiFiBerry Amp2</h2><span class="count">11 Adern</span></div>
-<p>Der Amp2 ist ein HAT und hat keine einzelnen Lötpunkte. Er steckt auf einer eigenen 2×20-Buchsenleiste (Raster 2,54 mm) auf der Lochrasterplatine. Verdrahtet wird <b>1:1, gleiche Pin-Nummer auf beiden Seiten</b>: Pin 12 am Pi geht auf Pin 12 der Amp-Buchse und so weiter. Alle anderen Pins der Buchse bleiben frei, vor allem 27 und 28, denn GPIO1 (Pin 28) braucht der Lautstärke-Encoder.</p>
-<div class="cols">
-<div class="fig"><svg viewBox="0 0 766 394" class="plan" role="img" aria-label="Verdrahtung HiFiBerry Amp2"><path d="M60,70 C60,185.0 60,185.0 60,300" stroke-width="7" class="wire-edge"/>
-<path d="M60,70 C60,185.0 60,185.0 60,300" stroke="#d63a2f" stroke-width="5" class="wire"/>
-<path d="M94,70 C94,185.0 94,185.0 94,300" stroke-width="7" class="wire-edge"/>
-<path d="M94,70 C94,185.0 94,185.0 94,300" stroke="#d63a2f" stroke-width="5" class="wire"/>
-<path d="M128,70 C128,185.0 128,185.0 128,300" stroke-width="7" class="wire-edge"/>
-<path d="M128,70 C128,185.0 128,185.0 128,300" stroke="#2a2a2a" stroke-width="5" class="wire"/>
-<path d="M196,104 C196,225.0 196,225.0 196,334" stroke-width="7" class="wire-edge"/>
-<path d="M196,104 C196,225.0 196,225.0 196,334" stroke="#2a2a2a" stroke-width="5" class="wire"/>
-<path d="M264,70 C264,185.0 264,185.0 264,300" stroke-width="7" class="wire-edge"/>
-<path d="M264,70 C264,185.0 264,185.0 264,300" stroke="#2a2a2a" stroke-width="5" class="wire"/>
-<path d="M94,104 C94,225.0 94,225.0 94,334" stroke-width="5" class="wire-edge"/>
-<path d="M94,104 C94,225.0 94,225.0 94,334" stroke="#2f6fd1" stroke-width="3" class="wire"/>
-<path d="M128,104 C128,225.0 128,225.0 128,334" stroke-width="5" class="wire-edge"/>
-<path d="M128,104 C128,225.0 128,225.0 128,334" stroke="#8a4fc4" stroke-width="3" class="wire"/>
-<path d="M230,70 C230,185.0 230,185.0 230,300" stroke-width="5" class="wire-edge"/>
-<path d="M230,70 C230,185.0 230,185.0 230,300" stroke="#e8c31a" stroke-width="3" class="wire"/>
-<path d="M638,104 C638,225.0 638,225.0 638,334" stroke-width="5" class="wire-edge"/>
-<path d="M638,104 C638,225.0 638,225.0 638,334" stroke="#2f9a4c" stroke-width="3" class="wire"/>
-<path d="M706,70 C706,185.0 706,185.0 706,300" stroke-width="5" class="wire-edge"/>
-<path d="M706,70 C706,185.0 706,185.0 706,300" stroke="#f4f4f0" stroke-width="3" class="wire"/>
-<path d="M672,70 C672,185.0 672,185.0 672,300" stroke-width="5" class="wire-edge"/>
-<path d="M672,70 C672,185.0 672,185.0 672,300" stroke="#8d9290" stroke-width="3" class="wire"/>
-<rect x="36.0" y="46.0" width="694" height="82" rx="6" class="hdr-body"/>
-<rect x="53" y="97" width="14" height="14" class="pin-free"/>
-<rect x="48.0" y="58.0" width="24" height="24" rx="3" fill="#d63a2f" class="pin-used"/>
-<text x="60" y="74" class="pin-num on-dark">2</text>
-<rect x="82.0" y="92.0" width="24" height="24" rx="3" fill="#2f6fd1" class="pin-used"/>
-<text x="94" y="108" class="pin-num on-dark">3</text>
-<rect x="82.0" y="58.0" width="24" height="24" rx="3" fill="#d63a2f" class="pin-used"/>
-<text x="94" y="74" class="pin-num on-dark">4</text>
-<rect x="116.0" y="92.0" width="24" height="24" rx="3" fill="#8a4fc4" class="pin-used"/>
-<text x="128" y="108" class="pin-num on-dark">5</text>
-<rect x="116.0" y="58.0" width="24" height="24" rx="3" fill="#2a2a2a" class="pin-used"/>
-<text x="128" y="74" class="pin-num on-dark">6</text>
-<circle cx="162" cy="104" r="7" class="pin-free"/>
-<circle cx="162" cy="70" r="7" class="pin-free"/>
-<rect x="184.0" y="92.0" width="24" height="24" rx="3" fill="#2a2a2a" class="pin-used"/>
-<text x="196" y="108" class="pin-num on-dark">9</text>
-<circle cx="196" cy="70" r="7" class="pin-free"/>
-<circle cx="230" cy="104" r="7" class="pin-free"/>
-<rect x="218.0" y="58.0" width="24" height="24" rx="3" fill="#e8c31a" class="pin-used"/>
-<text x="230" y="74" class="pin-num on-light">12</text>
-<circle cx="264" cy="104" r="7" class="pin-free"/>
-<rect x="252.0" y="58.0" width="24" height="24" rx="3" fill="#2a2a2a" class="pin-used"/>
-<text x="264" y="74" class="pin-num on-dark">14</text>
-<circle cx="298" cy="104" r="7" class="pin-free"/>
-<circle cx="298" cy="70" r="7" class="pin-free"/>
-<circle cx="332" cy="104" r="7" class="pin-free"/>
-<circle cx="332" cy="70" r="7" class="pin-free"/>
-<circle cx="366" cy="104" r="7" class="pin-free"/>
-<circle cx="366" cy="70" r="7" class="pin-free"/>
-<circle cx="400" cy="104" r="7" class="pin-free"/>
-<circle cx="400" cy="70" r="7" class="pin-free"/>
-<circle cx="434" cy="104" r="7" class="pin-free"/>
-<circle cx="434" cy="70" r="7" class="pin-free"/>
-<circle cx="468" cy="104" r="7" class="pin-free"/>
-<circle cx="468" cy="70" r="7" class="pin-free"/>
-<circle cx="502" cy="104" r="7" class="pin-free"/>
-<circle cx="502" cy="70" r="7" class="pin-free"/>
-<circle cx="536" cy="104" r="7" class="pin-free"/>
-<circle cx="536" cy="70" r="7" class="pin-free"/>
-<circle cx="570" cy="104" r="7" class="pin-free"/>
-<circle cx="570" cy="70" r="7" class="pin-free"/>
-<circle cx="604" cy="104" r="7" class="pin-free"/>
-<circle cx="604" cy="70" r="7" class="pin-free"/>
-<rect x="626.0" y="92.0" width="24" height="24" rx="3" fill="#2f9a4c" class="pin-used"/>
-<text x="638" y="108" class="pin-num on-dark">35</text>
-<circle cx="638" cy="70" r="7" class="pin-free"/>
-<circle cx="672" cy="104" r="7" class="pin-free"/>
-<rect x="660.0" y="58.0" width="24" height="24" rx="3" fill="#8d9290" class="pin-used"/>
-<text x="672" y="74" class="pin-num on-dark">38</text>
-<circle cx="706" cy="104" r="7" class="pin-free"/>
-<rect x="694.0" y="58.0" width="24" height="24" rx="3" fill="#f4f4f0" class="pin-used"/>
-<text x="706" y="74" class="pin-num on-light">40</text>
-<text x="36.0" y="40" class="cap" text-anchor="start">40-Pin-Stecker auf dem Pi (Draufsicht)</text>
-<text x="730.0" y="40" class="cap muted" text-anchor="end">Platinenrand ↑ · USB/LAN →</text>
-<text x="60" y="140" class="cap muted" text-anchor="middle">Pin 1</text>
-<text x="706" y="140" class="cap muted" text-anchor="middle">Pin 39</text>
-<rect x="36.0" y="276.0" width="694" height="82" rx="6" class="hdr-body"/>
-<rect x="53" y="327" width="14" height="14" class="pin-free"/>
-<rect x="48.0" y="288.0" width="24" height="24" rx="3" fill="#d63a2f" class="pin-used"/>
-<text x="60" y="304" class="pin-num on-dark">2</text>
-<rect x="82.0" y="322.0" width="24" height="24" rx="3" fill="#2f6fd1" class="pin-used"/>
-<text x="94" y="338" class="pin-num on-dark">3</text>
-<rect x="82.0" y="288.0" width="24" height="24" rx="3" fill="#d63a2f" class="pin-used"/>
-<text x="94" y="304" class="pin-num on-dark">4</text>
-<rect x="116.0" y="322.0" width="24" height="24" rx="3" fill="#8a4fc4" class="pin-used"/>
-<text x="128" y="338" class="pin-num on-dark">5</text>
-<rect x="116.0" y="288.0" width="24" height="24" rx="3" fill="#2a2a2a" class="pin-used"/>
-<text x="128" y="304" class="pin-num on-dark">6</text>
-<circle cx="162" cy="334" r="7" class="pin-free"/>
-<circle cx="162" cy="300" r="7" class="pin-free"/>
-<rect x="184.0" y="322.0" width="24" height="24" rx="3" fill="#2a2a2a" class="pin-used"/>
-<text x="196" y="338" class="pin-num on-dark">9</text>
-<circle cx="196" cy="300" r="7" class="pin-free"/>
-<circle cx="230" cy="334" r="7" class="pin-free"/>
-<rect x="218.0" y="288.0" width="24" height="24" rx="3" fill="#e8c31a" class="pin-used"/>
-<text x="230" y="304" class="pin-num on-light">12</text>
-<circle cx="264" cy="334" r="7" class="pin-free"/>
-<rect x="252.0" y="288.0" width="24" height="24" rx="3" fill="#2a2a2a" class="pin-used"/>
-<text x="264" y="304" class="pin-num on-dark">14</text>
-<circle cx="298" cy="334" r="7" class="pin-free"/>
-<circle cx="298" cy="300" r="7" class="pin-free"/>
-<circle cx="332" cy="334" r="7" class="pin-free"/>
-<circle cx="332" cy="300" r="7" class="pin-free"/>
-<circle cx="366" cy="334" r="7" class="pin-free"/>
-<circle cx="366" cy="300" r="7" class="pin-free"/>
-<circle cx="400" cy="334" r="7" class="pin-free"/>
-<circle cx="400" cy="300" r="7" class="pin-free"/>
-<circle cx="434" cy="334" r="7" class="pin-free"/>
-<circle cx="434" cy="300" r="7" class="pin-free"/>
-<circle cx="468" cy="334" r="7" class="pin-free"/>
-<circle cx="468" cy="300" r="7" class="pin-free"/>
-<circle cx="502" cy="334" r="7" class="pin-free"/>
-<circle cx="502" cy="300" r="7" class="pin-free"/>
-<circle cx="536" cy="334" r="7" class="pin-free"/>
-<circle cx="536" cy="300" r="7" class="pin-free"/>
-<circle cx="570" cy="334" r="7" class="pin-free"/>
-<circle cx="570" cy="300" r="7" class="pin-free"/>
-<circle cx="604" cy="334" r="7" class="pin-free"/>
-<circle cx="604" cy="300" r="7" class="pin-free"/>
-<rect x="626.0" y="322.0" width="24" height="24" rx="3" fill="#2f9a4c" class="pin-used"/>
-<text x="638" y="338" class="pin-num on-dark">35</text>
-<circle cx="638" cy="300" r="7" class="pin-free"/>
-<circle cx="672" cy="334" r="7" class="pin-free"/>
-<rect x="660.0" y="288.0" width="24" height="24" rx="3" fill="#8d9290" class="pin-used"/>
-<text x="672" y="304" class="pin-num on-dark">38</text>
-<circle cx="706" cy="334" r="7" class="pin-free"/>
-<rect x="694.0" y="288.0" width="24" height="24" rx="3" fill="#f4f4f0" class="pin-used"/>
-<text x="706" y="304" class="pin-num on-light">40</text>
-<text x="36.0" y="378" class="cap" text-anchor="start">Amp-Buchse auf der Lochrasterplatine (Draufsicht, Amp2 steckt hier drauf)</text></svg></div>
-<div class="side">
-<div class="tbl"><table><thead><tr><th>Bauteil-Pin</th><th>Pin am Pi-Stecker</th><th>Aderfarbe</th><th>Querschnitt</th><th>Funktion / Hinweis</th></tr></thead><tbody><tr><td class='mono nw'><b>5 V</b></td><td class='mono nw'><b>2</b> → Buchse 2</td><td class='nw'><span class="sw" style="background:#d63a2f"></span>rot</td><td class='mono nw'>0,25 mm² (AWG 24)</td><td>Versorgung</td></tr><tr><td class='mono nw'><b>5 V</b></td><td class='mono nw'><b>4</b> → Buchse 4</td><td class='nw'><span class="sw" style="background:#d63a2f"></span>rot</td><td class='mono nw'>0,25 mm² (AWG 24)</td><td>Versorgung<br><span class=note>+ 5 V vom Display auf demselben Pin</span></td></tr><tr><td class='mono nw'><b>GND</b></td><td class='mono nw'><b>6</b> → Buchse 6</td><td class='nw'><span class="sw" style="background:#2a2a2a"></span>schwarz</td><td class='mono nw'>0,25 mm² (AWG 24)</td><td>Masse</td></tr><tr><td class='mono nw'><b>GND</b></td><td class='mono nw'><b>9</b> → Buchse 9</td><td class='nw'><span class="sw" style="background:#2a2a2a"></span>schwarz</td><td class='mono nw'>0,25 mm² (AWG 24)</td><td>Masse</td></tr><tr><td class='mono nw'><b>GND</b></td><td class='mono nw'><b>14</b> → Buchse 14</td><td class='nw'><span class="sw" style="background:#2a2a2a"></span>schwarz</td><td class='mono nw'>0,25 mm² (AWG 24)</td><td>Masse</td></tr><tr><td class='mono nw'><b>SDA</b></td><td class='mono nw'><b>3</b> → Buchse 3</td><td class='nw'><span class="sw" style="background:#2f6fd1"></span>blau</td><td class='mono nw'>0,14 mm² (AWG 26)</td><td>I2C-Daten (Lautstärke, Mute)</td></tr><tr><td class='mono nw'><b>SCL</b></td><td class='mono nw'><b>5</b> → Buchse 5</td><td class='nw'><span class="sw" style="background:#8a4fc4"></span>violett</td><td class='mono nw'>0,14 mm² (AWG 26)</td><td>I2C-Takt</td></tr><tr><td class='mono nw'><b>BCLK</b></td><td class='mono nw'><b>12</b> → Buchse 12</td><td class='nw'><span class="sw" style="background:#e8c31a"></span>gelb</td><td class='mono nw'>0,14 mm² (AWG 26)</td><td>I2S Bit-Takt (GPIO18)</td></tr><tr><td class='mono nw'><b>LRCLK</b></td><td class='mono nw'><b>35</b> → Buchse 35</td><td class='nw'><span class="sw" style="background:#2f9a4c"></span>grün</td><td class='mono nw'>0,14 mm² (AWG 26)</td><td>I2S Links/Rechts (GPIO19)</td></tr><tr><td class='mono nw'><b>DATA</b></td><td class='mono nw'><b>40</b> → Buchse 40</td><td class='nw'><span class="sw" style="background:#f4f4f0"></span>weiß</td><td class='mono nw'>0,14 mm² (AWG 26)</td><td>I2S Audiodaten (GPIO21)<br><span class=note>ohne diese Ader kein Ton</span></td></tr><tr><td class='mono nw'><b>DIN</b></td><td class='mono nw'><b>38</b> → Buchse 38</td><td class='nw'><span class="sw" style="background:#8d9290"></span>grau</td><td class='mono nw'>0,14 mm² (AWG 26)</td><td>I2S-Eingang (GPIO20)<br><span class=note>vom Amp2 nicht genutzt</span></td></tr></tbody></table></div>
-<div class="card"><h3>Hinweise</h3><ul><li>Strom läuft über eine dicke Hauptleitung: Die 0,25-mm²-Adern von Pin 2 und 4 (5 V) bzw. 6, 9 und 14 (GND) sind nur 5–8 cm lange Stummel bis zu Spleiß S4 bzw. S5. Ab dort geht je eine 0,75-mm²-Leitung zum Amp2, kurz vor der Amp-Buchse wird sie in S3 bzw. S6 wieder auf 0,25-mm²-Stummel zu den Buchsen-Pins aufgeteilt. Siehe Kabelbaum-Zeichnung.</li><li>Die vier I2S-Adern (gelb, grün, weiß, grau) so kurz wie möglich (unter 20 cm), gebündelt und dicht an einer schwarzen GND-Ader entlang führen.</li><li>Kein 3,3 V nötig. Der Amp2 macht seine Logikspannung selbst, und Pin 27/28 (ID-EEPROM) bleiben unbeschaltet.</li></ul></div>
+<div class="card"><h3>Stecker</h3><ul class="conn"><li><b class='mono'>X1</b> DuPont 2×20 vorn am Amp2</li><li><b class='mono'>X3</b> Display 5″ DSI</li><li><b class='mono'>X4</b> RC522 RFID</li><li><b class='mono'>X5</b> Taster Weiter</li><li><b class='mono'>X6</b> Taster Zurück</li><li><b class='mono'>X7</b> Encoder Lautstärke</li><li><b class='mono'>X8</b> Encoder Helligkeit</li></ul><p class="muted">X1:4 = Stecker X1, Pin 4. X4:MOSI = RC522, Anschluss MOSI. S1–S2 = Spleiße.</p></div>
+<div class="card"><h3>Abschnittslängen</h3><div class="tbl"><table class="wl"><thead><tr><th>Maß</th><th>von</th><th>bis</th><th>Richtwert</th><th>Länge cm</th></tr></thead><tbody><tr><td class='mono'><b>L1</b></td><td>X1</td><td>Abzw. A</td><td class='muted'>3–5 cm</td><td class='blank'></td></tr><tr><td class='mono'><b>L2</b></td><td>Abzw. A</td><td>X3 Display</td><td class='muted'>nach Bedarf</td><td class='blank'></td></tr><tr><td class='mono'><b>L3</b></td><td>Abzw. A</td><td>Abzw. R (RFID)</td><td class='muted'>nach Bedarf</td><td class='blank'></td></tr><tr><td class='mono'><b>L4</b></td><td>Abzw. R</td><td>X4 RC522</td><td class='muted'>X1–X4 ≤ 30 cm</td><td class='blank'></td></tr><tr><td class='mono'><b>L5</b></td><td>Abzw. R</td><td>Abzw. F (Front)</td><td class='muted'>nach Bedarf</td><td class='blank'></td></tr><tr><td class='mono'><b>L6</b></td><td>Abzw. F</td><td>S2</td><td class='muted'>nach Bedarf</td><td class='blank'></td></tr><tr><td class='mono'><b>L7</b></td><td>S2</td><td>X5 Taster Weiter</td><td class='muted'>≥ 5 cm</td><td class='blank'></td></tr><tr><td class='mono'><b>L8</b></td><td>S2</td><td>X6 Taster Zurück</td><td class='muted'>≥ 5 cm</td><td class='blank'></td></tr><tr><td class='mono'><b>L9</b></td><td>Abzw. F</td><td>S1</td><td class='muted'>nach Bedarf</td><td class='blank'></td></tr><tr><td class='mono'><b>L10</b></td><td>S1</td><td>X7 Encoder L</td><td class='muted'>≥ 5 cm</td><td class='blank'></td></tr><tr><td class='mono'><b>L11</b></td><td>S1</td><td>X8 Encoder H</td><td class='muted'>≥ 5 cm</td><td class='blank'></td></tr></tbody></table></div></div>
+<div class="card"><h3>Reihenfolge beim Bauen</h3><ul><li>Bauteile im Gehäuse montieren, Längen L1–L11 mit einer Schnur ausmessen und eintragen</li><li>Jede Leitung = Summe der Abschnitte auf ihrem Weg + 3 cm Reserve, zuschneiden und an beiden Enden mit der Ltg-Nummer markieren (Malerkrepp)</li><li>Spleiße S1–S2 zuerst löten, dann die Bauteil-Enden, X1 zuletzt</li><li>Nach dem Löten jede Leitung mit dem Durchgangsprüfer von X1 bis zum Bauteil messen, erst dann bündeln</li></ul></div>
 </div></div>
 </section>
 <section class="sheet" id="display">
-<div class="sheet-head"><h2>Waveshare 5″ DSI Display</h2><span class="count">2 Adern + 2 optional</span></div>
+<div class="sheet-head"><h2>Waveshare 5″ DSI Display</h2><span class="count">2 Adern</span></div>
 <p>Bild, Touch und Helligkeit laufen über das DSI-Flachbandkabel. Am 40-Pin-Stecker hängt höchstens die Stromversorgung. <b>Läuft dein Display bisher nur mit dem DSI-Kabel, lässt du diese Seite weg.</b></p>
 <div class="cols">
-<div class="fig"><svg viewBox="0 0 766 424" class="plan" role="img" aria-label="Verdrahtung Waveshare 5″ DSI Display"><path d="M94,70 C94,150 272.0,204 272.0,294" stroke-width="7" class="wire-edge"/>
-<path d="M94,70 C94,150 272.0,204 272.0,294" stroke="#d63a2f" stroke-width="5" class="wire"/>
-<path d="M366,70 C366,160 346.0,204 346.0,294" stroke-width="7" class="wire-edge"/>
-<path d="M366,70 C366,160 346.0,204 346.0,294" stroke="#2a2a2a" stroke-width="5" class="wire"/>
-<path d="M94,104 C94,204 420.0,204 420.0,294" stroke-width="5" stroke-dasharray="7 5" class="wire-edge"/>
-<path d="M94,104 C94,204 420.0,204 420.0,294" stroke="#2f6fd1" stroke-width="3" stroke-dasharray="7 5" class="wire"/>
-<path d="M128,104 C128,184 494.0,204 494.0,294" stroke-width="5" stroke-dasharray="7 5" class="wire-edge"/>
-<path d="M128,104 C128,184 494.0,204 494.0,294" stroke="#8a4fc4" stroke-width="3" stroke-dasharray="7 5" class="wire"/>
+<div class="fig"><svg viewBox="0 0 766 424" class="plan" role="img" aria-label="Verdrahtung Waveshare 5″ DSI Display"><path d="M94,70 C94,150 323.0,204 323.0,294" stroke-width="7" class="wire-edge"/>
+<path d="M94,70 C94,150 323.0,204 323.0,294" stroke="#d63a2f" stroke-width="5" class="wire"/>
+<path d="M366,70 C366,160 443.0,204 443.0,294" stroke-width="7" class="wire-edge"/>
+<path d="M366,70 C366,160 443.0,204 443.0,294" stroke="#2a2a2a" stroke-width="5" class="wire"/>
 <rect x="36.0" y="46.0" width="694" height="82" rx="6" class="hdr-body"/>
 <rect x="53" y="97" width="14" height="14" class="pin-free"/>
 <circle cx="60" cy="70" r="7" class="pin-free"/>
-<rect x="82.0" y="92.0" width="24" height="24" rx="3" fill="#2f6fd1" class="pin-used"/>
-<text x="94" y="108" class="pin-num on-dark">3</text>
+<circle cx="94" cy="104" r="7" class="pin-free"/>
 <rect x="82.0" y="58.0" width="24" height="24" rx="3" fill="#d63a2f" class="pin-used"/>
 <text x="94" y="74" class="pin-num on-dark">4</text>
-<rect x="116.0" y="92.0" width="24" height="24" rx="3" fill="#8a4fc4" class="pin-used"/>
-<text x="128" y="108" class="pin-num on-dark">5</text>
+<circle cx="128" cy="104" r="7" class="pin-free"/>
 <circle cx="128" cy="70" r="7" class="pin-free"/>
 <circle cx="162" cy="104" r="7" class="pin-free"/>
 <circle cx="162" cy="70" r="7" class="pin-free"/>
@@ -681,23 +467,17 @@ table.wl td { padding: 4px 8px; }
 <text x="730.0" y="40" class="cap muted" text-anchor="end">Platinenrand ↑ · USB/LAN →</text>
 <text x="60" y="140" class="cap muted" text-anchor="middle">Pin 1</text>
 <text x="706" y="140" class="cap muted" text-anchor="middle">Pin 39</text>
-<rect x="217.0" y="294" width="332" height="92" rx="8" class="dev-body"/>
+<rect x="268.0" y="294" width="230" height="92" rx="8" class="dev-body"/>
 <text x="383.0" y="374" class="dev-name">Waveshare 5″ DSI Display · Modul</text>
-<circle cx="272.0" cy="294" r="8" fill="#d63a2f" class="dev-pin"/>
-<text x="272.0" y="322" class="dev-lbl">5V</text>
-<text x="272.0" y="340" class="dev-sub">→ Pin 4</text>
-<circle cx="346.0" cy="294" r="8" fill="#2a2a2a" class="dev-pin"/>
-<text x="346.0" y="322" class="dev-lbl">GND</text>
-<text x="346.0" y="340" class="dev-sub">→ Pin 20</text>
-<circle cx="420.0" cy="294" r="8" fill="#2f6fd1" class="dev-pin"/>
-<text x="420.0" y="322" class="dev-lbl">SDA</text>
-<text x="420.0" y="340" class="dev-sub">→ Pin 3</text>
-<circle cx="494.0" cy="294" r="8" fill="#8a4fc4" class="dev-pin"/>
-<text x="494.0" y="322" class="dev-lbl">SCL</text>
-<text x="494.0" y="340" class="dev-sub">→ Pin 5</text></svg></div>
+<circle cx="323.0" cy="294" r="8" fill="#d63a2f" class="dev-pin"/>
+<text x="323.0" y="322" class="dev-lbl">5V</text>
+<text x="323.0" y="340" class="dev-sub">→ Pin 4</text>
+<circle cx="443.0" cy="294" r="8" fill="#2a2a2a" class="dev-pin"/>
+<text x="443.0" y="322" class="dev-lbl">GND</text>
+<text x="443.0" y="340" class="dev-sub">→ Pin 20</text></svg></div>
 <div class="side">
-<div class="tbl"><table><thead><tr><th>Bauteil-Pin</th><th>Pin am Pi-Stecker</th><th>Aderfarbe</th><th>Querschnitt</th><th>Funktion / Hinweis</th></tr></thead><tbody><tr><td class='mono nw'><b>5V</b></td><td class='mono nw'><b>4</b> <span class="muted">5 V</span></td><td class='nw'><span class="sw" style="background:#d63a2f"></span>rot</td><td class='mono nw'>0,25 mm² (AWG 24)</td><td>Versorgung<br><span class=note>Abzweig an Spleiß S3 (5-V-Hauptleitung)</span></td></tr><tr><td class='mono nw'><b>GND</b></td><td class='mono nw'><b>20</b> <span class="muted">GND</span></td><td class='nw'><span class="sw" style="background:#2a2a2a"></span>schwarz</td><td class='mono nw'>0,25 mm² (AWG 24)</td><td>Masse</td></tr><tr class="opt"><td class='mono nw'><b>SDA</b></td><td class='mono nw'><b>3</b> <span class="muted">GPIO2 · SDA</span></td><td class='nw'><span class="sw" style="background:#2f6fd1"></span>blau</td><td class='mono nw'>0,14 mm² (AWG 26)</td><td>I2C-Daten<br><span class=note>optional · nur falls Touch ohne nicht geht</span></td></tr><tr class="opt"><td class='mono nw'><b>SCL</b></td><td class='mono nw'><b>5</b> <span class="muted">GPIO3 · SCL</span></td><td class='nw'><span class="sw" style="background:#8a4fc4"></span>violett</td><td class='mono nw'>0,14 mm² (AWG 26)</td><td>I2C-Takt<br><span class=note>optional · nur falls Touch ohne nicht geht</span></td></tr></tbody></table></div>
-<div class="card"><h3>Hinweise</h3><ul><li>Die 5-V-Ader des Displays kommt nicht direkt an Pin 4, sondern zweigt kurz vor der Amp-Buchse an Spleiß S3 von der 5-V-Hauptleitung ab. Sie hängt damit an Pin 2 und 4 zugleich.</li><li>SDA/SCL sehr wahrscheinlich unnötig: Helligkeit und Touch laufen über das DSI-Kabel. Nur anschließen, wenn der Touch ohne sie nicht reagiert.</li></ul></div>
+<div class="tbl"><table><thead><tr><th>Bauteil-Pin</th><th>Pin am Pi-Stecker</th><th>Aderfarbe</th><th>Querschnitt</th><th>Funktion / Hinweis</th></tr></thead><tbody><tr><td class='mono nw'><b>5V</b></td><td class='mono nw'><b>4</b> <span class="muted">5 V</span></td><td class='nw'><span class="sw" style="background:#d63a2f"></span>rot</td><td class='mono nw'>0,25 mm² (AWG 24)</td><td>Versorgung<br><span class=note>nur falls laut Waveshare-Handbuch nötig</span></td></tr><tr><td class='mono nw'><b>GND</b></td><td class='mono nw'><b>20</b> <span class="muted">GND</span></td><td class='nw'><span class="sw" style="background:#2a2a2a"></span>schwarz</td><td class='mono nw'>0,25 mm² (AWG 24)</td><td>Masse</td></tr></tbody></table></div>
+<div class="card"><h3>Hinweise</h3><ul><li>Die 5 V auf Pin 4 kommen vom Amp2 (er speist den Pi). Nur anschließen, wenn das Waveshare-Handbuch eine eigene Versorgung verlangt; sonst weglassen und kein loses 5-V-Ende im Gehäuse lassen.</li><li>Kein SDA/SCL vom Display an Pin 3/5: dort hängt der Amp2. Helligkeit und Touch laufen über das DSI-Kabel.</li></ul></div>
 </div></div>
 </section>
 <section class="sheet" id="rfid">
@@ -1019,7 +799,7 @@ table.wl td { padding: 4px 8px; }
 <text x="531.0" y="322" class="dev-lbl">GND</text>
 <text x="531.0" y="340" class="dev-sub">→ Pin 39</text></svg></div>
 <div class="side">
-<div class="tbl"><table><thead><tr><th>Bauteil-Pin</th><th>Pin am Pi-Stecker</th><th>Aderfarbe</th><th>Querschnitt</th><th>Funktion / Hinweis</th></tr></thead><tbody><tr><td class='mono nw'><b>CLK</b></td><td class='mono nw'><b>28</b> <span class="muted">GPIO1 · ID_SC</span></td><td class='nw'><span class="sw" style="background:#e8c31a"></span>gelb</td><td class='mono nw'>0,14 mm² (AWG 26)</td><td>Drehen A (GPIO1)<br><span class=note>Pin 28 – nicht zur Amp-Buchse führen</span></td></tr><tr><td class='mono nw'><b>DT</b></td><td class='mono nw'><b>13</b> <span class="muted">GPIO27</span></td><td class='nw'><span class="sw" style="background:#2f9a4c"></span>grün</td><td class='mono nw'>0,14 mm² (AWG 26)</td><td>Drehen B (GPIO27)</td></tr><tr><td class='mono nw'><b>SW</b></td><td class='mono nw'><b>15</b> <span class="muted">GPIO22</span></td><td class='nw'><span class="sw" style="background:#2f6fd1"></span>blau</td><td class='mono nw'>0,14 mm² (AWG 26)</td><td>Taster (GPIO22)</td></tr><tr><td class='mono nw'><b>+</b></td><td class='mono nw'><b>17</b> <span class="muted">3,3 V</span></td><td class='nw'><span class="sw" style="background:#ee8a1c"></span>orange</td><td class='mono nw'>0,14 mm² (AWG 26)</td><td>Versorgung 3,3 V<br><span class=note>über Spleiß S1, gemeinsam mit dem Helligkeits-Encoder</span></td></tr><tr><td class='mono nw'><b>GND</b></td><td class='mono nw'><b>39</b> <span class="muted">GND</span></td><td class='nw'><span class="sw" style="background:#2a2a2a"></span>schwarz</td><td class='mono nw'>0,14 mm² (AWG 26)</td><td>Masse</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>Bauteil-Pin</th><th>Pin am Pi-Stecker</th><th>Aderfarbe</th><th>Querschnitt</th><th>Funktion / Hinweis</th></tr></thead><tbody><tr><td class='mono nw'><b>CLK</b></td><td class='mono nw'><b>28</b> <span class="muted">GPIO1 · ID_SC</span></td><td class='nw'><span class="sw" style="background:#e8c31a"></span>gelb</td><td class='mono nw'>0,14 mm² (AWG 26)</td><td>Drehen A (GPIO1)<br><span class=note>Pin 28 (GPIO1) geht über die Wanne auch zum Amp2 – offen, am Gerät prüfen</span></td></tr><tr><td class='mono nw'><b>DT</b></td><td class='mono nw'><b>13</b> <span class="muted">GPIO27</span></td><td class='nw'><span class="sw" style="background:#2f9a4c"></span>grün</td><td class='mono nw'>0,14 mm² (AWG 26)</td><td>Drehen B (GPIO27)</td></tr><tr><td class='mono nw'><b>SW</b></td><td class='mono nw'><b>15</b> <span class="muted">GPIO22</span></td><td class='nw'><span class="sw" style="background:#2f6fd1"></span>blau</td><td class='mono nw'>0,14 mm² (AWG 26)</td><td>Taster (GPIO22)</td></tr><tr><td class='mono nw'><b>+</b></td><td class='mono nw'><b>17</b> <span class="muted">3,3 V</span></td><td class='nw'><span class="sw" style="background:#ee8a1c"></span>orange</td><td class='mono nw'>0,14 mm² (AWG 26)</td><td>Versorgung 3,3 V<br><span class=note>über Spleiß S1, gemeinsam mit dem Helligkeits-Encoder</span></td></tr><tr><td class='mono nw'><b>GND</b></td><td class='mono nw'><b>39</b> <span class="muted">GND</span></td><td class='nw'><span class="sw" style="background:#2a2a2a"></span>schwarz</td><td class='mono nw'>0,14 mm² (AWG 26)</td><td>Masse</td></tr></tbody></table></div>
 <div class="card"><h3>Hinweise</h3><ul><li>Das „+“ des KY-040 an 3,3 V, nicht an 5 V. Mit 5 V lägen die Signale über dem, was die GPIOs vertragen.</li><li>Dreht die Lautstärke falsch herum, CLK und DT tauschen (oder in config.yaml encoder_clk/encoder_dt tauschen).</li></ul></div>
 </div></div>
 </section>

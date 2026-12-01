@@ -1,7 +1,8 @@
 """Erzeugt den Lötplan (docs/loetplan/OwlBox-Loetplan.html).
 
 Eine Seite pro Bauteil: welcher Bauteil-Pin mit welchem Kabel (Farbe,
-Querschnitt) auf welchen Pin des 40-Pin-Lötsteckers auf dem Pi gehört.
+Querschnitt) auf welchen Pin des DuPont-Steckers X1 vorn am Amp2 gehört
+(gleiche Pin-Nummern wie am Pi, der Amp2 hängt 1:1 über Nano HAT Hacker + Wannenstecker oben).
 Die Pinbelegung folgt den Defaults in config/config.example.yaml und
 docs/hardware.md - wer dort Pins ändert, ändert sie auch hier und baut neu:
 
@@ -40,42 +41,13 @@ WIRE = {
 SIG = "0,14 mm² (AWG 26)"
 PWR = "0,25 mm² (AWG 24)"
 
+# Pins, die der HiFiBerry Amp2 über Nano HAT Hacker + Wannenstecker (oben) selbst belegt.
+# Dafür gibt es keine Adern: alle 40 Pins gehen 1:1 durch. Nur für die Übersicht.
+AMP_PINS = {2: "5 V (speist den Pi)", 4: "5 V (speist den Pi)", 3: "I2C SDA", 5: "I2C SCL",
+            12: "I2S BCLK", 35: "I2S LRCLK", 38: "I2S DIN (ungenutzt)", 40: "I2S Daten"}
+
 # Jede Ader: (Bauteil-Pin, Header-Pin, Farbe, Querschnitt, Funktion, Hinweis)
 DEVICES = [
-    {
-        "id": "amp",
-        "name": "HiFiBerry Amp2",
-        "short": "Verstärker",
-        "kind": "socket",
-        "intro": "Der Amp2 ist ein HAT und hat keine einzelnen Lötpunkte. Er steckt auf einer "
-                 "eigenen 2×20-Buchsenleiste (Raster 2,54 mm) auf der Lochrasterplatine. "
-                 "Verdrahtet wird <b>1:1, gleiche Pin-Nummer auf beiden Seiten</b>: Pin 12 am Pi "
-                 "geht auf Pin 12 der Amp-Buchse und so weiter. Alle anderen Pins der Buchse "
-                 "bleiben frei, vor allem 27 und 28, denn GPIO1 (Pin 28) braucht der Lautstärke-Encoder.",
-        "wires": [
-            ("5 V", 2, "rot", PWR, "Versorgung", ""),
-            ("5 V", 4, "rot", PWR, "Versorgung", "+ 5 V vom Display auf demselben Pin"),
-            ("GND", 6, "schwarz", PWR, "Masse", ""),
-            ("GND", 9, "schwarz", PWR, "Masse", ""),
-            ("GND", 14, "schwarz", PWR, "Masse", ""),
-            ("SDA", 3, "blau", SIG, "I2C-Daten (Lautstärke, Mute)", ""),
-            ("SCL", 5, "violett", SIG, "I2C-Takt", ""),
-            ("BCLK", 12, "gelb", SIG, "I2S Bit-Takt (GPIO18)", ""),
-            ("LRCLK", 35, "grün", SIG, "I2S Links/Rechts (GPIO19)", ""),
-            ("DATA", 40, "weiß", SIG, "I2S Audiodaten (GPIO21)", "ohne diese Ader kein Ton"),
-            ("DIN", 38, "grau", SIG, "I2S-Eingang (GPIO20)", "vom Amp2 nicht genutzt"),
-        ],
-        "notes": [
-            "Strom läuft über eine dicke Hauptleitung: Die 0,25-mm²-Adern von Pin 2 und 4 (5 V) bzw. 6, 9 "
-            "und 14 (GND) sind nur 5–8 cm lange Stummel bis zu Spleiß S4 bzw. S5. Ab dort geht je eine "
-            "0,75-mm²-Leitung zum Amp2, kurz vor der Amp-Buchse wird sie in S3 bzw. S6 wieder auf "
-            "0,25-mm²-Stummel zu den Buchsen-Pins aufgeteilt. Siehe Kabelbaum-Zeichnung.",
-            "Die vier I2S-Adern (gelb, grün, weiß, grau) so kurz wie möglich (unter 20 cm), "
-            "gebündelt und dicht an einer schwarzen GND-Ader entlang führen.",
-            "Kein 3,3 V nötig. Der Amp2 macht seine Logikspannung selbst, und Pin 27/28 "
-            "(ID-EEPROM) bleiben unbeschaltet.",
-        ],
-    },
     {
         "id": "display",
         "name": "Waveshare 5″ DSI Display",
@@ -85,18 +57,13 @@ DEVICES = [
                  "hängt höchstens die Stromversorgung. <b>Läuft dein Display bisher nur mit dem "
                  "DSI-Kabel, lässt du diese Seite weg.</b>",
         "wires": [
-            ("5V", 4, "rot", PWR, "Versorgung", "Abzweig an Spleiß S3 (5-V-Hauptleitung)"),
+            ("5V", 4, "rot", PWR, "Versorgung", "nur falls laut Waveshare-Handbuch nötig"),
             ("GND", 20, "schwarz", PWR, "Masse", ""),
         ],
-        "optional": [
-            ("SDA", 3, "blau", SIG, "I2C-Daten", "nur falls Touch ohne nicht geht"),
-            ("SCL", 5, "violett", SIG, "I2C-Takt", "nur falls Touch ohne nicht geht"),
-        ],
         "notes": [
-            "Die 5-V-Ader des Displays kommt nicht direkt an Pin 4, sondern zweigt kurz vor der "
-            "Amp-Buchse an Spleiß S3 von der 5-V-Hauptleitung ab. Sie hängt damit an Pin 2 und 4 zugleich.",
-            "SDA/SCL sehr wahrscheinlich unnötig: Helligkeit und Touch laufen über das DSI-Kabel. "
-            "Nur anschließen, wenn der Touch ohne sie nicht reagiert.",
+            "Die 5 V auf Pin 4 kommen vom Amp2 (er speist den Pi). Nur anschließen, wenn das "
+            "Waveshare-Handbuch eine eigene Versorgung verlangt; sonst weglassen und kein loses 5-V-Ende im Gehäuse lassen.",
+            "Kein SDA/SCL vom Display an Pin 3/5: dort hängt der Amp2. Helligkeit und Touch laufen über das DSI-Kabel.",
         ],
     },
     {
@@ -160,7 +127,7 @@ DEVICES = [
         "intro": "Drehen ändert die Lautstärke, Drücken ist Play/Pause, 4 s halten fährt den Pi herunter. "
                  "Pin-Reihenfolge wie auf der Stiftleiste des KY-040: CLK, DT, SW, +, GND.",
         "wires": [
-            ("CLK", 28, "gelb", SIG, "Drehen A (GPIO1)", "Pin 28 – nicht zur Amp-Buchse führen"),
+            ("CLK", 28, "gelb", SIG, "Drehen A (GPIO1)", "Pin 28 (GPIO1) geht über die Wanne auch zum Amp2 – offen, am Gerät prüfen"),
             ("DT", 13, "grün", SIG, "Drehen B (GPIO27)", ""),
             ("SW", 15, "blau", SIG, "Taster (GPIO22)", ""),
             ("+", 17, "orange", SIG, "Versorgung 3,3 V", "über Spleiß S1, gemeinsam mit dem Helligkeits-Encoder"),
@@ -344,6 +311,8 @@ def overview():
                 owner.setdefault(pin, []).append((dev["short"], label, color))
         for (label, pin, color, gauge, *_r) in dev.get("optional", []):
             owner.setdefault(pin, []).append((dev["short"] + " (opt.)", label, color))
+    for pin, label in AMP_PINS.items():
+        owner.setdefault(pin, []).insert(0, ("Amp2 über Wanne", label, "grau"))
     used = {p: v[0][2] for p, v in owner.items()}
     width = 2 * PAD_X + 19 * PITCH
     svg = f'<svg viewBox="0 0 {width} {ROW_ODD_Y + 60}" class="plan" role="img" aria-label="Übersicht 40-Pin-Stecker">' \
@@ -505,38 +474,38 @@ def build():
         f'<span><b>{total}</b>Adern am Stecker</span>'
         f'<span><b>{sig}</b>× 0,14 mm² Signal</span>'
         f'<span><b>{pwr}</b>× 0,25 mm² Strom</span>'
-        '<span><b>2</b>× 0,75 mm² Hauptleitung</span>'
+        
         '<span><b>2</b>× 0,75 mm² Lautsprecher</span></div>',
         '<div class="grid2">',
         '<div class="card"><h3>Signal-Adern: 0,14 mm² (AWG 26)</h3>'
-        "<p>Für alles außer der Stromversorgung von Amp2 und Display: RFID, Taster, Encoder, I2C, I2S. "
+        "<p>Für alles außer der Display-Versorgung: RFID, Taster, Encoder. "
         "Es fließen nur Milliampere.</p><ul>"
         "<li><b>Silikon-Litze</b> (hochflexibel, Isolierung schmilzt beim Löten nicht weg) oder PVC-Schaltlitze LiY</li>"
         "<li>Set mit 10 Farben, je ca. 2 m reicht</li>"
         "<li>Außendurchmesser ≤ 1,2 mm, damit benachbarte Pins (2,54 mm Abstand) Platz haben</li></ul></div>",
         '<div class="card"><h3>Strom-Adern: 0,25 mm² (AWG 24)</h3>'
-        "<p>Nur für 5 V und GND zum Amp2 (5 Adern) und zum Display (2 Adern). Über diese Adern fließen bis zu "
-        "ca. 3 A.</p><ul>"
+        "<p>Nur für 5 V und GND zum Display (2 Adern, falls das Display sie braucht).</p><ul>"
         "<li>Silikon-Litze in Rot und Schwarz</li>"
         "<li>So kurz wie möglich, max. ca. 20 cm</li>"
-        "<li>Dicker (AWG 22/20) passt meist nicht mehr an einen 2,54-mm-Pin. Deshalb nur kurze "
-        "Stummel (5–8 cm) an den Pins, danach Spleiß auf eine dicke Hauptleitung</li></ul></div>",
+        "</ul></div>",
         '<div class="card"><h3>Dick: 0,75 mm² (AWG 18)</h3><ul>'
-        "<li><b>Hauptleitung Amp2:</b> je eine rote (5 V) und schwarze (GND) Leitung von den Spleißen S4/S5 "
-        "am Pi zu S3/S6 an der Amp-Buchse. Trägt den ganzen Verstärkerstrom</li>"
-        "<li><b>Lautsprecher:</b> 2-adrig von den Federklemmen des Amp2, nicht am 40-Pin-Stecker. "
+        "<li><b>Lautsprecher:</b> 2-adrig von den Schraubklemmen des Amp2, nicht am 40-Pin-Stecker. "
         "Polarität an beiden Lautsprechern gleich (+ zu +)</li></ul></div>",
         '<div class="card"><h3>Zubehör</h3><ul>'
         "<li>Schrumpfschlauch 1,5 mm (über jede Lötstelle am Stecker) und 3 mm (Bündel)</li>"
-        "<li>2×20-Buchsenleiste RM 2,54 + Stück Lochraster für den Amp2</li>"
+        "<li>DuPont-Gehäuse 2×20 mit Crimpkontakten (X1, steckt vorn auf den Stiften des Amp2)</li>"
+        "<li>Für den Amp2: gerade 2×20-Buchse, Pimoroni Nano HAT Hacker, Wannenstecker WSC40 (90°, oben einlöten)</li>"
         "<li>Kabelbinder bzw. Gewebeband zum Bündeln pro Bauteil</li>"
         "<li>Lötzinn 0,5–0,8 mm mit Flussmittel, Lötkolben ca. 330 °C</li></ul></div>",
         "</div>",
-        '<div class="warn"><b>Vor dem Löten:</b> Pi ausschalten und Netzteil ab. Den Stecker zum Löten '
-        "<b>vom Pi abziehen</b>, die Hitze kann sonst den Pi beschädigen. Pin 1 ist der Pin mit dem eckigen "
-        "Lötauge, auf der Seite weg von USB/LAN. Gerade Pins (2, 4, 6 …) liegen in der Reihe am Platinenrand. "
-        "Alle Zeichnungen zeigen den Stecker <b>von oben, so wie er auf dem Pi sitzt</b>. Lötest du von "
-        "unten, ist alles spiegelverkehrt.</div>",
+        '<div class="warn"><b>So hängt alles zusammen:</b> Der Amp2 steckt über Nano HAT Hacker und den '
+        "Wannenstecker <b>oben</b> (nie von unten einlöten – dann sind die Reihen vertauscht und 5 V landen auf "
+        "Pin 1, so ist ein Pi zerstört worden) an allen 40 Pins des Pi, 1:1. Stecker X1 dieses Plans ist ein "
+        "DuPont-Gehäuse 2×20 auf den durchgehenden Stiften vorn am Amp2: gleiche Pin-Nummern wie am Pi. "
+        "Von der Display-Seite gesehen: ungerade Pins oben, gerade unten, Pin 1/2 rechts (zur Rückwand). "
+        "Alle Zeichnungen zeigen die Pin-Nummern wie am Pi von oben. Netzteil 18 V an die Hohlbuchse des Amp2, "
+        "nie zusätzlich USB-C am Pi. Vor dem ersten Strom die Pflicht-Prüfung aus "
+        "docs/hardware/amp2-halterung/LIESMICH.md machen.</div>",
         "</section>",
         # Übersicht
         '<section class="sheet" id="uebersicht">',
@@ -554,16 +523,12 @@ def build():
         "zum „+“ beider Encoder</li>"
         "<li><b>S2 · Pin 30 (GND, schwarz):</b> eine Ader zu S2 in der Nähe der Taster, von dort zu Kontakt B "
         "beider Taster</li>"
-        "<li><b>S4 · Pin 2 + 4 (5 V, rot):</b> zwei 0,25-mm²-Stummel (5–8 cm) auf die 0,75-mm²-Hauptleitung</li>"
-        "<li><b>S5 · Pin 6 + 9 + 14 (GND, schwarz):</b> drei 0,25-mm²-Stummel auf die 0,75-mm²-Hauptleitung</li>"
-        "<li><b>S3 / S6 (kurz vor der Amp-Buchse):</b> die Hauptleitungen teilen sich wieder auf Buchsen-Pin 2 + 4 "
-        "bzw. 6 + 9 + 14 auf. An S3 geht zusätzlich die 5-V-Ader zum Display ab</li>"
+
         "<li>So spleißen: Schrumpfschlauch vorher aufschieben, 8 mm abisolieren, Adern verdrillen oder "
         "die Abzweigader um die Hauptader wickeln, verlöten, Schrumpfschlauch drüber</li>"
         "<li>Spleiße mindestens 5 cm vom Stecker entfernt und gegeneinander versetzt setzen, damit der "
         "Baum nicht an einer Stelle dick wird und nichts direkt am Stecker knickt</li>"
-        "<li>Die Stummel an den Pins kurz halten: Der Engpass ist der einzelne Pin mit seiner dünnen Ader, "
-        "nicht die Hauptleitung. Deshalb bleiben es mehrere Pins parallel</li></ul></div>",
+        "</ul></div>",
         "</section>",
     ]
     html += harness.sections(WIRE, SIG, PWR)
