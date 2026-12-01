@@ -499,7 +499,8 @@ story.append(note_box(
     "2 Durchgang ohne Strom (1→1, 3→3, 12→12, 35→35, 40→40 piepen; 1→2, 2→1, 3→4 nicht). "
     "3 Netzteilpolarität am Winkelstecker messen: etwa 18 V OHNE Minuszeichen; steht ein Minus "
     "davor, Netzteil ab. 4 Spannung ohne Pi: nur Pin 2 und 4 etwa 5 V, alle anderen höchstens "
-    "3,6 V. 5 DuPont-Stecker ohne Strom durchmessen. 6 Pi erst danach aufstecken. "
+    "3,6 V. 5 DuPont-Stecker: Pin-1-Ecke an Gehäuse und Amp2 farbig markieren (keine Kodierung, "
+    "180° verdreht kommen 5 V auf GPIO-Leitungen), dann ohne Strom durchmessen. 6 Pi erst danach aufstecken. "
     "7 Nie gleichzeitig USB-C am Pi und Netzteil am Amp2.",
     kind="warn",
 ))

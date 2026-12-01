@@ -43,7 +43,7 @@ liegt nicht auf, sondern sitzt auf vier **Distanzhülsen** 6 mm über dem Rahmen
   deshalb nicht zusammen, beide neu drucken.
 - **Wannenstecker WSC40** (40-pol., 90°, RM 2,54) **oben** auf dem Nano HAT Hacker (Seite weg vom Pi),
   im äußeren Lochfeld, Steckseite nach außen zum Amp2. Der Stecker-Körper liegt oben, nur seine Beinchen gehen durch und werden
-  auf der Pi-Seite verlötet. **Den Stecker-Körper nie unten (Pi-Seite) einsetzen:** Der Nano HAT Hacker verbindet seine beiden Lochfelder 1:1, von unten eingelötet kommen die
+  auf der Pi-Seite verlötet. **Den Stecker-Körper nie unten (Pi-Seite) einsetzen:** Der Nano HAT Hacker verbindet seine beiden Lochfelder 1:1, so eingelötet kommen die
   beiden Stiftreihen am Amp2 vertauscht an (Amp2-Pin 2 mit 5 V landet auf Pi-Pin 1 = 3,3 V). Genau das
   hat einen Pi 5 zerstört. Kodiernut und Dreieck auf der Wanne taugen nicht zur Orientierung, nur die
   Messung unten. Die 2×20-Buchse des Amp2 steckt bis zum Boden in der Wanne, mittig (sie hat in der Wanne
@@ -71,7 +71,7 @@ Füße des Schlittens laufen über diese ganze Länge (je 0,3 mm Luft), die Quer
 ## Pflicht vor dem ersten Einschalten
 
 Mach diese Prüfung jedes Mal, wenn du Wannenstecker, Nano HAT Hacker, Amp2 oder DuPont-Stecker neu
-lötest oder steckst. **Der Pi bleibt dabei abgezogen.** Der Amp2 versorgt den Pi über Pin 2/4 – ein vertauschter
+lötest oder steckst. **Der Pi bleibt bis einschließlich Schritt 5 abgezogen.** Der Amp2 versorgt den Pi über Pin 2/4 – ein vertauschter
 oder versetzter Kontakt legt 5 V auf Pins, die nur 3,3 V vertragen. So ist schon ein Pi 5 kaputtgegangen.
 
 **Vorbereitung**
@@ -121,6 +121,9 @@ Schwarze Messspitze an Pin 6 der Buchse.
 - die Werte an Pin 1 und Pin 17 notieren. 0 V oder etwa 3,3 V sind beide in Ordnung (ohne Pi kommen die 3,3 V nur, wenn der Amp2 sie selbst erzeugt). Dann Netzteil ab.
 
 **5. DuPont-Stecker, erst ohne Strom.** Die Geräte (RC522, Display, Encoder, Taster) noch nicht anschließen.
+**Zuerst markieren – X1 hat keine Kodierung:** Pin-1-Ecke am DuPont-Gehäuse und neben Stift 1 am Amp2 mit
+derselben Farbe markieren und nur so aufstecken. Um 180° verdreht landet Pin n auf Pin 41−n: Die Ader von
+Pin 39 bekäme 5 V (über den Encoder auf GPIO-Leitungen), die RC522-RST-Ader von Pin 37 läge auf Pin 4 (5 V am RC522).
 Stecker so aufstecken, dass er alle 40 Stifte deckt, an beiden Enden bündig, Pin 1 an Pin 1. Jede Ader am
 freien Ende gegen ihren Kontakt an der Buchse unten messen (Belegung laut Lötplan): RC522 3,3 V → 1,
 Display 5 V → 4 und Display GND → 20 (falls vorhanden), RC522 GND → 25, Taster GND (beide) → 30, Lautstärke-Encoder GND → 39,
@@ -129,18 +132,18 @@ RC522-3,3-V-Ader darf nicht mit Pin 2/4 piepen.
 Dann Netzteil an, Geräte weiterhin ab: Display-5-V-Ader (falls vorhanden) etwa 5 V; RC522-3,3-V-Ader höchstens der Wert von
 Pin 1 aus Schritt 4, KY-040-„+“ höchstens der Wert von Pin 17 aus Schritt 4 – beide **nie über 3,6 V**. Netzteil ab, erst jetzt die Geräte anschließen.
 
-**Achtung, X1 hat keine Kodierung:** Um 180° verdreht landet Pin n auf Pin 41−n – die GND-Ader von Pin 39
-auf Pin 2 (5 V, Kurzschluss). Pin-1-Ecke am DuPont-Gehäuse und neben Stift 1 am Amp2 mit derselben Farbe
-markieren und nur so aufstecken. Nach jedem Neu-Aufstecken ohne Strom: RC522-GND-Ader (Pin 25) piept mit
-Pin 6 der Buchse, die orange 3,3-V-Ader (Pin 1) piept **nicht** mit Pin 2/4.
+**Nach jedem späteren Neu-Aufstecken von X1** (ohne Strom): Die RC522-GND-Ader (Pin 25) piept mit Masse
+(Pin 6 der Buchse, oder bei eingebautem Pi das Blech einer USB-Buchse). Piept sie nicht, steckt X1 verdreht
+oder versetzt.
 
 **6. Pi aufstecken, noch ohne Strom.** Netzteil ab. Nano HAT Hacker auf den Pi stecken und die vier
 Schrauben mit den Muttern einsetzen (Muttern nur handfest, die gedruckten Abstandshalter nicht quetschen).
 - Seitlich auf die Buchse schauen: keine Stiftreihe des Pi steht frei heraus, an beiden Enden bündig.
 - Die Lötstellen an Pin 1/2 und 39/40 flach halten: Schraube und Mutter sitzen dort nur gut 1 mm daneben.
   Schraube/Mutter gegen Buchse 1, 2 und 40: **kein Durchgang**. Piept die Schraube mit Pin 6, liegt das Loch auf Masse – das ist in Ordnung, dann zählen nur 1, 2 und 40.
-- Durchgang: Amp2-Stift 6 gegen das Blech einer USB-Buchse des Pi piept; Amp2-Stift 2 gegen dieses Blech
-  gibt keinen Dauerton.
+- Durchgang (die Stifte am Amp2 sind jetzt von X1 verdeckt, deshalb über die Adern): eine GND-Ader von X1
+  (z. B. RC522-GND) gegen das Blech einer USB-Buchse des Pi piept; die orange 3,3-V-Ader dagegen gibt keinen
+  Dauerton.
 
 **7. Nie gleichzeitig** USB-C am Pi und Netzteil am Amp2. Erst jetzt das Netzteil anstecken.
 

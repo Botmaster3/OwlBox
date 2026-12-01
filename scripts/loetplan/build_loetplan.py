@@ -46,7 +46,7 @@ PWR = "0,25 mm² (AWG 24)"
 AMP_PINS = {2: "5 V (speist den Pi)", 4: "5 V (speist den Pi)", 3: "I2C SDA", 5: "I2C SCL",
             12: "I2S BCLK", 35: "I2S LRCLK", 38: "I2S DIN (ungenutzt)", 40: "I2S Daten",
             7: "GPIO4 frei halten (Mute?, nicht bestätigt)",
-            8: "UART TX frei halten (Amp2-Firmware-Update)", 10: "UART RX frei halten (Amp2-Firmware-Update)"}
+            8: "UART TX vorsorglich frei (Amp2-Firmware-Update, nicht belegt)", 10: "UART RX vorsorglich frei (nicht belegt)"}
 
 # Jede Ader: (Bauteil-Pin, Header-Pin, Farbe, Querschnitt, Funktion, Hinweis)
 DEVICES = [
@@ -511,11 +511,11 @@ def build():
         "nie zusätzlich USB-C am Pi. Vor dem ersten Strom die Pflicht-Prüfung aus "
         "docs/hardware/amp2-halterung/LIESMICH.md machen.</div>",
         '<div class="warn"><b>X1 hat keine Kodierung – 180° verdreht ist gefährlich:</b> Dann landet Pin n auf '
-        "Pin 41−n, z. B. die GND-Ader von Pin 39 auf Pin 2 (5 V, Kurzschluss) und die Display-5-V-Ader von Pin 4 "
-        "auf Pin 37. Deshalb: Pin-1-Ecke am DuPont-Gehäuse und neben Stift 1 am Amp2 mit derselben Farbe "
+        "Pin 41−n: z. B. bekäme die Ader von Pin 39 die 5 V von Pin 2 (über den Encoder auf GPIO-Leitungen) und "
+        "die RC522-RST-Ader von Pin 37 läge auf Pin 4 (5 V am RC522). Deshalb: Pin-1-Ecke am DuPont-Gehäuse und neben Stift 1 am Amp2 mit derselben Farbe "
         "markieren (Lackstift) und den Stecker nur so aufstecken, dass die Markierungen übereinander liegen. "
-        "Nach jedem Neu-Aufstecken ohne Strom prüfen: RC522-GND-Ader (Pin 25) piept mit Pin 6 der Buchse, die "
-        "orange 3,3-V-Ader (Pin 1) piept nicht mit Pin 2 und 4. Stecker an beiden Enden bündig.</div>",
+        "Nach jedem Neu-Aufstecken ohne Strom prüfen: RC522-GND-Ader (Pin 25) piept mit Masse (Pin 6 der Buchse, "
+        "bei eingebautem Pi das Blech einer USB-Buchse); sonst steckt X1 verdreht oder versetzt. Stecker an beiden Enden bündig.</div>",
         "</section>",
         # Übersicht
         '<section class="sheet" id="uebersicht">',

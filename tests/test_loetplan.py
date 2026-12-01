@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts" / "loe
 import build_loetplan as bl  # noqa: E402
 import harness  # noqa: E402
 
-AMP_PINS = {3, 5, 7, 12, 35, 38, 40}
+AMP_PINS = {3, 5, 7, 8, 10, 12, 35, 38, 40}
 EXPECTED_SPLICE_PINS = {17, 30}  # 3,3 V der Encoder (S1) und GND der Taster (S2)
 
 

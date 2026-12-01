@@ -263,6 +263,7 @@ dimmt jetzt auch tatsächlich das Display sichtbar.
 | SPI0 SCLK/MOSI/MISO/CE0         | 11/10/9/8 | RC522 (Hardware-SPI, s.u.) |
 | SPI0 CE1                        | 7       | **frei** (nicht genutzt - der RC522 braucht nur CE0) |
 | GPIO4 (Pin 7)                   | 4       | frei lassen - laut Auto-Pi-Lot-Wiki Mute des Amp2 (**nicht bestätigt**) |
+| UART (Pin 8 / 10)               | 14 / 15 | vorsorglich frei lassen - Firmware-Update des Amp2 (nicht belegt) |
 | RC522 RST                       | 26      | RC522 (`rfid.reset_pin`) |
 | Taster Weiter                   | 5       | Taster              |
 | Taster Zurück                   | 6       | Taster              |
@@ -469,7 +470,7 @@ Maßgeblich für Bau, Schrauben, Halterung und die Prüfung ist
 #### Pflicht vor dem ersten Einschalten (Kurzfassung)
 
 Jedes Mal, wenn Wannenstecker, Nano HAT Hacker, Amp2 oder DuPont-Stecker neu
-gelötet oder gesteckt wurden. **Der Pi ist dabei nicht eingesteckt.** Die
+gelötet oder gesteckt wurden. **Der Pi bleibt bis einschließlich Schritt 5 abgezogen.** Die
 vollständigen Messpunkte stehen in der LIESMICH, Abschnitt „Pflicht vor dem
 ersten Einschalten" - diese Kurzfassung ersetzt sie nicht.
 
@@ -484,13 +485,14 @@ ersten Einschalten" - diese Kurzfassung ersetzt sie nicht.
 4. **Spannung ohne Pi:** Netzteil an die Hohlbuchse des Amp2, gegen Pin 6:
    genau Pin 2 und 4 (Rückwand-Ende, Reihe zur Wanne) etwa 5 V, sonst nirgends
    5 V, alle übrigen höchstens 3,6 V. Werte an Pin 1 und 17 notieren. Netzteil ab.
-5. **DuPont-Stecker** erst ohne Strom Ader für Ader durchmessen, dann mit
+5. **DuPont-Stecker:** zuerst Pin-1-Ecke an Gehäuse und Amp2 farbig markieren
+   (X1 hat keine Kodierung, 180° verdreht kommen 5 V auf GPIO-Leitungen). Ohne Strom Ader für Ader durchmessen, dann mit
    Netzteil (Geräte ab): RC522-3,3-V-Ader und KY-040-„+“ nie über 3,6 V.
 6. **Pi aufstecken, ohne Strom:** Muttern handfest, keine Stiftreihe steht frei;
-   Amp2-Stift 6 piept gegen das Blech einer USB-Buchse.
+   eine GND-Ader von X1 piept gegen das Blech einer USB-Buchse.
 7. **Nie gleichzeitig** USB-C am Pi und Netzteil am Amp2.
 
-Erst danach den Pi aufstecken und einschalten.
+Erst danach einschalten.
 
 #### Belegte Signale
 
