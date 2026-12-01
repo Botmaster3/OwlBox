@@ -44,7 +44,9 @@ PWR = "0,25 mm² (AWG 24)"
 # Pins, die der HiFiBerry Amp2 über Nano HAT Hacker + Wannenstecker (oben) selbst belegt.
 # Dafür gibt es keine Adern: alle 40 Pins gehen 1:1 durch. Nur für die Übersicht.
 AMP_PINS = {2: "5 V (speist den Pi)", 4: "5 V (speist den Pi)", 3: "I2C SDA", 5: "I2C SCL",
-            12: "I2S BCLK", 35: "I2S LRCLK", 38: "I2S DIN (ungenutzt)", 40: "I2S Daten"}
+            12: "I2S BCLK", 35: "I2S LRCLK", 38: "I2S DIN (ungenutzt)", 40: "I2S Daten",
+            7: "GPIO4 frei halten (Mute?, nicht bestätigt)",
+            8: "UART TX frei halten (Amp2-Firmware-Update)", 10: "UART RX frei halten (Amp2-Firmware-Update)"}
 
 # Jede Ader: (Bauteil-Pin, Header-Pin, Farbe, Querschnitt, Funktion, Hinweis)
 DEVICES = [
@@ -172,13 +174,15 @@ SQ = 24
 
 
 def pin_xy(pin, x0=PAD_X, y_even=ROW_EVEN_Y):
+    # Blick von der Display-Seite auf X1 am hochkant stehenden Amp2:
+    # ungerade Reihe oben, gerade unten, Pin 1/2 rechts (zur Rückwand), Pin 39/40 links.
     col = (pin - 1) // 2
-    x = x0 + col * PITCH
-    y = y_even if pin % 2 == 0 else y_even + PITCH
+    x = x0 + (19 - col) * PITCH
+    y = y_even if pin % 2 == 1 else y_even + PITCH
     return x, y
 
 
-def header_svg(used, x0=PAD_X, y_even=ROW_EVEN_Y, caption=True, title="40-Pin-Stecker auf dem Pi (Draufsicht)"):
+def header_svg(used, x0=PAD_X, y_even=ROW_EVEN_Y, caption=True, title="X1 am Amp2, von der Display-Seite gesehen"):
     """used: {pin: farbname}"""
     out = []
     w = 19 * PITCH + SQ + 24
@@ -192,7 +196,7 @@ def header_svg(used, x0=PAD_X, y_even=ROW_EVEN_Y, caption=True, title="40-Pin-St
                        f'fill="{WIRE[color]}" class="pin-used"/>')
             txt_cls = "pin-num on-light" if color in ("weiß", "gelb", "orange") else "pin-num on-dark"
         else:
-            shape = "rect" if pin == 1 else "circle"
+            shape = "rect" if pin == 1 else "circle"   # Pin 1 eckig = Markierung
             if shape == "rect":
                 out.append(f'<rect x="{x - 7}" y="{y - 7}" width="14" height="14" class="pin-free"/>')
             else:
@@ -204,9 +208,9 @@ def header_svg(used, x0=PAD_X, y_even=ROW_EVEN_Y, caption=True, title="40-Pin-St
         xl = x0 - SQ / 2 - 12
         xr = x0 + 19 * PITCH + SQ / 2 + 12
         out.append(f'<text x="{xl}" y="{y_even - 30}" class="cap" text-anchor="start">{escape(title)}</text>')
-        out.append(f'<text x="{xr}" y="{y_even - 30}" class="cap muted" text-anchor="end">Platinenrand ↑ · USB/LAN →</text>')
-        out.append(f'<text x="{x0}" y="{y_even + PITCH + 36}" class="cap muted" text-anchor="middle">Pin 1</text>')
-        out.append(f'<text x="{x0 + 19*PITCH}" y="{y_even + PITCH + 36}" class="cap muted" text-anchor="middle">Pin 39</text>')
+        out.append(f'<text x="{xr}" y="{y_even - 30}" class="cap muted" text-anchor="end">← vorn · Rückwand →</text>')
+        out.append(f'<text x="{x0 + 19*PITCH}" y="{y_even + PITCH + 36}" class="cap muted" text-anchor="middle">Pin 1/2</text>')
+        out.append(f'<text x="{x0}" y="{y_even + PITCH + 36}" class="cap muted" text-anchor="middle">Pin 39/40</text>')
     return "\n".join(out)
 
 
@@ -298,7 +302,7 @@ def wire_table(dev):
             f"<tr{cls}><td class='mono nw'><b>{escape(label)}</b></td><td class='mono nw'>{pin_cell}</td>"
             f"<td class='nw'>{swatch(color)}</td><td class='mono nw'>{gauge or '–'}</td>"
             f"<td>{escape(func)}{('<br><span class=note>' + escape(note_txt) + '</span>') if note_txt else ''}</td></tr>")
-    head = ("<tr><th>Bauteil-Pin</th><th>Pin am Pi-Stecker</th><th>Aderfarbe</th>"
+    head = ("<tr><th>Bauteil-Pin</th><th>Pin an X1 (= Pi-Pin)</th><th>Aderfarbe</th>"
             "<th>Querschnitt</th><th>Funktion / Hinweis</th></tr>")
     return f'<div class="tbl"><table><thead>{head}</thead><tbody>{"".join(body)}</tbody></table></div>'
 
@@ -459,7 +463,7 @@ def build():
         f"<style>{CSS}{harness.CSS}</style>",
         '<div class="wrap">',
         '<header class="top">',
-        '<span class="eyebrow">OwlBox · Raspberry Pi 5 · 40-Pin-Lötstecker</span>',
+        '<span class="eyebrow">OwlBox · Raspberry Pi 5 · DuPont-Stecker X1 am Amp2</span>',
         "<h1>Lötplan: alle Bauteile an den 40-Pin-Stecker</h1>",
         "<p>Pro Bauteil eine Seite mit Zeichnung und Tabelle: welcher Bauteil-Pin mit welcher Aderfarbe "
         "und welchem Querschnitt an welchen Pin des Steckers kommt. Alle Pin-Nummern sind die "
@@ -503,9 +507,15 @@ def build():
         "Pin 1, so ist ein Pi zerstört worden) an allen 40 Pins des Pi, 1:1. Stecker X1 dieses Plans ist ein "
         "DuPont-Gehäuse 2×20 auf den durchgehenden Stiften vorn am Amp2: gleiche Pin-Nummern wie am Pi. "
         "Von der Display-Seite gesehen: ungerade Pins oben, gerade unten, Pin 1/2 rechts (zur Rückwand). "
-        "Alle Zeichnungen zeigen die Pin-Nummern wie am Pi von oben. Netzteil 18 V an die Hohlbuchse des Amp2, "
+        "Alle Stecker-Zeichnungen zeigen X1 von der Display-Seite (wie in der LIESMICH). Netzteil 18 V an die Hohlbuchse des Amp2, "
         "nie zusätzlich USB-C am Pi. Vor dem ersten Strom die Pflicht-Prüfung aus "
         "docs/hardware/amp2-halterung/LIESMICH.md machen.</div>",
+        '<div class="warn"><b>X1 hat keine Kodierung – 180° verdreht ist gefährlich:</b> Dann landet Pin n auf '
+        "Pin 41−n, z. B. die GND-Ader von Pin 39 auf Pin 2 (5 V, Kurzschluss) und die Display-5-V-Ader von Pin 4 "
+        "auf Pin 37. Deshalb: Pin-1-Ecke am DuPont-Gehäuse und neben Stift 1 am Amp2 mit derselben Farbe "
+        "markieren (Lackstift) und den Stecker nur so aufstecken, dass die Markierungen übereinander liegen. "
+        "Nach jedem Neu-Aufstecken ohne Strom prüfen: RC522-GND-Ader (Pin 25) piept mit Pin 6 der Buchse, die "
+        "orange 3,3-V-Ader (Pin 1) piept nicht mit Pin 2 und 4. Stecker an beiden Enden bündig.</div>",
         "</section>",
         # Übersicht
         '<section class="sheet" id="uebersicht">',

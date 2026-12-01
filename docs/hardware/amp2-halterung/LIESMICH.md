@@ -129,6 +129,11 @@ RC522-3,3-V-Ader darf nicht mit Pin 2/4 piepen.
 Dann Netzteil an, Geräte weiterhin ab: Display-5-V-Ader (falls vorhanden) etwa 5 V; RC522-3,3-V-Ader höchstens der Wert von
 Pin 1 aus Schritt 4, KY-040-„+“ höchstens der Wert von Pin 17 aus Schritt 4 – beide **nie über 3,6 V**. Netzteil ab, erst jetzt die Geräte anschließen.
 
+**Achtung, X1 hat keine Kodierung:** Um 180° verdreht landet Pin n auf Pin 41−n – die GND-Ader von Pin 39
+auf Pin 2 (5 V, Kurzschluss). Pin-1-Ecke am DuPont-Gehäuse und neben Stift 1 am Amp2 mit derselben Farbe
+markieren und nur so aufstecken. Nach jedem Neu-Aufstecken ohne Strom: RC522-GND-Ader (Pin 25) piept mit
+Pin 6 der Buchse, die orange 3,3-V-Ader (Pin 1) piept **nicht** mit Pin 2/4.
+
 **6. Pi aufstecken, noch ohne Strom.** Netzteil ab. Nano HAT Hacker auf den Pi stecken und die vier
 Schrauben mit den Muttern einsetzen (Muttern nur handfest, die gedruckten Abstandshalter nicht quetschen).
 - Seitlich auf die Buchse schauen: keine Stiftreihe des Pi steht frei heraus, an beiden Enden bündig.
