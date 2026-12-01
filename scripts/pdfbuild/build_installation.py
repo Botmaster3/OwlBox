@@ -114,8 +114,8 @@ bullets([
     "Netzteil 18 V (bei 4-Ω-Lautsprechern 12–18 V, nie über 24 V) an die Hohlbuchse des HiFiBerry Amp2 - der Amp2 versorgt den Pi mit. "
     "KEIN USB-C-Netzteil am Pi, nie beide gleichzeitig (siehe OwlBox-Verkabelung.pdf Kapitel 3.1)",
     "HiFiBerry Amp2 (I2S-Verstärker-HAT) + Lautsprecher - sitzt wegen der aktiven Kühlung nicht "
-    "mehr direkt gestapelt auf dem Pi, sondern über eine eigene Adapter-Platine, siehe "
-    "OwlBox-Verkabelung.pdf Kapitel 3.2",
+    "mehr direkt auf dem Pi, sondern hochkant über Nano HAT Hacker und Winkel-Wannenstecker "
+    "(Wanne OBEN), siehe OwlBox-Verkabelung.pdf Kapitel 3.2",
     "RC522 RFID-Modul + mindestens ein RFID-Chip/-Karte (13,56 MHz, MIFARE-kompatibel)",
     "Waveshare 5″ DSI Touch Display (5-DSI-TOUCH-A, 720×1280) - noch nicht an echter "
     "Hardware verifiziert, siehe OwlBox-Verkabelung.pdf Kapitel 1.1",
@@ -221,6 +221,16 @@ def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_
 
     # -- X.3 Erster Start -------------------------------------------------------
     h2(f"{n}.3 Erster Start und Verbindung zum Pi")
+    story.append(note_box(
+        "Vor dem ersten Einschalten mit verbautem Amp2 die Pflicht-Prüfung mit dem Multimeter "
+        "machen: OwlBox-Verkabelung.pdf, Kapitel 3.2, und docs/hardware/amp2-halterung/LIESMICH.md, "
+        "Abschnitt „Pflicht vor dem ersten Einschalten“ (Schritte 0–7). Nie USB-C am Pi und "
+        "Netzteil am Amp2 gleichzeitig. Netzteilpolarität messen: am Winkelstecker etwa 18 V "
+        "OHNE Minuszeichen. Steht ein Minus davor, Netzteil ab und Adern prüfen. Der Erstboot "
+        "hier läuft nur über USB-C, solange der Amp2 noch nicht verbaut ist; sobald er steckt, "
+        "gilt ausschließlich das Netzteil am Amp2.",
+        kind="warn",
+    ))
     p(
         "SD-Karte in den Pi einsetzen. Für die allererste Inbetriebnahme reicht Strom + "
         "Netzwerk - die restliche Hardware (HiFiBerry, Display, RC522, Taster/Encoder) kommt "
@@ -273,11 +283,12 @@ def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_
     h2(f"{n}.5 Hardware verkabeln")
     p(
         "Jetzt den Pi <b>vom Strom trennen</b> und die komplette restliche Hardware verkabeln: "
-        "HiFiBerry Amp2 (wegen der aktiven Kühlung über eine eigene Adapter-Platine statt direkt "
-        "gestapelt, siehe OwlBox-Verkabelung.pdf Kapitel 3.2), RC522-RFID-Leser, beide Taster, "
+        "HiFiBerry Amp2 (wegen der aktiven Kühlung hochkant über Nano HAT Hacker und "
+        "Wannenstecker, siehe OwlBox-Verkabelung.pdf Kapitel 3.2), RC522-RFID-Leser, beide Taster, "
         "beide Dreh-Encoder sowie das 5″-Waveshare-Touch-Display - per DSI-Flachbandkabel am "
-        "eigenen DSI-Steckplatz (keine Steckplatzkollision mit dem HiFiBerry) plus 4 Jumperkabel "
-        "für Strom und Touch-I2C."
+        "eigenen DSI-Steckplatz (keine Steckplatzkollision mit dem HiFiBerry). Die Bedienteile "
+        "hängen an einem DuPont-2×20-Gehäuse auf den Stiften vorn am Amp2. Für das Display "
+        "optional 5 V (Pin 4) und GND (Pin 20), nur falls laut Waveshare-Handbuch nötig."
     )
     story.append(note_box(
         "Die komplette, detaillierte Verkabelung (jeder Pin, jedes Bauteil, inkl. "
@@ -285,7 +296,11 @@ def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_
         "wiederholt sie bewusst nicht, um nicht an zwei Stellen unterschiedlich aktuell zu "
         "sein. Erst weiterlesen, wenn die Hardware fertig verkabelt ist."
     ))
-    p("Danach den Pi wieder mit Strom versorgen und erneut per SSH verbinden.")
+    p(
+        "Danach den Pi wieder mit Strom versorgen und erneut per SSH verbinden. Mit verbautem Amp2 "
+        f"ausschließlich über das Netzteil an der Hohlbuchse des Amp2, und erst nach der "
+        f"Pflicht-Prüfung aus der Warnbox in Kapitel {n}.3."
+    )
 
     # -- X.6 Software installieren ------------------------------------------------
     h2(f"{n}.6 OwlBox-Software installieren")
@@ -354,7 +369,6 @@ def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_
     )
     story.append(terminal_mockup(app_name, [
         (True, "sudo owlbox-install"),
-        (False, "[*] Erkenne ALSA-Gerät ... hw:0,0"),
         (False, "[*] Richte Kiosk-Autostart ein ..."),
         (False, "[OK] Alles eingerichtet."),
     ], os_key=os_key))
@@ -372,8 +386,6 @@ def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_
     p("Jetzt ist die Hardware aktiv, deshalb erledigt das Skript in diesem Durchlauf "
       "zusätzlich:")
     bullets([
-        "Das aktive ALSA-Gerät und den passenden Mixer-Namen automatisch erkennen (aplay -l / "
-        "amixer scontrols) und in config.yaml eintragen",
         "Den Kiosk-Autostart vorbereiten: ein eigener systemd-Dienst "
         "(" + mono("owlbox-kiosk.service") + "), der X direkt startet (kein Desktop, kein "
         "Login-Bildschirm) und darin Chromium im Vollbild - noch nicht aktiviert, siehe "
@@ -381,6 +393,10 @@ def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_
         "Den systemd-Dienst " + mono("owlbox.service") + " installieren - ebenfalls noch "
         "nicht aktiviert oder gestartet",
     ])
+    p(
+        "Soundkarte und Mixer trägt das Skript nicht in config.yaml ein. owlbox-stage sound zeigt "
+        "sie an (aplay -l, amixer); config.yaml danach ggf. von Hand anpassen."
+    )
     p(
         "Ist alles fertig, meldet das Skript das explizit. Bleibt danach noch eine Meldung zu "
         "einem weiteren nötigen Neustart übrig, das Skript einfach ein drittes Mal laufen "
@@ -580,8 +596,8 @@ story.append(spec_table(
          "der zweite Durchlauf nach einem Neustart (Abschnitt „OwlBox-Software "
          "installieren“)."],
         ["Kein Ton", "aplay -l zeigt die HiFiBerry-Karte erst nach einem Neustart mit aktivem "
-         "Overlay; danach sudo owlbox-install erneut ausführen, das trägt ALSA-Gerät und Mixer "
-         "automatisch in config.yaml ein (Abschnitt „OwlBox-Software installieren“). Zeigt "
+         "Overlay. Danach sudo owlbox-stage sound ausführen: es zeigt Karte und Mixer an; "
+         "config.yaml trägt install.sh nicht selbst ein (ggf. von Hand anpassen). Zeigt "
          "aplay -l „no soundcards found“ dauerhaft: falsches Overlay für den Chip - der Amp2 "
          "braucht dtoverlay=hifiberry-dacplus (TAS5756M-Chip, auf einem Pi 5 stattdessen "
          "hifiberry-dacplus-std, noch nicht an echter Pi-5-Hardware verifiziert), nicht "
@@ -589,8 +605,8 @@ story.append(spec_table(
          "prüfen, ob Adresse 0x4d (TAS5756M/Amp2) oder 0x1b (TAS5713/Amp) antwortet."],
         ["Eingestellte Lautstärke wird nie gespeichert, zeigt immer 0", "audio.mixer_card in "
          "config.yaml prüfen - muss zur tatsächlichen, mit aplay -l ermittelten Kartennummer "
-         "passen (nicht nur audio.alsa_device). sudo owlbox-install erneut ausführen, trägt alle "
-         "drei Audio-Werte automatisch neu ein."],
+         "passen (nicht nur audio.alsa_device). install.sh trägt die Audio-Werte nicht ein; von "
+         "Hand anpassen (Karte und Mixer zeigt sudo owlbox-stage sound)."],
         ["Ton knackst/klingt fragmentiert (trotz sonst unauffälligem Signalweg)",
          "vc4-kms-v3d ohne ,noaudio registriert eine eigene, ungenutzte HDMI-Audio-ALSA-Karte, "
          "die mit dem I2S-Pfad des HiFiBerry kollidiert. grep -n dtoverlay=vc4-kms-v3d "

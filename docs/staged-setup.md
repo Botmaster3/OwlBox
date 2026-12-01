@@ -218,11 +218,13 @@ von Hand testen will, ohne `owlbox-stage` zu benutzen.
 `sudo owlbox-stage sound` prüft automatisch:
 
 1. **Keine HiFiBerry-Karte in `aplay -l`** → `config.txt` stimmt nicht.
-   Prüfen: `dtoverlay=hifiberry-dacplus` vorhanden, `dtparam=audio=on`
+   Prüfen: `dtoverlay=hifiberry-dacplus` vorhanden (auf dem Pi 5 stattdessen
+   `dtoverlay=hifiberry-dacplus-std`), `dtparam=audio=on`
    auskommentiert, `dtoverlay=vc4-kms-v3d` mit `,noaudio` - siehe
    [docs/hardware.md](hardware.md).
 2. **Mixer stumm/0%** → wird direkt erkannt und der Befehl zum Beheben
-   angezeigt (`amixer sset Digital 80% unmute`). Das ist keine
+   angezeigt (`amixer -c <Karte> sset Digital 80% unmute`, Karte aus
+   `aplay -l`). Das ist keine
    Hardware-Ursache, sondern ein Lautstärke-Zustand, der von einem
    vorherigen Lauf übrig geblieben sein kann.
 3. Sitzt beides richtig, aber es kommt trotzdem nichts: **Box stromlos

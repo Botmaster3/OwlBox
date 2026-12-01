@@ -50,10 +50,10 @@ audio:
 
 rfid:
   reader: mfrc522   # mfrc522 | simulated
-  # Real hardware SPI0 (bus=0, device=0/CE0, BCM 11/10/9/8/7) - free on the
-  # standard hardware, the DSI display doesn't use SPI0, and SPI1 stays
-  # reserved for the HiFiBerry's I2S audio. Only the reset pin below is a
-  # plain GPIO. See docs/hardware.md for the exact wiring.
+  # Real hardware SPI0 (bus=0, device=0/CE0, BCM 11/10/9/8/7). The DSI display
+  # doesn't use SPI0. The HiFiBerry Amp2 uses I2S on BCM 18-21 (not SPI1) and
+  # I2C on BCM 2/3, so these pins don't clash with the RC522. Only the reset pin
+  # below is a plain GPIO. See docs/hardware.md for the exact wiring.
   reset_pin: 26      # BCM numbering - verify against your display's pinout, see docs/hardware.md
   poll_interval: 0.15
   # A tag must be missing for this many consecutive polls before it counts as "removed"
@@ -64,16 +64,16 @@ gpio:
   # Master switch for the physical buttons/rotary encoders only. Turning this
   # off (unlike the global `simulate` above) keeps real audio playback working,
   # which is what makes a staged bring-up possible when hunting an audio
-  # problem - see docs/audio-troubleshooting.md and `sudo owlbox-audio-stage`.
+  # problem - see docs/staged-setup.md and `sudo owlbox-stage`.
   enabled: true
-  # BCM pin numbers, chosen to avoid HiFiBerry's I2S pins (18/19/20/21), I2C (2/3),
-  # and the display's own pins incl. its always-on (never wired) touch controller,
-  # which claims GPIO17 as an interrupt pin regardless - see docs/hardware.md.
+  # BCM pin numbers, chosen to avoid HiFiBerry's I2S pins (18/19/20/21) and I2C
+  # (2/3). Historical: the earlier SPI display claimed GPIO17 as a touch
+  # interrupt (pendown); the current DSI display doesn't - see docs/hardware.md.
   button_next: 5
   button_prev: 6
-  # GPIO1, not 17 (see above) - conventionally reserved for a HAT ID EEPROM, but
-  # genuinely free here since the HiFiBerry is configured via a manual dtoverlay
-  # line rather than EEPROM auto-detection.
+  # GPIO1 (physical pin 28). Historical reason: the earlier SPI display used
+  # GPIO17. GPIO1 is ID_SC, conventionally reserved for a HAT ID EEPROM; whether
+  # the Amp2 has one is still open (see docs/hardware.md).
   encoder_clk: 1
   encoder_dt: 27
   encoder_switch: 22
@@ -86,11 +86,11 @@ gpio:
   seek_hold_seconds: 0.4
   # Seconds seeked per repeat tick while next/prev is held past seek_hold_seconds.
   seek_step_seconds: 10
-  # BCM pin driving the display backlight for software-PWM dimming, via a driver
-  # transistor (a Pi GPIO can't source the backlight's current directly) - see
-  # docs/hardware.md. Required hardware, not optional. Only set to null if the
-  # backlight is (against the standard build) still wired straight to 3.3V -
-  # the brightness slider in Einstellungen has no effect until this is set.
+  # Fallback only: BCM pin for software-PWM backlight dimming via a driver
+  # transistor (old GPIO13 approach, see docs/hardware.md). The current DSI
+  # display's brightness runs through the sysfs backlight
+  # (/sys/class/backlight/...), which needs no wire, so this pin is used only
+  # when no sysfs backlight device is found.
   backlight_pin: 13
   # Second KY-040 rotary encoder, dedicated to brightness - required hardware.
   # Turning it (or the slider in Einstellungen) is the only way brightness

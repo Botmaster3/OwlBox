@@ -87,12 +87,11 @@ bullets([
     "dokumentierte Pi 3B+; dessen vollständig verifiziertes Setup ist noch in der Git-Historie "
     "dieser Datei zu finden. Noch NICHT an echter Hardware verifiziert.",
     "HiFiBerry Amp2 (I2S-Verstärker-HAT, TAS5756M-Chip) - sitzt wegen des Kühlkörpers NICHT mehr "
-    "direkt gestapelt auf dem 40-Pin-Header, sondern hängt über eine eigene Adapter-Platine dran, "
-    "per Jumperkabel wie RC522/Taster/Encoder auch (siehe Kapitel 3). Noch NICHT an echter "
-    "Hardware verifiziert.",
+    "direkt gestapelt auf dem 40-Pin-Header, sondern hochkant über Nano HAT Hacker und "
+    "Winkel-Wannenstecker (Wanne OBEN, siehe Kapitel 3.2). Noch NICHT an echter Hardware verifiziert.",
     "RC522 RFID-Modul (SPI, 13,56 MHz)",
     "Waveshare 5″ DSI Capacitive Touch Display (Modell 5-DSI-TOUCH-A, 720×1280, DSI-Flachbandkabel "
-    "für Bild und Touch, plus 4 Jumperkabel für Strom/I2C, siehe unten). Ersetzt das früher hier "
+    "für Bild und Touch, optional 2 Jumperkabel für Strom (5 V, GND) laut Waveshare, siehe unten). Ersetzt das früher hier "
     "dokumentierte offizielle Raspberry-Pi-7″-Touch-Display (800×480); dessen Anleitung ist noch "
     "in der Git-Historie dieser Datei zu finden, falls je wieder gebraucht. Noch NICHT an echter "
     "Hardware verifiziert, siehe Kapitel 1.1.",
@@ -126,41 +125,34 @@ story.append(note_box(
 p(
     "Wie beim bisherigen Display sitzt es <b>nicht</b> auf dem 40-Pin-Header - Bild und Touch "
     "laufen über das DSI-Flachbandkabel (eigener Steckplatz auf dem Pi, neben den HDMI-Buchsen), "
-    "keine Steckplatz-Kollision mit dem HiFiBerry (der auf diesem Aufbau ohnehin nicht mehr direkt "
-    "auf dem 40-Pin-Header sitzt, sondern über eine Adapter-Platine läuft, siehe Kapitel 3)."
+    "keine Steckplatz-Kollision mit dem HiFiBerry (der über Nano HAT Hacker und Wannenstecker am "
+    "40-Pin-Header hängt, siehe Kapitel 3.2)."
 )
 p(
-    "Die Adapter-/Power-Platine des Displays braucht vermutlich weiterhin 4 Jumper-/Dupont-Kabel "
-    "zum Pi (Strom + I2C für den Touch-Controller), analog zum bisherigen Display:"
+    "Strom für das Display (Ist-Stand): optional 5 V an Pin 4 und GND an Pin 20 - nur falls das "
+    "Waveshare-Handbuch das verlangt. Kein SDA/SCL vom Display an Pin 3/5."
 )
 story.append(spec_table(
     [
-        ["Display-Adapterplatine", "Pi-Pin (BCM)", "Zweck"],
-        ["5V", "Pin 2 oder Pin 4", "Stromversorgung"],
-        ["GND", "Pin 6 (oder jeder andere GND-Pin)", "Masse"],
-        ["SDA", "Pin 3 (GPIO2)", "I2C-Datenleitung (Touch-Controller)"],
-        ["SCL", "Pin 5 (GPIO3)", "I2C-Taktleitung (Touch-Controller)"],
+        ["Display", "Pi-Pin (physisch)", "Zweck"],
+        ["5V", "Pin 4", "Stromversorgung (optional, nur falls laut Waveshare nötig)"],
+        ["GND", "Pin 20", "Masse (optional, zusammen mit 5V)"],
     ],
     col_widths=[55 * mm, 55 * mm, 50 * mm],
 ))
 story.append(note_box(
-    "Bitte gegen das Waveshare-eigene Handbuch/Wiki prüfen, sobald das Display da ist - diese "
-    "Tabelle ist vom bisherigen Display übernommen (gleiches Funktionsprinzip: DSI + separate "
-    "Stromversorgung + I2C-Touch), aber nicht produktspezifisch bestätigt.",
+    "Bitte gegen das Waveshare-eigene Handbuch prüfen, sobald das Display da ist - die Tabelle "
+    "oben ist nicht produktspezifisch bestätigt. Ob der Touch ohne SDA/SCL-Verbindung zum Pi "
+    "funktioniert, ist ungeprüft und am Gerät zu klären.",
     kind="warn",
-))
-story.append(note_box(
-    "Kein Konflikt mit dem HiFiBerry, obwohl GPIO2/3 dieselben Pins sind, die er für seine eigene "
-    "I2C-Steuerung nutzt: I2C ist ein echter Mehrgeräte-Bus, mehrere Chips teilen sich Takt-/"
-    "Datenleitung problemlos, solange sie unterschiedliche Adressen haben - vorausgesetzt, der "
-    "Touch-Controller dieses Displays sitzt tatsächlich auch auf I2C."
 ))
 p(
     "(Hinweis aus dem früheren, direkt gestapelten Aufbau, hier nur noch der Vollständigkeit "
     "halber: säße der HiFiBerry doch einmal wieder direkt auf dem 40-Pin-Header und die Pins "
     "dadurch von oben nicht mehr mit Dupont-Kabeln erreichbar, würde ein GPIO-Stacking-Header "
     "[Extra-Höhe, mit durchgeführten Pins] zwischen Pi und HiFiBerry das lösen. Auf dem aktuellen "
-    "Aufbau nicht relevant, da der HiFiBerry ohnehin über die Adapter-Platine läuft, s. Kapitel 3.)"
+    "Aufbau nicht relevant, da der HiFiBerry ohnehin über Nano HAT Hacker und Wannenstecker "
+    "angeschlossen ist, s. Kapitel 3.2.)"
 )
 story.append(note_box(
     "Overlay laut Waveshare-Wiki (waveshare.com/wiki/5-DSI-TOUCH-A - nicht direkt erreichbar "
@@ -182,9 +174,8 @@ story.append(spec_table(
         ["I2S LRCLK", "19", "HiFiBerry"],
         ["I2S PCM_DIN (Eingang am Pi)", "20", "HiFiBerry (vom Amp2 ungenutzt)"],
         ["I2S PCM_DOUT (Audiodaten zum Amp)", "21", "HiFiBerry"],
-        ["I2C SDA", "2", "HiFiBerry (Amp-Steuerung) und Display-Touch-Controller - gemeinsam am "
-         "selben I2C-Bus, kein Konflikt (unterschiedliche Adressen), s.o."],
-        ["I2C SCL", "3", "HiFiBerry (Amp-Steuerung) und Display-Touch-Controller, s.o."],
+        ["I2C SDA", "2", "HiFiBerry (Amp-Steuerung); Display ohne SDA/SCL-Verbindung, s.o."],
+        ["I2C SCL", "3", "HiFiBerry (Amp-Steuerung)"],
         ["SPI0 SCLK/MOSI/MISO/CE0", "11 / 10 / 9 / 8", "RC522 (Hardware-SPI, s. Kapitel 5)"],
         ["SPI0 CE1", "7", "frei (nicht genutzt - der RC522 braucht nur CE0)"],
         ["RC522 RST", "26", "RC522 (rfid.reset_pin)"],
@@ -229,8 +220,8 @@ story.append(parts_table([
 h2("Audio (Kapitel 3)")
 story.append(parts_table([
     ["HiFiBerry Amp2", "I2S-Verstärker-HAT, TAS5756M-Chip, Class-D, 2 Kanäle. Sitzt wegen des "
-     "Kühlkörpers nicht mehr direkt auf dem 40-Pin-Header, sondern hängt per Jumperkabel an der "
-     "Adapter-Platine (s. Kapitel 3.2).", "1×"],
+     "Kühlkörpers nicht mehr direkt auf dem 40-Pin-Header, sondern hochkant über Nano HAT Hacker "
+     "und Winkel-Wannenstecker (s. Kapitel 3.2).", "1×"],
     ["Passivlautsprecher", "Impedanz/Belastbarkeit gegen das Amp2-Datenblatt prüfen (typ. "
      "4-8Ω).", "2×"],
     ["Lautsprecherkabel, 2-adrig", "Querschnitt ≥ 0,75mm² / AWG18 (reicht für 15W/4Ω); bei "
@@ -246,9 +237,9 @@ story.append(note_box(
 story.append(parts_table([
     ["Waveshare 5″ DSI Capacitive Touch Display", "Modell 5-DSI-TOUCH-A, 720×1280, kapazitiver "
      "Touch, Aluminiumgehäuse. Bild+Touch über eigenes DSI-Flachbandkabel (Lieferumfang), "
-     "zusätzlich 4 Jumperkabel für Strom/I2C.", "1×"],
-    ["Jumperkabel, Dupont female-female", "Für Display-Strom (5V, GND) und I2C-Touch (SDA, "
-     "SCL) zwischen Display-Adapterplatine und Pi-GPIO-Header.", "4×"],
+     "optional 2 Adern (5 V, GND) laut Waveshare-Handbuch, kein SDA/SCL.", "1×"],
+    ["Jumperkabel, Dupont female-female", "Nur falls laut Waveshare nötig: 5 V an Pin 4, "
+     "GND an Pin 20.", "2×"],
 ]))
 
 h2("RFID (Kapitel 5)")
@@ -271,20 +262,16 @@ story.append(parts_table([
      "Nachtmodus um.", "1×"],
 ]))
 
-h2("Verkabelung & Adapter-Platine (Kapitel 3.2)")
+h2("Verkabelung Amp2 & Bedienteile (Kapitel 3.2)")
 story.append(parts_table([
-    ["Lochraster-Platine", "Trägt die 40-Pin-Buchsenleiste für den Amp2 plus die "
-     "Jumperkabel-Anschlüsse für RC522/Taster/Encoder - eigenverdrahtet, kein fertiges "
-     "Produkt.", "1×"],
-    ["40-Pin-Buchsenleiste (2×20, 2,54mm), zum Auflöten", "Nimmt den Amp2 als vollständiges "
-     "40-Pin-HAT auf - anders als RC522/Taster/Encoder lässt sich der Amp2 nicht einzeln per "
-     "Jumperkabel verdrahten.", "1×"],
-    ["Jumperkabel, Dupont male-female", "Verbindet die 40-Pin-Buchsenleiste der "
-     "Adapter-Platine mit dem 40-Pin-Header des Pi.", "40×"],
-    ["Litze, AWG20 oder dicker (für 5V/GND des Amp2)", "Der Amp2 zieht seine komplette "
-     "Lautsprecher-Ausgangsleistung direkt aus der 5V-Schiene (Class-D) - bei "
-     "Zimmerlautstärke durchaus über 1A. Dünne Standard-Jumperkabel sind dafür nicht "
-     "ausgelegt.", "kurz, je 2×"],
+    ["Gerade 2×20-Buchse", "Sitzt auf dem 40-Pin-Header des Pi 5 (siehe Kapitel 3.2).", "1×"],
+    ["Pimoroni Nano HAT Hacker", "Verbindet seine beiden Lochfelder 1:1, alle 40 Pins gehen "
+     "durch.", "1×"],
+    ["Winkel-Wannenstecker WSC40 (40-pol., 90°)", "Kommt OBEN auf den Nano HAT Hacker, "
+     "Steckseite zum Amp2. Nie von unten einlöten.", "1×"],
+    ["DuPont-2×20-Gehäuse", "Für die Bedienteile (RC522, Taster, Encoder) auf den "
+     "durchgehenden Stiften vorn am Amp2. Belegung laut Lötplan (X3–X8).", "1×"],
+    ["Multimeter", "Pflicht-Prüfung vor dem ersten Einschalten (siehe Kapitel 3.2).", "1×"],
 ]))
 story.append(note_box(
     "Nach dem Zusammenbau prüfen: vcgencmd get_throttled sollte 0x0 zeigen (keine "
@@ -293,7 +280,7 @@ story.append(note_box(
 
 h2("Werkzeug (nicht Teil der Stückliste, aber sinnvoll)")
 bullets([
-    "Lötkolben + Lötzinn (für die 40-Pin-Buchsenleiste auf der Adapter-Platine)",
+    "Lötkolben + Lötzinn (für den Winkel-Wannenstecker auf dem Nano HAT Hacker, Kapitel 3.2)",
     "Abisolierzange (für die Lautsprecher- und Netzteil-Adern)",
     "Multimeter (Polaritäts-/Kurzschlussprüfung vor dem ersten Einschalten)",
     "microSD-Kartenleser (zum Flashen des OS-Images, falls nicht schon vorhanden)",
@@ -319,8 +306,9 @@ story.append(note_box(
     "dtoverlay=hifiberry-amp ist speziell für den TAS5713 und funktioniert mit dem Amp2 nicht: der "
     "Kernel spricht dann die falsche I2C-Adresse an, aplay -l zeigt „no soundcards found“ - äußert "
     "sich als Lautstärke, die sich nie ändert (bleibt bei 0). Zum Nachprüfen, welcher Chip verbaut "
-    "ist: i2cdetect -y 1 - Adresse 0x4d antwortet beim TAS5756M/Amp2 (hifiberry-dacplus), Adresse "
-    "0x1b beim TAS5713 vom Amp/Amp+ (hifiberry-amp).",
+    "ist: i2cdetect -y 1. Bei 0x4d (TAS5756M/Amp2, hifiberry-dacplus) heißt UU: Treiber aktiv "
+    "(richtig); 4d: Chip antwortet, Treiber nicht geladen (Overlay prüfen); --: Amp2 antwortet "
+    "nicht. 0x1b steht für den TAS5713 vom Amp/Amp+ (hifiberry-amp).",
 ))
 p("Nach einer Overlay-Änderung neu starten - dabei verschiebt sich meist auch die Kartennummer.")
 p(
@@ -332,8 +320,9 @@ p(
     "Boards „PCM“ oder „Master“) <b>und audio.mixer_card</b> (nur die Kartennummer, ohne hw:/,0)."
 )
 story.append(note_box(
-    "Alle drei müssen zur selben Karte passen - install.sh trägt sie bei der automatischen "
-    "Erkennung mittlerweile alle drei ein, aber wer das von Hand einträgt, vergisst leicht "
+    "Alle drei müssen zur selben Karte passen. install.sh trägt sie NICHT ein: stage.sh zeigt "
+    "Karte und Mixer an (owlbox-stage sound), config.yaml ggf. von Hand anpassen. Wer das von "
+    "Hand einträgt, vergisst leicht "
     "mixer_card: bleibt die auf ihrem Standardwert \"0\" stehen während die HiFiBerry tatsächlich "
     "auf einer anderen Kartennummer läuft, zielt jede Lautstärkeabfrage/-änderung ins Leere - "
     "äußert sich als „eingestellte Lautstärke wird nie gespeichert, zeigt immer 0“.",
@@ -443,19 +432,29 @@ story.append(note_box(
     kind="warn",
 ))
 
-h2("3.2 Nicht mehr direkt aufgesteckt: Anschluss über Adapter-Platine")
+h2("3.2 Anschluss über Nano HAT Hacker und Wannenstecker")
 story.append(note_box(
     "Dieser Abschnitt ist noch NICHT an echter Hardware verifiziert.",
     kind="warn",
 ))
 p(
     "Wegen des Kühlkörpers auf dem Pi 5 sitzt der Amp2 nicht mehr direkt gestapelt auf dem "
-    "40-Pin-Header, sondern hängt über Jumperkabel an einer eigenen, separat verdrahteten "
-    "Adapter-Platine - demselben Eigenbau-Muster (Lochraster + Jumperkabel), das dieses Projekt "
-    "für RC522/Taster/Encoder schon einsetzt (docs/hat-wiring.html, dort aber noch nicht auf "
-    "diesen Aufbau aktualisiert). Der Amp2 selbst bleibt unverändert - es ändert sich nur, wie "
-    "seine Pins den Pi erreichen."
+    "40-Pin-Header, sondern steht hochkant daneben. Der Aufbau, alle 40 Pins gehen 1:1 durch:"
 )
+bullets([
+    "<b>Gerade 2×20-Buchse</b> auf dem Pi 5.",
+    "<b>Pimoroni Nano HAT Hacker</b> darauf, der seine beiden Lochfelder 1:1 verbindet.",
+    "<b>Winkel-Wannenstecker WSC40</b> (40-pol., 90°) <b>OBEN</b> auf dem Nano HAT Hacker "
+    "(Seite weg vom Pi), im äußeren Lochfeld, Steckseite nach außen zum Amp2.",
+    "Der <b>Amp2</b> steckt hochkant mit seiner 2×20-Buchse in der Wanne.",
+])
+story.append(note_box(
+    "Den Wannenstecker NIE von unten einlöten. Von unten eingelötet kommen die beiden "
+    "Stiftreihen am Amp2 vertauscht an: Amp2-Pin 2 mit 5 V landet auf Pi-Pin 1 (3,3 V). So wurde "
+    "ein Pi 5 zerstört. Kodiernut und Dreieck auf der Wanne taugen nicht zur Orientierung, nur "
+    "die Messung.",
+    kind="warn",
+))
 story.append(spec_table(
     [
         ["HiFiBerry Amp2", "Pi-Pin (BCM)", "Zweck"],
@@ -471,25 +470,37 @@ story.append(spec_table(
 story.append(spec_table(
     [
         ["HiFiBerry Amp2", "Pi-Pin (physisch)", "Zweck"],
-        ["5V", "Pin 2 UND Pin 4", "Versorgung des kompletten Verstärkers inkl. Lautsprecherausgang"],
+        ["5V", "Pin 2 UND Pin 4", "5 V vom Amp2 zum Pi (der Amp2 selbst bezieht seinen Strom über die Hohlbuchse)"],
         ["GND", "mind. 1-2 GND-Pins (z.B. 6, 9, 14)", "Masse"],
     ],
     col_widths=[45 * mm, 55 * mm, 60 * mm],
 ))
 story.append(note_box(
-    "Wichtig, unabhängig von echter Hardware ableitbar (Elektrotechnik, nicht projektspezifisch "
-    "getestet): Anders als bei RC522/Tastern/Encodern, die nur Milliampere-Signalpegel führen, "
-    "zieht der Amp2 seine komplette Lautsprecher-Ausgangsleistung direkt aus der 5V-Schiene "
-    "(Class-D-Verstärker) - bei Zimmerlautstärke können das ohne Weiteres über 1A sein, "
-    "kurzzeitig bei Bässen/hoher Lautstärke auch mehr. Für diese eine Verbindung NICHT dieselben "
-    "dünnen Jumper-/Dupont-Kabel wie für RC522/Taster/Encoder verwenden (typischerweise nur für "
-    "&lt; 1A ausgelegt): beide 5V-Pins UND mehrere GND-Pins parallel nutzen, wenn möglich kurze, "
-    "dickere Leitungen (z.B. AWG 20 oder dicker) für genau diese beiden Adern. Nach dem "
-    "Zusammenbau prüfen: vcgencmd get_throttled sollte 0x0 zeigen (keine Unterspannung); bei "
-    "hörbarem Verzerren/Aussetzern unter Last zuerst hier ansetzen. Kein 3.3V-Pin nötig - der "
-    "Amp2 hat kein ID_SD/ID_SC-EEPROM (der Overlay wird manuell eingetragen, s.o.). Die genaue "
-    "Stromaufnahme steht im Datenblatt des Amp2 (HiFiBerry-eigene Seite) - vor dem endgültigen "
-    "Verkabeln dort noch einmal gegenprüfen.",
+    "Stromfluss: Das Netzteil (18 V; bei 4-Ω-Lautsprechern 12–18 V, nie über 24 V) steckt an der "
+    "Hohlbuchse des Amp2. Die Lautsprecherleistung kommt aus diesem Netzteil. Der Amp2 speist "
+    "darüber den Pi über Pin 2/4 mit 5 V; Pi 5, Lüfter, Display und RC522 hängen an dieser "
+    "Versorgung. Nie zusätzlich USB-C am Pi. Nach dem Zusammenbau prüfen: vcgencmd get_throttled "
+    "sollte 0x0 zeigen (keine Unterspannung); bei hörbarem Verzerren/Aussetzern unter Last zuerst "
+    "hier ansetzen. Die genaue Belastbarkeit steht im Datenblatt des Amp2 (HiFiBerry-eigene "
+    "Seite) - vor dem endgültigen Verkabeln dort noch einmal gegenprüfen.",
+    kind="warn",
+))
+p(
+    "Bedienteile (RC522, Taster, Encoder) hängen an einem DuPont-2×20-Gehäuse auf den durchgehenden "
+    "Stiften vorn am Amp2. Die Belegung steht im Lötplan (X3–X8); der Ist-Stand ist dort "
+    "maßgeblich."
+)
+story.append(note_box(
+    "Pflicht vor dem ersten Einschalten (Kurzfassung, ersetzt nicht die Anleitung): Jedes Mal, "
+    "wenn Wannenstecker, Nano HAT Hacker, Amp2 oder DuPont-Stecker gelötet oder gesteckt wurden, "
+    "Multimeter-Prüfung mit abgezogenem Pi. Vollständig mit allen Messpunkten: "
+    "docs/hardware/amp2-halterung/LIESMICH.md, Abschnitt „Pflicht vor dem ersten Einschalten“, "
+    "Schritte 0–7. Kurz: 0 Pin 1 am Pi markieren. 1 Lötbrücken messen (nichts darf piepen). "
+    "2 Durchgang ohne Strom (1→1, 3→3, 12→12, 35→35, 40→40 piepen; 1→2, 2→1, 3→4 nicht). "
+    "3 Netzteilpolarität am Winkelstecker messen: etwa 18 V OHNE Minuszeichen; steht ein Minus "
+    "davor, Netzteil ab. 4 Spannung ohne Pi: nur Pin 2 und 4 etwa 5 V, alle anderen höchstens "
+    "3,6 V. 5 DuPont-Stecker ohne Strom durchmessen. 6 Pi erst danach aufstecken. "
+    "7 Nie gleichzeitig USB-C am Pi und Netzteil am Amp2.",
     kind="warn",
 ))
 
@@ -570,14 +581,10 @@ p(
 story.append(note_box(
     "Historischer Hintergrund zum Lautstärke-Encoder auf GPIO1 statt GPIO17: Das frühere "
     "SPI-Display beanspruchte zusätzlich zu SPI0/CE0/CE1 auch GPIO17 als Interrupt-Pin "
-    "(„pendown“) für den (nie verdrahteten) Touch-Controller - fest im damaligen Overlay "
-    "einprogrammiert, unabhängig davon, ob Touch physisch angeschlossen war. Deshalb liegt der "
-    "Lautstärke-Encoder-CLK auf GPIO1 (ID_SC, konventionell für ein HAT-ID-EEPROM reserviert, "
-    "hier aber echt frei, da der HiFiBerry ohnehin per manueller dtoverlay-Zeile statt "
-    "EEPROM-Erkennung konfiguriert wird). Mit dem neuen DSI-Display ist GPIO17 jetzt wieder frei "
-    "- die Verkabelung bleibt hier trotzdem auf GPIO1, um nicht ohne Grund vom dokumentierten "
-    "Standard abzuweichen; wer umverkabeln will, kann gpio.encoder_clk in config.yaml frei auf "
-    "GPIO17 umstellen."
+    "(„pendown“) für den Touch-Controller - fest im damaligen Overlay einprogrammiert. Deshalb "
+    "liegt der Lautstärke-Encoder-CLK auf GPIO1 (Pin 28). GPIO1 ist ID_SC, konventionell für ein "
+    "HAT-ID-EEPROM reserviert; ob der Amp2 darauf ein ID-EEPROM hat, ist noch offen (s. docs/hardware.md). "
+    "GPIO17 ist heute der Taster des Helligkeits-Encoders (Kapitel 7)."
 ))
 p(
     "An echter Hardware bestätigt: Der RC522-Reset-Pin läuft über lgpio (owlbox/rfid/"

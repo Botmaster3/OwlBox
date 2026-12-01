@@ -14,6 +14,7 @@
 show_amp = true;          // Amp2 + Halterung + Stecker zeigen
 show_cooler = true;
 cut_x = -1;               // >= 0: nur eine 1 mm dünne Scheibe bei dieser X-Position zeigen (Schnitt)
+nur = "";                 // nur Teile dieser Farbe ausgeben (für den Export je Farbe, z. B. für Bilder)
 
 $fn = 28;
 p = 2.54;
@@ -23,7 +24,8 @@ row_odd = -4.77;          // Y der Reihe mit Pin 1,3,5 …
 fin_bottom = 16;          // Unterkante Lamellen über der Pi-Platine (Herstellerzeichnung: 49 mm ab Kühlerboden, gesamt 60 mm ab Alu-Platte)
 
 module P(c) {
-    if (cut_x >= 0) intersection() { color(c) children(); color(c) translate([cut_x - 0.5, -300, -300]) cube([1, 600, 600]); }
+    if (nur != "" && nur != c) { }
+    else if (cut_x >= 0) intersection() { color(c) children(); color(c) translate([cut_x - 0.5, -300, -300]) cube([1, 600, 600]); }
     else color(c) children();
 }
 module box(o, s) translate(o) cube(s);

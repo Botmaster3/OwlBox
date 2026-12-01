@@ -88,7 +88,7 @@ for (lab, p, col, k), pts in zip(rc, bundle(center, ws, D_SIG)):
 # ---- Taster und KY-040 (gemeinsam nach vorne, dann aufgeteilt)
 ky = [("CLK", 28, "gelb", -2), ("DT", 13, "grün", -1), ("SW", 15, "blau", 0), ("+", 17, "orange", 1), ("GND", 39, "schwarz", 2)]
 tw = [("Weiter Signal", 29, "rot", V(33.2, -42.5, 40.2)), ("Weiter GND", 30, "schwarz", V(39.5, -40, 40.2))]
-tz = [("Zurück Signal", 31, "rot", V(-40.8, -42.5, 40.2)), ("Zurück GND", 34, "schwarz", V(-34.5, -40, 40.2))]
+tz = [("Zurück Signal", 31, "rot", V(-40.8, -42.5, 40.2)), ("Zurück GND", 30, "schwarz", V(-34.5, -40, 40.2))]
 trunk = [(46, -38 + H, -12), (48, -45, -5), (47, -50, 4), (46, -50, 30), (40, -50, 37)]
 c = [V(*x) for x in trunk]; N, B = frames(c)
 order = [("tw", x) for x in tw] + [("ky", x) for x in ky] + [("tz", x) for x in tz]

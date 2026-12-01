@@ -1,9 +1,10 @@
 # Hardware-Aufbau
 
 **Für genau die unten stehende Standardhardware macht `scripts/install.sh`
-inzwischen alle Software-Schritte auf dieser Seite automatisch** (HiFiBerry-
-Overlay in `config.txt`, ALSA-Gerät/Mixer erkennen, Kiosk-Autostart ohne
-Desktop-Umgebung, ein paar Boot-Zeit-Trimms) - einfach zweimal mit einem
+inzwischen die meisten Software-Schritte auf dieser Seite automatisch** (HiFiBerry-
+Overlay in `config.txt`, Kiosk-Autostart ohne Desktop-Umgebung, ein paar
+Boot-Zeit-Trimms). Soundkarte und Mixer trägt es **nicht** in `config.yaml` ein:
+`stage.sh` zeigt Karte/Mixer an, `config.yaml` ggf. von Hand anpassen. Einfach zweimal mit einem
 Neustart dazwischen laufen lassen, siehe README. Diese Seite bleibt trotzdem
 die vollständige Referenz: für abweichende Hardware, zum Nachvollziehen, was
 das Skript eigentlich tut, oder falls ein automatischer Schritt einmal
@@ -52,7 +53,7 @@ welcher Bauteil-Pin mit welcher Aderfarbe und welchem Querschnitt an welchen
 physischen Pin kommt. Erzeugt von `scripts/loetplan/build_loetplan.py`.
 **Achtung:** Der Amp2-Teil des Lötplans (Amp2-Buchse auf Lochraster, 5-V-Hauptleitung
 mit Spleißen, Stromrichtung „zum Amp2“) ist überholt. Für den Amp2 gilt der Aufbau mit Nano
-HAT Hacker und Wannenstecker unten und die Pflicht-Prüfung in
+HAT Hacker und Wannenstecker OBEN (Abschnitt „HiFiBerry Amp2“ weiter unten) und die Pflicht-Prüfung in
 `docs/hardware/amp2-halterung/LIESMICH.md`. Die Pin-Zuordnung der Bedienteile im Lötplan gilt weiter.
 
 **GPIO-Pinbelegung als Grafik**: `docs/owlbox-gpio-pinout.svg` zeigt den
@@ -161,25 +162,18 @@ und Touch laufen über das DSI-Flachbandkabel (eigener Steckplatz auf dem
 Pi, neben den HDMI-Buchsen), keine Steckplatz-Kollision mit dem HiFiBerry,
 der über Nano HAT Hacker und Wannenstecker am 40-Pin-Header hängt.
 
-Die Adapter-/Power-Platine des Displays braucht vermutlich weiterhin 4
-Jumper-/Dupont-Kabel zum Pi (Strom + I2C für den Touch-Controller), analog
-zum bisherigen Display:
+Strom für das Display: optional 5 V an Pin 4 und GND an Pin 20 - nur falls
+das Waveshare-Handbuch das verlangt. **Kein SDA/SCL vom Display an Pin 3/5.**
 
-| Display-Adapterplatine | Pi-Pin (BCM) | Zweck |
+| Display | Pi-Pin (physisch) | Zweck |
 |---|---|---|
-| 5V  | Pin 2 oder Pin 4 | Stromversorgung |
-| GND | Pin 6 (oder jeder andere GND-Pin) | Masse |
-| SDA | Pin 3 (GPIO2) | I2C-Datenleitung (Touch-Controller) |
-| SCL | Pin 5 (GPIO3) | I2C-Taktleitung (Touch-Controller) |
+| 5V  | Pin 4 | Stromversorgung (optional, nur falls laut Waveshare nötig) |
+| GND | Pin 20 | Masse (optional, zusammen mit 5V) |
 
 **Bitte gegen das Waveshare-eigene Handbuch/Wiki prüfen, sobald das Display
-da ist** - dieses Sandbox-Netzwerk konnte waveshare.com nicht direkt
-erreichen, die obige Tabelle ist aus dem bisherigen Display übernommen
-(gleiches Funktionsprinzip: DSI + separate Stromversorgung + I2C-Touch),
-aber nicht produktspezifisch bestätigt. Der I2C-Konflikt mit dem HiFiBerry
-bleibt aus demselben Grund wie bisher unkritisch (Mehrgeräte-Bus,
-unterschiedliche Adressen) - vorausgesetzt, der Touch-Controller dieses
-Displays sitzt tatsächlich auch auf I2C.
+da ist** - waveshare.com konnte von hier aus nicht direkt aufgerufen werden,
+die Tabelle oben ist nicht produktspezifisch bestätigt. Ob der Touch ohne
+SDA/SCL-Verbindung zum Pi funktioniert, ist ungeprüft und am Gerät zu klären.
 
 **Overlay**: Laut [Waveshare-Wiki](https://www.waveshare.com/wiki/5-DSI-TOUCH-A)
 (nicht direkt erreichbar, nur über Suchergebnisse geprüft - bitte
@@ -265,10 +259,11 @@ dimmt jetzt auch tatsächlich das Display sichtbar.
 | I2S LRCLK                       | 19      | HiFiBerry           |
 | I2S PCM_DIN (Eingang am Pi)     | 20      | HiFiBerry (vom Amp2 nicht genutzt, wird trotzdem verbunden) |
 | I2S PCM_DOUT (Audiodaten zum Amp) | 21    | HiFiBerry           |
-| I2C SDA                         | 2       | HiFiBerry (Amp-Steuerung) **und** Display-Touch-Controller - gemeinsam am selben I2C-Bus, kein Konflikt (unterschiedliche Adressen), s.o. |
-| I2C SCL                         | 3       | HiFiBerry (Amp-Steuerung) **und** Display-Touch-Controller, s.o. |
+| I2C SDA                         | 2       | HiFiBerry (Amp-Steuerung). Display ohne SDA/SCL-Verbindung, s.o. |
+| I2C SCL                         | 3       | HiFiBerry (Amp-Steuerung) |
 | SPI0 SCLK/MOSI/MISO/CE0         | 11/10/9/8 | RC522 (Hardware-SPI, s.u.) |
 | SPI0 CE1                        | 7       | **frei** (nicht genutzt - der RC522 braucht nur CE0) |
+| GPIO4 (Pin 7)                   | 4       | frei lassen - laut Auto-Pi-Lot-Wiki Mute des Amp2 (**nicht bestätigt**) |
 | RC522 RST                       | 26      | RC522 (`rfid.reset_pin`) |
 | Taster Weiter                   | 5       | Taster              |
 | Taster Zurück                   | 6       | Taster              |
@@ -280,7 +275,7 @@ dimmt jetzt auch tatsächlich das Display sichtbar.
 | Display-Backlight               | -       | läuft über Sysfs, kein GPIO mehr - ob die Helligkeits-Änderung über den Encoder unten physisch etwas bewirkt, ist noch offen, s.u. |
 | Helligkeits-Encoder CLK         | 23      | Helligkeits-Encoder |
 | Helligkeits-Encoder DT          | 12      | Helligkeits-Encoder |
-| Helligkeits-Encoder SW          | 17      | Helligkeits-Encoder - Nachtmodus-Umschalter (`gpio.brightness_encoder_switch`), s.u. **Offener Punkt:** laut HiFiBerry ist GPIO17 auf manchen Boards der Reset der Endstufe, s. Abschnitt „HiFiBerry Amp2" |
+| Helligkeits-Encoder SW          | 17      | Helligkeits-Encoder - Nachtmodus-Umschalter (`gpio.brightness_encoder_switch`), s.u. **Offener Punkt (vermutlich unkritisch):** laut HiFiBerry betrifft der Reset auf GPIO17 den Beocreate-DSP, nicht den Amp2; am Gerät prüfen, s. Abschnitt „HiFiBerry Amp2" |
 
 ## HiFiBerry Amp2
 
@@ -397,9 +392,10 @@ dann, den TAS5756M unter der TAS5713-I2C-Adresse anzusprechen, bekommt keine
 Antwort (`ASoC: error at snd_soc_component_probe ...: -5`), und `aplay -l`
 zeigt „no soundcards found“ - äußert sich am Gerät als Lautstärke, die sich
 nie ändert (bleibt bei 0). Zum Nachprüfen, welcher Chip tatsächlich verbaut
-ist: `i2cdetect -y 1` - antwortet Adresse `0x4d`, ist es der TAS5756M/Amp2
-(`hifiberry-dacplus`); antwortet stattdessen `0x1b`, ist es der TAS5713 vom
-Amp/Amp+ (`hifiberry-amp`). Nach einer Overlay-Änderung neu starten -
+ist: `i2cdetect -y 1`. Bei `0x4d` (TAS5756M/Amp2, `hifiberry-dacplus`) heißt
+`UU`: Treiber aktiv (richtig); `4d`: der Chip antwortet, der Treiber ist nicht
+geladen (Overlay prüfen); `--`: der Amp2 antwortet nicht. `0x1b` steht für den
+TAS5713 vom Amp/Amp+ (`hifiberry-amp`). Nach einer Overlay-Änderung neu starten -
 dabei verschiebt sich meist auch die von `aplay -l` gemeldete Kartennummer,
 siehe unten.
 
@@ -407,9 +403,10 @@ Danach mit `aplay -l` die Kartennummer der HiFiBerry ermitteln (z.B. `card 2:
 ...`) und mit `amixer -c <Kartennummer> scontrols` den Mixer-Namen prüfen -
 davon in `config.yaml` eintragen: `audio.mixer_control` (Amp/Amp2 nutzen
 meist `Digital`, manche Boards `PCM` oder `Master`) **und `audio.mixer_card`**
-(nur die Kartennummer, ohne `hw:`/`,0`). Beide müssen zur selben Karte passen -
-`install.sh` trägt sie bei der automatischen Erkennung mittlerweile ein, aber
-wer das von Hand einträgt, vergisst leicht `mixer_card`: bleibt die dann auf
+(nur die Kartennummer, ohne `hw:`/`,0`). Beide müssen zur selben Karte passen.
+`install.sh` trägt sie **nicht** ein: `stage.sh` (Stufe `sound`) zeigt Karte und
+Mixer an, `config.yaml` ggf. von Hand anpassen. Wer das von Hand einträgt, vergisst
+leicht `mixer_card`: bleibt die dann auf
 ihrem Standardwert `"0"` stehen während die HiFiBerry tatsächlich auf einer
 anderen Kartennummer läuft, zielt jede Lautstärkeabfrage/-änderung ins Leere -
 äußert sich als "eingestellte Lautstärke wird nie gespeichert, zeigt immer 0".
@@ -505,14 +502,13 @@ Signal-/Steuerleitungen:
 | SDA | GPIO2 | I2C-Datenleitung (Verstärkersteuerung, Lautstärke/Mute-Register) |
 | SCL | GPIO3 | I2C-Taktleitung (Verstärkersteuerung) |
 
-**Offener Punkt GPIO17:** Laut HiFiBerry ist GPIO17 auf manchen ihrer Boards
-der Reset der Endstufe; für den Amp2 ist GPIO17 dort nicht als belegt
-angegeben. `config/config.example.yaml` legt den Taster des
-Helligkeits-Encoders auf GPIO17 (`gpio.brightness_encoder_switch: 17`, auch
-der Standardwert in `owlbox/config.py`). Weil jetzt alle 40 Pins zum Amp2
-durchgehen, hängt dieser Pin elektrisch auch am Amp2. Ob das am Amp2
-unkritisch ist oder der Taster auf einen anderen Pin umziehen sollte, ist
-**noch nicht entschieden und nicht an echter Hardware geprüft**.
+**Offener Punkt GPIO17 (vermutlich unkritisch):** Laut HiFiBerry betrifft der
+Reset auf GPIO17 den Beocreate-DSP, nicht den Amp2. `config/config.example.yaml`
+legt den Taster des Helligkeits-Encoders auf GPIO17
+(`gpio.brightness_encoder_switch: 17`, auch der Standardwert in
+`owlbox/config.py`). Weil alle 40 Pins zum Amp2 durchgehen, hängt dieser Pin
+elektrisch auch am Amp2. **Am Gerät prüfen**; bis dahin bleibt der Taster auf
+GPIO17.
 
 **Offener Punkt GPIO1 (Pin 28):** Der Lautstärke-Encoder (CLK) liegt auf
 BCM 1 = ID_SC, die Leitung des HAT-ID-EEPROMs, die die Firmware beim Booten
