@@ -312,7 +312,7 @@ def overview():
         for (label, pin, color, gauge, *_r) in dev.get("optional", []):
             owner.setdefault(pin, []).append((dev["short"] + " (opt.)", label, color))
     for pin, label in AMP_PINS.items():
-        owner.setdefault(pin, []).insert(0, ("Amp2 über Wanne", label, "grau"))
+        owner.setdefault(pin, []).append(("Amp2 über Wanne", label, "grau"))   # Bauteil-Ader behält ihre Farbe
     used = {p: v[0][2] for p, v in owner.items()}
     width = 2 * PAD_X + 19 * PITCH
     svg = f'<svg viewBox="0 0 {width} {ROW_ODD_Y + 60}" class="plan" role="img" aria-label="Übersicht 40-Pin-Stecker">' \

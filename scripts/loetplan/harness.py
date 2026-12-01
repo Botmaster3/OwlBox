@@ -122,8 +122,8 @@ def harness_svg(WIRE):
     S2, S1 = (840, 250), (840, 520)
 
     # Bündel (vom Stamm nach außen)
-    n_all = len(WIRES)
-    bundle([X1, A], n_all, f"{n_all} Ltg · L1", (257, 404))
+    n_x1 = len({e[1] for w in WIRES for e in (w[1], w[2]) if e[0] == "X1"})   # Adern am Stecker X1
+    bundle([X1, A], n_x1, f"{n_x1} Ltg · L1", (257, 404))
     bundle([A, (300, 92), (372, 92)], 2, "2 · L2", (308, 200), "start")
     bundle([A, R], 19, "19 Ltg · L3", (385, 368))
     bundle([R, (470, 585), (520, 585)], 7, "7 Ltg · L4", (482, 490), "start")

@@ -44,7 +44,9 @@ window.renderView = async function (cfg) {
     x.fillStyle = '#1a2127'; x.font = `600 ${Math.round(21 * fs)}px DejaVu Sans`; x.fillText(l.text, tx, ty);
     if (l.sub) { x.font = `${Math.round(16 * fs)}px DejaVu Sans`; x.fillStyle = '#333'; x.fillText(l.sub, tx, ty + Math.round(21 * fs)); }
   });
-  return c.toDataURL('image/png');
+  const png = c.toDataURL('image/png');
+  r.dispose(); r.forceContextLoss();
+  return png;
 };
 window.ready = true;
 </script></body></html>

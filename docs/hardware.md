@@ -450,10 +450,11 @@ Der Aufbau, alle 40 Pins gehen 1:1 durch:
    verbindet.
 3. **Winkel-Wannenstecker WSC40** (40-pol., 90°) **oben** auf dem Nano HAT
    Hacker (Seite weg vom Pi), im äußeren Lochfeld, Steckseite nach außen zum
-   Amp2, gelötet auf der Unterseite.
+   Amp2. Der Stecker-Körper liegt oben, nur seine Beinchen werden auf der
+   Pi-Seite verlötet.
 4. Der **Amp2** steckt hochkant mit seiner 2×20-Buchse in der Wanne.
 
-**Den Wannenstecker nie von unten einlöten.** Von unten eingelötet kommen
+**Den Stecker-Körper nie unten (Pi-Seite) einsetzen.** So eingelötet kommen
 die beiden Stiftreihen am Amp2 vertauscht an - Amp2-Pin 2 mit 5 V landet auf
 Pi-Pin 1 (3,3 V). Genau das hat einen Pi 5 zerstört. Kodiernut und Dreieck
 auf der Wanne taugen nicht zur Orientierung, nur die Messung.

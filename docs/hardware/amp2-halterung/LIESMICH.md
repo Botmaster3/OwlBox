@@ -42,8 +42,8 @@ liegt nicht auf, sondern sitzt auf vier **Distanzhülsen** 6 mm über dem Rahmen
   aus der Fußmitte Richtung Pi (`stuetze_versatz`); Rahmen und Stütze aus einem älteren Druck passen
   deshalb nicht zusammen, beide neu drucken.
 - **Wannenstecker WSC40** (40-pol., 90°, RM 2,54) **oben** auf dem Nano HAT Hacker (Seite weg vom Pi),
-  im äußeren Lochfeld, Steckseite nach außen zum Amp2, gelötet auf der Unterseite. **Nicht von unten
-  einlöten:** Der Nano HAT Hacker verbindet seine beiden Lochfelder 1:1, von unten eingelötet kommen die
+  im äußeren Lochfeld, Steckseite nach außen zum Amp2. Der Stecker-Körper liegt oben, nur seine Beinchen gehen durch und werden
+  auf der Pi-Seite verlötet. **Den Stecker-Körper nie unten (Pi-Seite) einsetzen:** Der Nano HAT Hacker verbindet seine beiden Lochfelder 1:1, von unten eingelötet kommen die
   beiden Stiftreihen am Amp2 vertauscht an (Amp2-Pin 2 mit 5 V landet auf Pi-Pin 1 = 3,3 V). Genau das
   hat einen Pi 5 zerstört. Kodiernut und Dreieck auf der Wanne taugen nicht zur Orientierung, nur die
   Messung unten. Die 2×20-Buchse des Amp2 steckt bis zum Boden in der Wanne, mittig (sie hat in der Wanne
@@ -68,16 +68,18 @@ Füße des Schlittens laufen über diese ganze Länge (je 0,3 mm Luft), die Quer
 
 ## Pflicht vor dem ersten Einschalten
 
-Jedes Mal, wenn Wannenstecker, Nano HAT Hacker, Amp2 oder DuPont-Stecker neu gelötet oder gesteckt
-wurden. **Der Pi ist dabei nicht eingesteckt.** Der Amp2 versorgt den Pi über Pin 2/4 – ein vertauschter
+Mach diese Prüfung jedes Mal, wenn du Wannenstecker, Nano HAT Hacker, Amp2 oder DuPont-Stecker neu
+lötest oder steckst. **Der Pi bleibt dabei abgezogen.** Der Amp2 versorgt den Pi über Pin 2/4 – ein vertauschter
 oder versetzter Kontakt legt 5 V auf Pins, die nur 3,3 V vertragen. So ist schon ein Pi 5 kaputtgegangen.
 
 **Vorbereitung**
 - Multimeter: rote Messleitung in die Buchse „VΩ“, nie in „A“ oder „mA“. Durchgang (Lautsprechersymbol)
   vorher testen: Spitzen zusammenhalten, es muss piepen. Für Spannungen „V⎓“, Bereich 20 V oder Auto.
 - Ein kurzes Zirpen, das sofort aufhört, kommt von Kondensatoren und ist in Ordnung. Nur ein Dauerton
-  ist Durchgang. Im Zweifel auf Ohm umschalten: Durchgang heißt wenige Ohm, die stehen bleiben.
+  ist Durchgang. Im Zweifel auf Ohm umschalten: Ein echter Durchgang zeigt wenige Ohm, und der Wert bleibt stabil.
 - Netzteil mindestens 1 Minute abgezogen, Lautsprecher bis einschließlich Schritt 5 abgeklemmt.
+- Begriffe: **Buchse** = die gerade 2×20-Buchse unter dem Nano HAT Hacker (steckt später auf dem Pi).
+  **Wanne** = der Winkel-Wannenstecker WSC40 oben. **Hohlbuchse** = Strombuchse am Amp2.
 - In der Buchse misst es sich am besten mit einem eingesteckten Stück Stiftleiste oder einem DuPont-Stift.
 
 **0. Pin 1 markieren.** Nano HAT Hacker ohne Strom kurz auf den Pi stecken. Pin 1 des Pi ist die Ecke
@@ -98,20 +100,23 @@ die Buchse hat in der Wanne seitlich Spiel). Von der Buchse unten (Pi-Seite) zu 
 - darf nicht piepen: **1→2, 2→1, 3→4** (Reihen vertauscht), **1→3, 3→5, 40→38** (um eine Spalte versetzt)
 - Gegenprobe über die Masse: Buchse 6 piept mit Amp2 9, 14 und 39; Buchse 5 und Buchse 7 piepen
   **nicht** mit Amp2 6 oder 9. Sonst ist etwas vertauscht – nicht weitermachen.
-- an der Buchse: 1–2, 1–6, 2–6 und 4–6 dürfen keinen Dauerton geben. 2–4 piept (beides 5 V über den
-  Amp2). 1–17 darf piepen, muss aber nicht (hängt vom Amp2 ab), beides ist in Ordnung.
+- an der Buchse **kein** Dauerton zwischen 1–2, 1–6, 2–6, 4–6. **2–4 muss piepen** (beide führen 5 V
+  über den Amp2). 1–17 darf piepen oder nicht – beides ist in Ordnung.
 
-**3. Netzteilkabel: Polarität.** Der Winkelstecker steckt **nicht** am Amp2. Netzteil in die Einbaubuchse
-der Rückwand. Rote Messspitze in den Innenkontakt des Winkelsteckers (das Loch in der Mitte, notfalls mit
+**3. Netzteilkabel: Polarität.** Der Winkelstecker bleibt **vom Amp2 getrennt**. Netzteil an die
+Einbaubuchse der Rückwand anschließen und in die Steckdose stecken. Rote Messspitze in den Innenkontakt des Winkelsteckers (das Loch in der Mitte, notfalls mit
 einer dünnen Nadel an der Spitze), schwarze an die äußere Hülse: etwa **18 V (17–19 V) ohne Minuszeichen**.
-Steht ein Minus davor, sind die Adern vertauscht – nicht weitermachen. Netzteil ab.
+Zeigt das Multimeter ein Minuszeichen vor der Zahl, sind die Adern vertauscht – dann nicht weitermachen.
+Netzteil ab.
 
-**4. Spannung ohne Pi.** Winkelstecker an die Hohlbuchse des Amp2, Netzteil an (18 V, bei 4-Ω-Lautsprechern 12–18 V, nie über 24 V; hier 18 V / 3,33 A),
-Pi weiterhin nicht eingesteckt, schwarze Messspitze an Pin 6 der Buchse.
-- Pin 2 und Pin 4: etwa 5 V (4,9–5,3 V). **Selbstkontrolle:** Es müssen genau die beiden Kontakte am
-  Rückwand-Ende in der Reihe zur Wanne sein. Ist es ein anderes Paar, war die Zählung falsch – zurück zu 0.
+**4. Spannung ohne Pi.** Winkelstecker jetzt an die Hohlbuchse des Amp2. Der Pi bleibt abgezogen.
+Netzteil an (dein Netzteil: 18 V / 3,33 A; für 4-Ω-Lautsprecher 12–18 V, nie über 24 V).
+Schwarze Messspitze an Pin 6 der Buchse.
+- Pin 2 und Pin 4: etwa 5 V (4,9–5,3 V). **Kontrolle:** Die 5 V müssen an den beiden Kontakten am
+  Ende zur Rückwand liegen, in der Reihe zur Wanne. Liegen sie an einem anderen Paar, hast du falsch gezählt:
+  Netzteil ab und mit Schritt 0 neu anfangen.
 - an keinem anderen Kontakt 5 V, alle übrigen höchstens 3,6 V
-- die Werte an Pin 1 und Pin 17 notieren (0 V oder etwa 3,3 V, beides möglich). Dann Netzteil ab.
+- die Werte an Pin 1 und Pin 17 notieren. 0 V oder etwa 3,3 V sind beide in Ordnung (ohne Pi kommen die 3,3 V nur, wenn der Amp2 sie selbst erzeugt). Dann Netzteil ab.
 
 **5. DuPont-Stecker, erst ohne Strom.** Die Geräte (RC522, Display, Encoder, Taster) noch nicht anschließen.
 Stecker so aufstecken, dass er alle 40 Stifte deckt, an beiden Enden bündig, Pin 1 an Pin 1. Jede Ader am
@@ -135,7 +140,7 @@ Schrauben mit den Muttern einsetzen (Muttern nur handfest, die gedruckten Abstan
 **Nach dem ersten Start**
 - Grüne LED blinkt, das Bild kommt. An der Leiste: Pin 1 etwa 3,3 V, Pin 2/4 etwa 5 V.
 - `aplay -l` zeigt die HiFiBerry-Karte. `sudo i2cdetect -y 1` zeigt bei 0x4d **`UU`** (Treiber aktiv, richtig).
-  Steht dort `4d`, antwortet der Chip, aber der Treiber ist nicht geladen (Overlay prüfen); `--` heißt:
+  Steht dort `4d`, antwortet der Chip, aber der Treiber ist nicht geladen (in `/boot/firmware/config.txt` die Zeile `dtoverlay=hifiberry-dacplus-std` prüfen); `--` heißt:
   der Amp2 antwortet nicht.
 - Lasttest: Musik laut, Display hell, Lüfter läuft; dabei `watch -n1 vcgencmd get_throttled` – muss `0x0`
   bleiben. Ein anderer Wert heißt Unterspannung: Amp2-5-V-Ausgang reicht nicht, melden.
