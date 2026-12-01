@@ -480,12 +480,16 @@ ersten Einschalten" - diese Kurzfassung ersetzt sie nicht.
 1. **Lötbrücken** ohne Amp2: kein Kontakt der Buchse piept mit einem Nachbarn.
 2. **Durchgang mit Amp2, ohne Strom:** 1→1, 3→3, 12→12, 35→35, 40→40 piepen;
    1→2, 2→1, 3→4 (Reihen vertauscht) und 1→3, 40→38 (Spalte versetzt) nicht.
-3. **Spannung ohne Pi:** Netzteil an die Hohlbuchse des Amp2, gegen Pin 6:
+3. **Netzteilkabel: Polarität:** Winkelstecker noch nicht am Amp2, rote Spitze
+   in den Innenkontakt: etwa 18 V **ohne Minuszeichen**. Sonst nicht weitermachen.
+4. **Spannung ohne Pi:** Netzteil an die Hohlbuchse des Amp2, gegen Pin 6:
    genau Pin 2 und 4 (Rückwand-Ende, Reihe zur Wanne) etwa 5 V, sonst nirgends
-   5 V, alle übrigen höchstens 3,6 V. Dann Netzteil ab.
-4. **DuPont-Stecker** erst ohne Strom Ader für Ader durchmessen, dann mit
-   Netzteil (Geräte ab): RC522-3,3-V-Ader nie über 3,6 V.
-5. **Nie gleichzeitig** USB-C am Pi und Netzteil am Amp2.
+   5 V, alle übrigen höchstens 3,6 V. Werte an Pin 1 und 17 notieren. Netzteil ab.
+5. **DuPont-Stecker** erst ohne Strom Ader für Ader durchmessen, dann mit
+   Netzteil (Geräte ab): RC522-3,3-V-Ader und KY-040-„+“ nie über 3,6 V.
+6. **Pi aufstecken, ohne Strom:** Muttern handfest, keine Stiftreihe steht frei;
+   Amp2-Stift 6 piept gegen das Blech einer USB-Buchse.
+7. **Nie gleichzeitig** USB-C am Pi und Netzteil am Amp2.
 
 Erst danach den Pi aufstecken und einschalten.
 

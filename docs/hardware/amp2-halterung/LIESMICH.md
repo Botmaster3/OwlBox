@@ -66,6 +66,8 @@ Klemmt es, `hals_b` / Kopfmaße in der `.scad` um 0,1–0,2 mm verkleinern.
 Füße des Schlittens laufen über diese ganze Länge (je 0,3 mm Luft), die Querstege mit dem Pi sitzen
 5 mm vor der Rückwand. Für eine andere Lage `abstand_hinten` in der `.scad` ändern.
 
+![GPIO-Ecke: Wannenstecker oben auf dem Nano HAT Hacker](modell-adapter-wanne.png)
+
 ## Pflicht vor dem ersten Einschalten
 
 Mach diese Prüfung jedes Mal, wenn du Wannenstecker, Nano HAT Hacker, Amp2 oder DuPont-Stecker neu
@@ -84,7 +86,7 @@ oder versetzter Kontakt legt 5 V auf Pins, die nur 3,3 V vertragen. So ist schon
 
 **0. Pin 1 markieren.** Nano HAT Hacker ohne Strom kurz auf den Pi stecken. Pin 1 des Pi ist die Ecke
 am Ende **weg von USB/LAN**, in der Reihe **zur Pi-Mitte** (die Reihe am Platinenrand hat die geraden
-Pins; unten am Pi hat Pin 1 das eckige Lötauge). Die Ecke der Buchse über Pin 1 mit einem Stift markieren,
+Pins; auf der Unterseite des Pi hat Pin 1 das eckige Lötauge). Die Ecke der Buchse über Pin 1 mit einem Stift markieren,
 wieder abziehen. Damit gilt für die Buchse: Pin 1/2 am Ende zur Rückwand, **gerade Reihe zur Wanne hin**,
 ungerade Reihe zur Pi-Mitte. Am Amp2 (von der Display-Seite auf die Stifte gesehen): ungerade oben, gerade
 unten, Pin 1/2 rechts. Ab hier nur nach dieser Markierung zählen, nicht nach Grafiken.
@@ -121,7 +123,7 @@ Schwarze Messspitze an Pin 6 der Buchse.
 **5. DuPont-Stecker, erst ohne Strom.** Die Geräte (RC522, Display, Encoder, Taster) noch nicht anschließen.
 Stecker so aufstecken, dass er alle 40 Stifte deckt, an beiden Enden bündig, Pin 1 an Pin 1. Jede Ader am
 freien Ende gegen ihren Kontakt an der Buchse unten messen (Belegung laut Lötplan): RC522 3,3 V → 1,
-Display 5 V → 4, Display GND → 20, RC522 GND → 25, Taster GND (beide) → 30, Lautstärke-Encoder GND → 39,
+Display 5 V → 4 und Display GND → 20 (falls vorhanden), RC522 GND → 25, Taster GND (beide) → 30, Lautstärke-Encoder GND → 39,
 Helligkeits-Encoder GND → 34, beide KY-040 „+“ → 17. Jede GND-Ader piept zusätzlich mit Pin 6. Die
 RC522-3,3-V-Ader darf nicht mit Pin 2/4 piepen.
 Dann Netzteil an, Geräte weiterhin ab: Display-5-V-Ader (falls vorhanden) etwa 5 V; RC522-3,3-V-Ader höchstens der Wert von
@@ -151,6 +153,10 @@ Einbau: Schlitten mit Pi und Amp2 von hinten bis an die Frontplatte schieben, da
 anschrauben. Die Rückwand hält den Schlitten.
 
 ![Schlitten in der Nut](schlitten-abstandshalter.png)
+
+![Einbaulage im Gehäuse](gehaeuse-einbau.png)
+
+![Kabelwege](gehaeuse-kabelwege.png)
 
 **Einbaulage (aus der Einbauprüfung `gehaeuse-einbau.scad`):** Pi längs, GPIO-Kante nach
 rechts (Display-Seite), 21 mm nach links versetzt, USB/LAN nach vorne; Amp2 hochkant hinten rechts, Bauteilseite zum
