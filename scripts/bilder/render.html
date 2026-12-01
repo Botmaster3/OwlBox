@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset=utf8>
+<!-- Rendert STL-Teile mit three.js und beschriftet sie (für die Anleitungsbilder). Wird von render.cjs geladen. -->
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+</head><body style="margin:0">
+<script type="module">
+import * as THREE from 'three';
+import {STLLoader} from 'three/addons/loaders/STLLoader.js';
+window.renderView = async function (cfg) {
+  const W = cfg.w, H = cfg.h;
+  const r = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
+  r.localClippingEnabled = true;
+  // Schnitt: cfg.clip = [[nx, ny, nz, c], …] – sichtbar bleibt, wo n·p + c >= 0
+  const planes = (cfg.clip || []).map(q => new THREE.Plane(new THREE.Vector3(q[0], q[1], q[2]), q[3]));
+  r.setSize(W, H); r.setPixelRatio(1); r.outputColorSpace = THREE.SRGBColorSpace;
+  const sc = new THREE.Scene(); sc.background = new THREE.Color('#f7f7f7');
+  sc.add(new THREE.HemisphereLight(0xffffff, 0x777777, 1.6));
+  const d = new THREE.DirectionalLight(0xffffff, 1.4); d.position.set(...(cfg.light || [1, 2, 3])); sc.add(d);
+  const d2 = new THREE.DirectionalLight(0xffffff, 0.5); d2.position.set(-2, 1, -1); sc.add(d2);
+  const L = new STLLoader();
+  for (const p of cfg.parts) {
+    const g = await new Promise((res, rej) => L.load(p.url, res, undefined, rej));
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({color: new THREE.Color(p.color), roughness: 0.6,
+      metalness: 0.05, flatShading: true, side: THREE.DoubleSide,
+      clippingPlanes: p.noclip ? [] : planes, transparent: (p.opacity || 1) < 1, opacity: p.opacity || 1}));
+    sc.add(m);
+  }
+  const cam = cfg.ortho ? new THREE.OrthographicCamera(-cfg.ortho * W / H, cfg.ortho * W / H, cfg.ortho, -cfg.ortho, 1, 3000)
+                        : new THREE.PerspectiveCamera(cfg.fov || 30, W / H, 1, 3000);
+  cam.up.set(...(cfg.up || [0, 0, 1]));
+  cam.position.set(...cfg.cam); cam.lookAt(new THREE.Vector3(...cfg.target));
+  r.render(sc, cam);
+  const labels = cfg.labels || [];
+  const pts = labels.map(l => { const v = new THREE.Vector3(...l.at).project(cam); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; });
+  const c = document.createElement('canvas'); const TW = W + (cfg.labelW || 0), TH = H + 60;
+  const fs = cfg.font || 1;
+  c.width = TW; c.height = TH;
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, TW, TH); x.drawImage(r.domElement, 0, 60);
+  x.fillStyle = '#1a2127'; x.font = '600 26px DejaVu Sans'; x.fillText(cfg.title || '', 20, 40);
+  const top = 60 + (cfg.labelTop || 80), step = cfg.labelStep || ((H - 160) / Math.max(labels.length, 1));
+  labels.forEach((l, i) => {
+    const ty = top + i * step, tx = W + 20; const [px, py] = pts[i];
+    x.strokeStyle = '#c8561f'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(px, py + 60); x.lineTo(tx - 8, ty - 7); x.stroke();
+    x.fillStyle = '#c8561f'; x.beginPath(); x.arc(px, py + 60, 6, 0, 7); x.fill();
+    x.fillStyle = '#1a2127'; x.font = `600 ${Math.round(21 * fs)}px DejaVu Sans`; x.fillText(l.text, tx, ty);
+    if (l.sub) { x.font = `${Math.round(16 * fs)}px DejaVu Sans`; x.fillStyle = '#333'; x.fillText(l.sub, tx, ty + Math.round(21 * fs)); }
+  });
+  return c.toDataURL('image/png');
+};
+window.ready = true;
+</script></body></html>
