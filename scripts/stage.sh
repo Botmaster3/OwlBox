@@ -245,7 +245,8 @@ sound_check() {
     cat <<'EOF'
    !! Keine HiFiBerry-Karte gefunden.
       Damit kann es keinen Ton geben - das ist die Ursache, nicht das Knistern.
-      Pruefen: dtoverlay=hifiberry-dacplus in der config.txt vorhanden,
+      Pruefen: dtoverlay=hifiberry-dacplus in der config.txt vorhanden
+      (Pi 5: dtoverlay=hifiberry-dacplus-std),
       dtparam=audio=on auskommentiert, vc4-kms-v3d mit ",noaudio".
       Siehe docs/hardware.md. Danach neu starten.
 EOF

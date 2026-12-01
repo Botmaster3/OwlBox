@@ -28,8 +28,8 @@ Zielhardware:
   Hardware verifiziert**.
 - RC522 RFID-Modul (SPI, 13.56 MHz)
 - **Waveshare 5" DSI Capacitive Touch Display** (Modell 5-DSI-TOUCH-A,
-  720×1280, DSI-Flachbandkabel für Bild und Touch, plus 4 Jumperkabel für
-  Strom/I2C, siehe unten). Ersetzt das früher hier dokumentierte offizielle
+  720×1280, DSI-Flachbandkabel für Bild und Touch, optional 2 Jumperkabel
+  für 5 V/GND laut Waveshare, kein SDA/SCL, siehe unten). Ersetzt das früher hier dokumentierte offizielle
   Raspberry-Pi-7"-Touch-Display (800×480) - dessen Anleitung ist noch in
   der Git-Historie dieser Datei zu finden, falls je wieder gebraucht. Noch
   **nicht an echter Hardware verifiziert**, siehe Anschluss-Abschnitt
@@ -51,10 +51,9 @@ sich, siehe „Raspberry Pi 5: was sich geändert hat" unten.
 (bzw. die `.html` daneben) zeigt pro Bauteil eine eigene Zeichnung mit Tabelle -
 welcher Bauteil-Pin mit welcher Aderfarbe und welchem Querschnitt an welchen
 physischen Pin kommt. Erzeugt von `scripts/loetplan/build_loetplan.py`.
-**Achtung:** Der Amp2-Teil des Lötplans (Amp2-Buchse auf Lochraster, 5-V-Hauptleitung
-mit Spleißen, Stromrichtung „zum Amp2“) ist überholt. Für den Amp2 gilt der Aufbau mit Nano
-HAT Hacker und Wannenstecker OBEN (Abschnitt „HiFiBerry Amp2“ weiter unten) und die Pflicht-Prüfung in
-`docs/hardware/amp2-halterung/LIESMICH.md`. Die Pin-Zuordnung der Bedienteile im Lötplan gilt weiter.
+Der Lötplan zeigt den aktuellen Aufbau: Stecker X1 ist das DuPont-Gehäuse 2×20 vorn auf den Stiften
+des Amp2 (Pin-Nummern wie am Pi; der Amp2 hängt über Nano HAT Hacker und Wannenstecker OBEN 1:1 am Pi).
+Vor dem ersten Strom die Pflicht-Prüfung in `docs/hardware/amp2-halterung/LIESMICH.md`.
 
 **GPIO-Pinbelegung als Grafik**: `docs/owlbox-gpio-pinout.svg` zeigt den
 kompletten 40-Pin-Header (physische Nummerierung wie auf der Pi-Platine) mit
@@ -78,8 +77,8 @@ an dieser Adapter-Platine**, sondern über Nano HAT Hacker und Wannenstecker
 mit allen 40 Pins 1:1 am Pi (s.o. und Abschnitt „HiFiBerry Amp2" unten) -
 die drei genannten Diagramme zeigen diesen Aufbau noch **nicht**. Das Display hängt weiterhin über sein
 eigenes DSI-Kabel direkt am Pi, nicht an der Adapter-Platine - nur seine
-vier Strom-/I2C-Adern lassen sich optional mit über die Adapter-Platine
-führen. Nur relevant, wer tatsächlich eine eigene Adapter-Platine bauen
+optionalen Strom-Adern (5 V/GND, früher hier auch I2C – überholt) lassen sich mit über die
+Adapter-Platine führen. Nur relevant, wer tatsächlich eine eigene Adapter-Platine bauen
 will; für den normalen Aufbau (direkte Jumperkabel, kein eigenes Board)
 sind `docs/owlbox-gpio-pinout.svg` und die Tabellen unten die maßgebliche
 Referenz.

@@ -184,8 +184,8 @@ story.append(spec_table(
         ["Encoder CLK", "1", "Lautstärke-Encoder (17 ist inzwischen wieder belegt, s.u.)"],
         ["Encoder DT", "27", "Lautstärke-Encoder"],
         ["Encoder SW", "22", "Lautstärke-Encoder"],
-        ["Display-Backlight", "-", "läuft über Sysfs, kein GPIO mehr - dimmt zuverlässig über den "
-         "Encoder unten, s. Kapitel 8"],
+        ["Display-Backlight", "-", "läuft über Sysfs, kein GPIO mehr - Helligkeit über den Encoder "
+         "unten; ob sie physisch wirkt, ist noch am Gerät zu prüfen (s. Kapitel 8)"],
         ["Helligkeits-Encoder CLK", "23", "Helligkeits-Encoder"],
         ["Helligkeits-Encoder DT", "12", "Helligkeits-Encoder"],
         ["Helligkeits-Encoder SW", "17", "Helligkeits-Encoder - Nachtmodus-Umschalter "
