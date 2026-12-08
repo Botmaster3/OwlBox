@@ -160,6 +160,9 @@ Wie beim bisherigen Display sitzt es **nicht** auf dem 40-Pin-Header - Bild
 und Touch laufen über das DSI-Flachbandkabel (eigener Steckplatz auf dem
 Pi, neben den HDMI-Buchsen), keine Steckplatz-Kollision mit dem HiFiBerry,
 der über Nano HAT Hacker und Wannenstecker am 40-Pin-Header hängt.
+Der Pi 5 hat dafür zwei schmale 22-polige Buchsen (CAM/DISP 0 und 1): ein
+Flachbandkabel 22-polig auf 15-polig nehmen und an **Buchse 1** stecken – das
+Overlay aus `install.sh` nutzt Buchse 1 (für Buchse 0 bräuchte es `,dsi0`).
 
 Strom für das Display: optional 5 V an Pin 4 und GND an Pin 20 - nur falls
 das Waveshare-Handbuch das verlangt. **Kein SDA/SCL vom Display an Pin 3/5.**

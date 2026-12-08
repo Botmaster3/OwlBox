@@ -107,12 +107,13 @@ h1("1. Was du brauchst")
 h2("1.1 Hardware")
 bullets([
     "Raspberry Pi 5 (4GB) mit aktiver Kühlung (z.B. GeeekPi Low-Profile Plus CPU Cooler, steckt "
-    "auf den eingebauten 4-Pin-Lüfteranschluss, kein GPIO nötig) - ersetzt das früher hier "
-    "dokumentierte Pi 3B+. Noch nicht an echter Hardware verifiziert, siehe OwlBox-Verkabelung.pdf "
-    "Kapitel 3.1.",
+    "auf den eingebauten 4-Pin-Lüfteranschluss FAN, kein GPIO nötig). Der Pi 5 läuft nur mit "
+    "Raspberry Pi OS Bookworm oder neuer; Einstellungen stehen in /boot/firmware/config.txt. "
+    "Noch nicht an echter Hardware verifiziert, siehe OwlBox-Verkabelung.pdf Kapitel 3.1.",
     "microSD-Karte, mindestens 8 GB (16 GB oder mehr empfohlen), Class 10",
     "Netzteil 18 V (bei 4-Ω-Lautsprechern 12–18 V, nie über 24 V) an die Hohlbuchse des HiFiBerry Amp2 - der Amp2 versorgt den Pi mit. "
-    "KEIN USB-C-Netzteil am Pi, nie beide gleichzeitig (siehe OwlBox-Verkabelung.pdf Kapitel 3.1)",
+    "Mit verbautem Amp2 KEIN USB-C-Netzteil am Pi, nie beide gleichzeitig (siehe OwlBox-Verkabelung.pdf "
+    "Kapitel 3.1). Für den ersten Start ohne Amp2 optional ein USB-C-Netzteil, siehe Abschnitt „Erster Start“.",
     "HiFiBerry Amp2 (I2S-Verstärker-HAT) + Lautsprecher - sitzt wegen der aktiven Kühlung nicht "
     "mehr direkt auf dem Pi, sondern hochkant über Nano HAT Hacker und Winkel-Wannenstecker "
     "(Wanne OBEN), siehe OwlBox-Verkabelung.pdf Kapitel 3.2",
@@ -174,13 +175,14 @@ def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_
     story.append(screenshot_with_chrome(str(ASSETS / "imager-main-window.png"), os_key,
                                          "Der Raspberry Pi Imager nach dem Start.",
                                          app_title="Raspberry Pi Imager"))
-    step(1, "Gerät wählen", "„CHOOSE DEVICE“ → Raspberry Pi 3.")
+    step(1, "Gerät wählen", "„CHOOSE DEVICE“ → <b>Raspberry Pi 5</b>. Der Imager zeigt danach nur "
+         "Systeme an, die auf dem Pi 5 laufen.")
     story.append(imager_window_mockup("device", os_key))
     step(2, "Betriebssystem wählen",
          "„CHOOSE OS“ → direkt in der obersten Liste <b>„Raspberry Pi OS Lite (64-bit)“</b> "
          "auswählen (nicht die volle Variante mit Desktop-Umgebung, und nicht „(other)“/„Legacy“ "
          "nötig).",
-         "Diese Variante ist Debian Bookworm mit dem modernen KMS-Grafiktreiber (Standard, bleibt "
+         "Diese Variante ist Debian Bookworm oder neuer (der Imager bietet inzwischen auch Trixie an) mit dem modernen KMS-Grafiktreiber (Standard, bleibt "
          f"aktiv - das Display braucht dafür keinen extra Treiber, siehe {n}.6), aber bewusst ohne "
          "Desktop-Umgebung: OwlBox startet für den Kiosk selbst nur ein minimales X "
          "(kein lightdm/LXDE) - „Lite“ bringt so eine Desktop-Umgebung gar nicht erst mit, die "
@@ -226,15 +228,25 @@ def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_
         "machen: OwlBox-Verkabelung.pdf, Kapitel 3.2, und docs/hardware/amp2-halterung/LIESMICH.md, "
         "Abschnitt „Pflicht vor dem ersten Einschalten“ (Schritte 0–7). Nie USB-C am Pi und "
         "Netzteil am Amp2 gleichzeitig. Netzteilpolarität messen: am Winkelstecker etwa 18 V "
-        "OHNE Minuszeichen. Steht ein Minus davor, Netzteil ab und Adern prüfen. Der Erstboot "
-        "hier läuft nur über USB-C, solange der Amp2 noch nicht verbaut ist; sobald er steckt, "
-        "gilt ausschließlich das Netzteil am Amp2.",
+        "OHNE Minuszeichen. Steht ein Minus davor, Netzteil ab und Adern prüfen. USB-C am Pi nur, "
+        "solange der Amp2 noch nicht verbaut ist; sobald er steckt, gilt ausschließlich das "
+        "Netzteil am Amp2.",
         kind="warn",
     ))
     p(
         "SD-Karte in den Pi einsetzen. Für die allererste Inbetriebnahme reicht Strom + "
         "Netzwerk - die restliche Hardware (HiFiBerry, Display, RC522, Taster/Encoder) kommt "
         f"erst in {n}.5 dazu, wenn die Software-Grundlage steht."
+    )
+    p(
+        "<b>Strom für den ersten Start (Pi 5):</b> Solange der Amp2 noch nicht steckt, geht ein "
+        "USB-C-Netzteil am Pi: am besten das offizielle 27-W-Netzteil (5 V / 5 A). Ein normales "
+        "5-V/3-A-Netzteil reicht für die Einrichtung ebenfalls; der Pi 5 begrenzt dann den Strom an "
+        "den USB-Buchsen auf 600 mA, für die Einrichtung ohne USB-Geräte ist das egal. Hast du kein USB-C-Netzteil, baue zuerst den Amp2 "
+        "ein, mache die Pflicht-Prüfung und starte gleich über das 18-V-Netzteil am Amp2. "
+        "Sobald der Amp2 steckt, nie mehr USB-C am Pi. Über den Amp2 (GPIO-5-V) bleibt die "
+        "600-mA-Grenze an USB dauerhaft und der Pi bootet nicht von USB; für die OwlBox ohne "
+        "USB-Geräte ist das unkritisch. usb_max_current_enable nicht setzen."
     )
     p(
         f"Nach ca. 1-2 Minuten (erster Boot dauert etwas länger als spätere) {terminal_open} "
@@ -286,7 +298,10 @@ def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_
         "HiFiBerry Amp2 (wegen der aktiven Kühlung hochkant über Nano HAT Hacker und "
         "Wannenstecker, siehe OwlBox-Verkabelung.pdf Kapitel 3.2), RC522-RFID-Leser, beide Taster, "
         "beide Dreh-Encoder sowie das 5″-Waveshare-Touch-Display - per DSI-Flachbandkabel am "
-        "eigenen DSI-Steckplatz (keine Steckplatzkollision mit dem HiFiBerry). Die Bedienteile "
+        "eigenen DSI-Steckplatz (keine Steckplatzkollision mit dem HiFiBerry). Der Pi 5 hat dafür zwei "
+        "schmale 22-polige Buchsen (CAM/DISP 0 und 1): Flachbandkabel 22-polig auf 15-polig nehmen "
+        "und an Buchse 1 stecken – das Overlay aus install.sh nutzt Buchse 1 (für Buchse 0 "
+        "bräuchte es den Zusatz ,dsi0). Die Bedienteile "
         "hängen an einem DuPont-2×20-Gehäuse auf den Stiften vorn am Amp2. Für das Display "
         "optional 5 V (Pin 4) und GND (Pin 20), nur falls laut Waveshare-Handbuch nötig."
     )
@@ -616,7 +631,8 @@ story.append(spec_table(
          "Duplikate automatisch, nicht cd owlbox && sudo ./scripts/install.sh - siehe Zeile "
          "„command not found“ oben) und neu starten. aplay -l sollte danach keine "
          "vc4hdmi-Karte mehr zeigen, siehe OwlBox-Verkabelung.pdf, Kapitel 3."],
-        ["aplay -l zeigt zusätzlich „card N: Headphones [bcm2835 Headphones]“",
+        ["aplay -l zeigt zusätzlich „card N: Headphones [bcm2835 Headphones]“ (nur ältere Pi-Modelle, "
+         "der Pi 5 hat keinen Kopfhörerausgang)",
          "Dieselbe Duplikat-Falle wie oben, nur für dtparam=audio=on statt dtoverlay=vc4-kms-v3d "
          "- grep -n dtparam=audio config.txt prüfen, sollte nur noch dtparam=audio=off zeigen. "
          "sudo owlbox-install erneut ausführen (entfernt vorbestehende dtparam=audio=on-Zeilen "
@@ -628,7 +644,8 @@ story.append(spec_table(
          "OwlBox-Verkabelung.pdf, Kapitel 10, dort auch der Hinweis, dass der genaue Overlay-Name "
          "noch nicht an echter Hardware verifiziert ist); sudo owlbox-install noch einmal "
          "ausführen, falls das noch nicht eingetragen ist (Abschnitt "
-         "„OwlBox-Software installieren“)."],
+         "„OwlBox-Software installieren“). Pi 5: Kabel an Buchse 1 (CAM/DISP 1), 22-polig auf "
+         "15-polig richtig herum eingesteckt."],
         ["Display zeigt nur einen Textcursor/Login, kein Chromium",
          "sudo systemctl status owlbox-kiosk prüfen; journalctl -u owlbox-kiosk zeigt bei einem "
          "X-Absturz meist nur „status=1“ ohne echten Grund - die eigentliche Fehlermeldung steht "
