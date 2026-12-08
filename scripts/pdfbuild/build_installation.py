@@ -248,10 +248,51 @@ def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_
         "600-mA-Grenze an USB dauerhaft und der Pi bootet nicht von USB; für die OwlBox ohne "
         "USB-Geräte ist das unkritisch. usb_max_current_enable nicht setzen."
     )
+    p("Nach dem Einschalten 1–2 Minuten warten – der erste Start dauert länger als spätere.")
+    h3("IP-Adresse des Pi herausfinden")
+    p("Der Pi bekommt vom Router eine Adresse wie " + mono("192.168.178.45") + " (FRITZ!Box) oder "
+      + mono("192.168.0.23") + " / " + mono("192.168.1.23") + " (andere Router). Drei Wege, sie zu finden:")
+    step(1, "Mit dem Namen probieren (am einfachsten)",
+         f"{terminal_open} öffnen und " + mono("ping owlbox.local") + " eingeben (unter Windows "
+         "endet ping von selbst, unter macOS/Linux mit Strg+C beenden). Steht dort eine Antwort wie "
+         + mono("Antwort von 192.168.178.45") + " bzw. " + mono("64 bytes from 192.168.178.45") +
+         ", ist das die IP-Adresse. Steht dort eine Adresse mit Doppelpunkten (IPv6), "
+         + mono("ping -4 owlbox.local") + " nehmen. Kommt eine Fehlermeldung wie „konnte Host nicht "
+         "finden“ oder „Unknown host“, Weg 2 nehmen.")
+    step(2, "Im Router nachsehen",
+         "Router-Oberfläche im Browser öffnen (FRITZ!Box: " + mono("fritz.box") + ", sonst meist "
+         + mono("192.168.0.1") + " oder " + mono("192.168.1.1") + "). FRITZ!Box: „Heimnetz → "
+         "Netzwerk → Netzwerkverbindungen“. Dort das Gerät „owlbox“ (der Hostname aus dem Imager) "
+         "suchen, daneben steht die IP-Adresse. Tipp: In der FRITZ!Box beim Gerät (Stift-Symbol) „Diesem "
+         "Netzwerkgerät immer die gleiche IPv4-Adresse zuweisen“ anhaken, dann ändert sie sich nie.")
+    step(3, "Mit dem Handy",
+         "Eine Netzwerk-Scanner-App (z. B. „Fing“) im selben WLAN zeigt alle Geräte; der Pi "
+         "heißt „owlbox“ oder „Raspberry Pi“.")
+    h3("Per SSH mit dem Pi verbinden (IP-Adresse eingeben)")
+    p("Die Form ist immer " + mono("ssh BENUTZER@ADRESSE") + ". BENUTZER ist der Benutzername, den "
+      "du im Imager festgelegt hast (nicht unbedingt „pi“). ADRESSE ist entweder "
+      + mono("owlbox.local") + " oder die IP-Adresse. Beispiele (das letzte für einen Benutzer „anna“):")
+    code([
+        "ssh pi@owlbox.local",
+        "ssh pi@192.168.178.45",
+        "ssh anna@192.168.178.45",
+    ])
+    bullets([
+        "Beim allerersten Verbinden fragt SSH „Are you sure you want to continue connecting "
+        "(yes/no/[fingerprint])?“ – " + mono("yes") + " ausschreiben und Enter drücken.",
+        "Dann das Passwort aus dem Imager eingeben. Beim Tippen erscheint <b>nichts</b> (keine "
+        "Sternchen) – das ist normal. Einfach tippen und Enter.",
+        "Erfolgreich verbunden, wenn die Zeile so aussieht: " + mono("pi@owlbox:~ $") +
+        ". Alles Weitere tippst du jetzt auf dem Pi.",
+        "Meldung „REMOTE HOST IDENTIFICATION HAS CHANGED“ (z. B. nach neuem Beschreiben der "
+        "SD-Karte): " + mono("ssh-keygen -R owlbox.local") + " bzw. " +
+        mono("ssh-keygen -R 192.168.178.45") + " ausführen und neu verbinden.",
+        "Verbindung abbrechen/beenden: " + mono("exit") + ".",
+        "In allen folgenden Beispielen steht " + mono("pi") + " als Benutzername und "
+        + mono("owlbox.local") + " als Adresse – setze deinen Benutzernamen bzw. die IP-Adresse ein.",
+    ])
     p(
-        f"Nach ca. 1-2 Minuten (erster Boot dauert etwas länger als spätere) {terminal_open} "
-        "öffnen und per SSH verbinden. Funktioniert der Hostname nicht, stattdessen die "
-        "IP-Adresse verwenden (z.B. aus der Router-Oberfläche abgelesen). Raspberry Pi OS Lite "
+        "Jetzt wie oben per SSH verbinden. Raspberry Pi OS Lite "
         "bringt git nicht von Haus aus mit - gleich mit installieren, dann das System einmal "
         "komplett aktualisieren und neu starten:"
     )
@@ -459,10 +500,15 @@ def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_
     h2(f"{n}.7 Erste Einrichtung im Browser")
     step(1, "IP-Adresse ermitteln",
          "Direkt am Pi: " + mono("hostname -I") + f". Oder am Router nachsehen. Oder den "
-         f"Hostnamen aus {n}.2 verwenden.")
+         "Hostnamen bzw. die IP-Adresse aus Abschnitt „IP-Adresse des Pi herausfinden“ in "
+         f"{n}.3 verwenden.")
     step(2, "Verwaltung öffnen",
          "Mit einem beliebigen Gerät im selben Netzwerk (Handy reicht) im Browser " +
-         mono("http://&lt;pi-ip-oder-hostname&gt;:5000/admin") + " aufrufen.")
+         mono("http://&lt;pi-ip-oder-hostname&gt;:5000/admin") + " aufrufen. Genau so in die "
+         "Adresszeile tippen (nicht ins Google-Suchfeld), mit " + mono("http://") + " vorne und "
+         + mono(":5000/admin") + " hinten, z. B. " + mono("http://192.168.178.45:5000/admin") +
+         " oder " + mono("http://owlbox.local:5000/admin") + ". Android-Handys kennen "
+         ".local-Namen oft nicht – dort die IP-Adresse nehmen.")
     step(3, "Setup-Assistent durchlaufen",
          "Beim allerersten Aufruf fragt OwlBox nach Benutzername und Passwort für die "
          "Verwaltung - das gilt ab jetzt für jeden Zugriff.")
