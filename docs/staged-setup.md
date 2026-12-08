@@ -56,7 +56,7 @@ Pi über Pin 2/4; ein von unten eingelöteter Wannenstecker legt 5 V auf
 Pi-Pin 1 und hat so schon einen Pi 5 zerstört. Strom nur über die
 Hohlbuchse des Amp2, **nie gleichzeitig USB-C am Pi**.
 
-Frisches Raspberry Pi OS Lite (64-bit) aufspielen, dann:
+Frisches Raspberry Pi OS **Bookworm** Lite (64-bit) aufspielen – im Imager unter „Raspberry Pi OS (other)“ → „Raspberry Pi OS (Legacy, 64-bit) Lite“ (Trixie wird nicht unterstützt), dann:
 
 ```bash
 sudo apt update && sudo apt install -y git

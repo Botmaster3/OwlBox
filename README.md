@@ -229,7 +229,9 @@ Im Simulationsmodus wird RFID/GPIO/mpv durch Software-Stubs ersetzt, siehe
 
 ## Installation auf dem Raspberry Pi
 
-Empfohlenes Basis-Image: **Raspberry Pi OS Lite, 64-bit** - Bookworm mit dem
+Basis-Image: **Raspberry Pi OS Bookworm Lite, 64-bit** (Pflicht - Trixie wird nicht
+unterstützt, dort bricht die Installation beim Paket lgpio ab). Im Imager unter
+„Raspberry Pi OS (other)“ → „Raspberry Pi OS (Legacy, 64-bit) Lite“. Bookworm mit dem
 modernen KMS-Grafiktreiber (Standard, bleibt aktiv - anders als bei dem
 früher hier verbauten 3.5"-SPI-Display, das den alten Grafiktreiber
 brauchte), aber bewusst *ohne* Desktop-Umgebung, da der Kiosk-Autostart X

@@ -108,7 +108,8 @@ h2("1.1 Hardware")
 bullets([
     "Raspberry Pi 5 (4GB) mit aktiver Kühlung (z.B. GeeekPi Low-Profile Plus CPU Cooler, steckt "
     "auf den eingebauten 4-Pin-Lüfteranschluss FAN, kein GPIO nötig). Der Pi 5 läuft nur mit "
-    "Raspberry Pi OS Bookworm oder neuer; Einstellungen stehen in /boot/firmware/config.txt. "
+    "Raspberry Pi OS <b>Bookworm</b> (Pflicht – das neuere Trixie wird noch nicht unterstützt, "
+    "die Installation bricht dort ab); Einstellungen stehen in /boot/firmware/config.txt. "
     "Noch nicht an echter Hardware verifiziert, siehe OwlBox-Verkabelung.pdf Kapitel 3.1.",
     "microSD-Karte, mindestens 8 GB (16 GB oder mehr empfohlen), Class 10",
     "Netzteil 18 V (bei 4-Ω-Lautsprechern 12–18 V, nie über 24 V) an die Hohlbuchse des HiFiBerry Amp2 - der Amp2 versorgt den Pi mit. "
@@ -178,19 +179,16 @@ def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_
     step(1, "Gerät wählen", "„CHOOSE DEVICE“ → <b>Raspberry Pi 5</b>. Der Imager zeigt danach nur "
          "Systeme an, die auf dem Pi 5 laufen.")
     story.append(imager_window_mockup("device", os_key))
-    step(2, "Betriebssystem wählen",
-         "„CHOOSE OS“ → direkt in der obersten Liste <b>„Raspberry Pi OS Lite (64-bit)“</b> "
-         "auswählen (nicht die volle Variante mit Desktop-Umgebung, und nicht „(other)“/„Legacy“ "
-         "nötig).",
-         "Diese Variante ist Debian Bookworm oder neuer (der Imager bietet inzwischen auch Trixie an) mit dem modernen KMS-Grafiktreiber (Standard, bleibt "
-         f"aktiv - das Display braucht dafür keinen extra Treiber, siehe {n}.6), aber bewusst ohne "
-         "Desktop-Umgebung: OwlBox startet für den Kiosk selbst nur ein minimales X "
-         "(kein lightdm/LXDE) - „Lite“ bringt so eine Desktop-Umgebung gar nicht erst mit, die "
-         "beim Boot nur unnötig Zeit kosten würde, ohne dass sie je zu sehen wäre.")
-    story.append(screenshot_with_chrome(str(ASSETS / "imager-os-list.png"), os_key,
-                                         "„CHOOSE OS“ - „Raspberry Pi OS Lite (64-bit)“ steht "
-                                         "bereits in der obersten Auswahlebene.",
-                                         app_title="Operating System"))
+    step(2, "Betriebssystem wählen – unbedingt Bookworm",
+         "Die oberste Liste im Imager bietet inzwischen <b>Trixie</b> an – das ist für die OwlBox "
+         "<b>falsch</b> (die Installation bricht dort beim Paket lgpio ab). Stattdessen: "
+         "„CHOOSE OS“ → <b>„Raspberry Pi OS (other)“</b> → <b>„Raspberry Pi OS (Legacy, 64-bit) "
+         "Lite“</b>. In der Beschreibung darunter muss <b>„Debian Bookworm“</b> und „no desktop "
+         "environment“ stehen. Nicht die Variante mit Desktop nehmen und nicht die 32-bit-Version.",
+         "„Legacy“ heißt hier nur „vorherige Version“: Bookworm bekommt weiter "
+         "Sicherheitsupdates. Es bringt den modernen KMS-Grafiktreiber mit (das Display braucht "
+         f"dafür keinen extra Treiber, siehe {n}.6), aber bewusst keine Desktop-Umgebung: OwlBox "
+         "startet für den Kiosk selbst nur ein minimales X.")
     story.append(imager_window_mockup("os", os_key))
     step(3, "Speicherziel wählen", "„CHOOSE STORAGE“ → die eingelegte SD-Karte auswählen. "
          "Vorsicht: alles darauf wird überschrieben.")
@@ -303,6 +301,12 @@ def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_
         "SD-Karte nichts geändert hast, nimm die Warnung ernst und verbinde dich nicht.",
         kind="warn",
     ))
+    p(
+        "Nach dem Verbinden kurz prüfen, ob wirklich Bookworm installiert ist: "
+        + mono("grep VERSION_CODENAME /etc/os-release") + " muss " + mono("VERSION_CODENAME=bookworm")
+        + " zeigen. Steht dort " + mono("trixie") + ", die SD-Karte mit der Legacy-Variante "
+        f"(Schritt 2 in Abschnitt {n}.2) neu beschreiben – sonst bricht die Installation später ab."
+    )
     p(
         "Jetzt wie oben per SSH verbinden. Raspberry Pi OS Lite "
         "bringt git nicht von Haus aus mit - gleich mit installieren, dann das System einmal "
@@ -647,6 +651,12 @@ story.append(spec_table(
          "sudo apt update && sudo apt install -y git. Steht dort der eigene Rechnername (lokal "
          "im Terminal, macOS), stattdessen xcode-select --install ausführen und den Dialog "
          "bestätigen."],
+        ["owlbox-install bricht ab mit „Failed building wheel for lgpio“ / „command 'swig' failed“, "
+         "davor „debian trixie“ in den Paketquellen",
+         "Falsches System: Trixie statt Bookworm. Mit grep VERSION_CODENAME /etc/os-release prüfen. "
+         "SD-Karte neu beschreiben mit „Raspberry Pi OS (other)“ → „Raspberry Pi OS (Legacy, "
+         "64-bit) Lite“ (Debian Bookworm), danach die SSH-Kennung auf dem Rechner löschen "
+         "(ssh-keygen -R, siehe oben)."],
         ["SSH: „WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!“ / „Host key verification failed.“",
          "Neues System auf der SD-Karte oder neuer Pi, alte Kennung noch auf deinem Rechner. Auf "
          "deinem Rechner ssh-keygen -R &lt;IP-Adresse&gt; und ssh-keygen -R owlbox.local, dann neu "
