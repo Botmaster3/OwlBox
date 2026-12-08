@@ -17,7 +17,7 @@ from pdf_common import (
     spec_table, note_box, cover_page, draw_header_footer,
     make_toc, TocDocTemplate, style,
     imager_window_mockup, terminal_mockup, browser_mockup,
-    screenshot_with_chrome,
+    screenshot_with_chrome, screenshot,
 )
 
 OUT = str(REPO_ROOT / "owlbox/web/static/docs/OwlBox-Installation.pdf")
@@ -172,7 +172,9 @@ def install_section(n, os_name, imager_steps, terminal_name, terminal_open, ejec
       "Der Imager (ab Version 2.0, hier beschrieben mit 2.0.10, deutsche Oberfläche) führt "
       "Schritt für Schritt durch die Einrichtung: links steht die Liste <b>Modell → "
       "Betriebssystem → Speicher → Anpassung → Schreiben → Fertig</b>, unten rechts geht es "
-      "jeweils mit <b>WEITER</b> zum nächsten Schritt, mit <b>ZURÜCK</b> einen Schritt zurück.")
+      "jeweils mit <b>WEITER</b> zum nächsten Schritt, mit <b>ZURÜCK</b> einen Schritt zurück. "
+      "Die Bilder sind am Mac aufgenommen; unter Windows und Linux sieht nur der Fensterrahmen "
+      "anders aus. Die Zahlen in den Bildern zeigen die Reihenfolge der Klicks.")
     story.append(note_box(
         "Die Werte (Hostname, Benutzer, WLAN-Name) sind nur Beispiele – trage "
         "deine eigenen ein. <b>Nicht</b> auf „ANPASSUNG ÜBERSPRINGEN“ klicken: ohne die Anpassung "
@@ -181,6 +183,7 @@ def install_section(n, os_name, imager_steps, terminal_name, terminal_open, ejec
     step(1, "Modell",
          "„Wählen Sie Ihr Raspberry Pi-Modell aus“: ganz oben <b>Raspberry Pi 5</b> anklicken "
          "(„Raspberry Pi 5, 500 / 500+, and Compute Module 5“), dann <b>WEITER</b>.")
+    story.append(screenshot(str(ASSETS / "imager2-modell.jpg"), "Schritt 1: Raspberry Pi 5 wählen (1), dann WEITER (2).", max_width=125 * mm))
     step(2, "Betriebssystem – unbedingt Bookworm",
          "In der Liste „Betriebssystem auswählen“ steht oben das neueste System (<b>Trixie</b>) – "
          "das ist für die OwlBox <b>falsch</b>, die Installation bricht dort beim Paket lgpio ab. "
@@ -193,12 +196,14 @@ def install_section(n, os_name, imager_steps, terminal_name, terminal_open, ejec
          "Version“: Bookworm bekommt weiter Sicherheitsupdates. Es hat den modernen "
          f"KMS-Grafiktreiber (das Display braucht keinen extra Treiber, siehe {n}.5), aber keine "
          "Desktop-Umgebung – OwlBox startet für den Kiosk selbst nur ein minimales X.")
+    story.append(screenshot(str(ASSETS / "imager2-betriebssystem.jpg"), "Schritt 2: „Raspberry Pi OS (Legacy, 64-bit) Lite“ – Debian Bookworm, ohne Desktop (1), dann WEITER (2).", max_width=125 * mm))
     step(3, "Speicher",
          "„Wählen Sie ihr Speichermedium aus“: die SD-Karte anklicken. Sie heißt oft nur nach dem "
          "Kartenleser, z. B. „Generic STORAGE DEVICE Media“, mit der Größe darunter (z. B. "
          "„238.4 GB“ – passt die Zahl zu deiner Karte?). Den Haken „Systemlaufwerke "
          "ausschließen“ gesetzt lassen. <b>Alles auf der Karte wird überschrieben.</b> "
          "Dann <b>WEITER</b>.")
+    story.append(screenshot(str(ASSETS / "imager2-speicher.jpg"), "Schritt 3: SD-Karte wählen (1), Haken angehakt lassen (2), WEITER (3).", max_width=125 * mm))
     step(4, "Anpassung",
          "Jetzt folgen nacheinander fünf Seiten (links unter „Anpassung“ zu sehen). Jede mit "
          "<b>WEITER</b> abschließen:")
@@ -222,6 +227,11 @@ def install_section(n, os_name, imager_steps, terminal_name, terminal_open, ejec
         "<b>Fernzugriff</b> („Anpassung: SSH Authentifizierung“): Schalter <b>„SSH aktivieren“</b> "
         "einschalten (rot), darunter „<b>Passwort zur Authentifizierung verwenden</b>“ wählen.",
     ])
+    story.append(screenshot(str(ASSETS / "imager2-hostname.jpg"), "Anpassung – Hostname: owlbox eintragen (1), WEITER (2). „ANPASSUNG ÜBERSPRINGEN“ nie anklicken.", max_width=125 * mm))
+    story.append(screenshot(str(ASSETS / "imager2-lokalisierung.jpg"), "Anpassung – Lokalisierung: Berlin, Europe/Berlin, de (1), WEITER (2).", max_width=125 * mm))
+    story.append(screenshot(str(ASSETS / "imager2-benutzer.jpg"), "Anpassung – Benutzer: Benutzername (1), Passwort zweimal (2), WEITER (3).", max_width=125 * mm))
+    story.append(screenshot(str(ASSETS / "imager2-wlan.jpg"), "Anpassung – WLAN: Name deines WLANs (1, Beispiel), Passwort zweimal (2), WEITER (3).", max_width=125 * mm))
+    story.append(screenshot(str(ASSETS / "imager2-fernzugriff.jpg"), "Anpassung – Fernzugriff: SSH aktivieren (1), Passwort zur Authentifizierung (2), WEITER (3).", max_width=125 * mm))
     step(5, "Schreiben",
          "Seite „Schreibe Image“: die Zusammenfassung prüfen – Modell <b>Raspberry Pi 5</b>, "
          "Betriebssystem <b>Raspberry Pi OS (Legacy, 64-bit) Lite</b>, Speicher = deine SD-Karte, "
@@ -229,6 +239,7 @@ def install_section(n, os_name, imager_steps, terminal_name, terminal_open, ejec
          "WLAN konfiguriert, <b>SSH aktiviert</b>. Fehlt etwas, mit ZURÜCK bzw. links auf den "
          "Punkt klicken und nachtragen. Dann <b>SCHREIBEN</b> und bestätigen; der Mac/PC fragt "
          "eventuell nach dem Administrator-Passwort deines Rechners.")
+    story.append(screenshot(str(ASSETS / "imager2-schreiben.jpg"), "Schritt 5: Zusammenfassung prüfen (1, 2), dann SCHREIBEN (3).", max_width=125 * mm))
     step(6, "Fertig",
          "Schreiben und Prüfen dauern einige Minuten. Wenn „Fertig“ erscheint, die SD-Karte "
          f"sicher auswerfen ({eject_hint}) und herausnehmen.")
