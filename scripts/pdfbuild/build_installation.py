@@ -148,7 +148,7 @@ story.append(note_box(
 # unterschiedlichen Parametern aufgerufen wird, statt dreimal von Hand ausformuliert: so bleiben
 # alle drei Fassungen garantiert inhaltsgleich, nur die paar echten Unterschiede (Imager-Installation,
 # Terminal-App, Tastenkombination, SD-Karte auswerfen) wandern als Parameter durch.
-def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_open, eject_hint,
+def install_section(n, os_name, imager_steps, terminal_name, terminal_open, eject_hint,
                      app_name, os_key):
     h1(f"{n}. Installation unter {os_name}")
     p(
@@ -160,64 +160,78 @@ def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_
 
     # -- X.1 Imager installieren --------------------------------------------
     h2(f"{n}.1 Raspberry Pi Imager installieren")
+    p("Diese Anleitung beschreibt den Imager <b>ab Version 2.0</b> (geprüft mit 2.0.10). Ältere "
+      "Versionen sehen anders aus – dann die aktuelle Version neu herunterladen. Die Version steht "
+      "oben im Fenstertitel („Raspberry Pi Imager v2.0.10“).")
     for i, (title, *paras) in enumerate(imager_steps, start=1):
         step(i, title, *paras)
 
     # -- X.2 OS flashen -------------------------------------------------------
     h2(f"{n}.2 Raspberry Pi OS auf die SD-Karte flashen")
-    p("Raspberry Pi Imager öffnen, SD-Karte in den PC stecken.")
+    p("SD-Karte in den PC stecken (bzw. in den Kartenleser) und den Raspberry Pi Imager öffnen. "
+      "Der Imager (ab Version 2.0, hier beschrieben mit 2.0.10, deutsche Oberfläche) führt "
+      "Schritt für Schritt durch die Einrichtung: links steht die Liste <b>Modell → "
+      "Betriebssystem → Speicher → Anpassung → Schreiben → Fertig</b>, unten rechts geht es "
+      "jeweils mit <b>WEITER</b> zum nächsten Schritt, mit <b>ZURÜCK</b> einen Schritt zurück.")
     story.append(note_box(
-        "Die Screenshots in diesem Kapitel zeigen die echte Bedienoberfläche des Raspberry Pi "
-        "Imager - die ist auf allen drei Betriebssystemen identisch, nur der Fensterrahmen "
-        f"drumherum sieht unter {os_name} anders aus (hier entsprechend nachgebildet). "
-        "Hostname, Benutzername, Passwort und WLAN-Daten sind frei gewählte Beispielwerte zur "
-        "Illustration - beim eigenen Durchlauf hier die eigenen Werte eintragen."
+        "Die Werte (Hostname, Benutzer, WLAN-Name) sind nur Beispiele – trage "
+        "deine eigenen ein. <b>Nicht</b> auf „ANPASSUNG ÜBERSPRINGEN“ klicken: ohne die Anpassung "
+        "hat der Pi weder WLAN noch SSH, und du kommst nicht an ihn heran."
     ))
-    story.append(screenshot_with_chrome(str(ASSETS / "imager-main-window.png"), os_key,
-                                         "Der Raspberry Pi Imager nach dem Start.",
-                                         app_title="Raspberry Pi Imager"))
-    step(1, "Gerät wählen", "„CHOOSE DEVICE“ → <b>Raspberry Pi 5</b>. Der Imager zeigt danach nur "
-         "Systeme an, die auf dem Pi 5 laufen.")
-    story.append(imager_window_mockup("device", os_key))
-    step(2, "Betriebssystem wählen – unbedingt Bookworm",
-         "Die oberste Liste im Imager bietet inzwischen <b>Trixie</b> an – das ist für die OwlBox "
-         "<b>falsch</b> (die Installation bricht dort beim Paket lgpio ab). Stattdessen: "
-         "„CHOOSE OS“ → <b>„Raspberry Pi OS (other)“</b> → <b>„Raspberry Pi OS (Legacy, 64-bit) "
-         "Lite“</b>. In der Beschreibung darunter muss <b>„Debian Bookworm“</b> und „no desktop "
-         "environment“ stehen. Nicht die Variante mit Desktop nehmen und nicht die 32-bit-Version.",
-         "„Legacy“ heißt hier nur „vorherige Version“: Bookworm bekommt weiter "
-         "Sicherheitsupdates. Es bringt den modernen KMS-Grafiktreiber mit (das Display braucht "
-         f"dafür keinen extra Treiber, siehe {n}.6), aber bewusst keine Desktop-Umgebung: OwlBox "
-         "startet für den Kiosk selbst nur ein minimales X.")
-    story.append(imager_window_mockup("os", os_key))
-    step(3, "Speicherziel wählen", "„CHOOSE STORAGE“ → die eingelegte SD-Karte auswählen. "
-         "Vorsicht: alles darauf wird überschrieben.")
-    story.append(imager_window_mockup("storage", os_key))
-    step(4, "Anpassungen vornehmen",
-         "Nach Klick auf „NEXT“ fragt der Imager „Would you like to apply OS customisation "
-         "settings?“ - <b>„EDIT SETTINGS“</b> wählen (bei älteren Imager-Versionen stattdessen "
-         f"vorher auf das Zahnrad-Symbol bzw. {shortcut} klicken). Dort einstellen:")
+    step(1, "Modell",
+         "„Wählen Sie Ihr Raspberry Pi-Modell aus“: ganz oben <b>Raspberry Pi 5</b> anklicken "
+         "(„Raspberry Pi 5, 500 / 500+, and Compute Module 5“), dann <b>WEITER</b>.")
+    step(2, "Betriebssystem – unbedingt Bookworm",
+         "In der Liste „Betriebssystem auswählen“ steht oben das neueste System (<b>Trixie</b>) – "
+         "das ist für die OwlBox <b>falsch</b>, die Installation bricht dort beim Paket lgpio ab. "
+         "Stattdessen <b>„Raspberry Pi OS (other)“</b> öffnen und in der Liste nach unten scrollen "
+         "bis <b>„Raspberry Pi OS (Legacy, 64-bit) Lite“</b>. Darunter muss stehen: „A port of "
+         "Debian <b>Bookworm</b> with security updates and <b>no desktop environment</b>“ "
+         "(Download ca. 420 MB). Anklicken (wird blau hinterlegt), dann <b>WEITER</b>.",
+         "Nicht verwechseln: „… (Legacy, 64-bit)“ ohne „Lite“ (mit Desktop, ca. 1,1 GB) und "
+         "„… (Legacy, 64-bit) Full“ (ca. 3,4 GB) sind falsch. „Legacy“ heißt nur „vorherige "
+         "Version“: Bookworm bekommt weiter Sicherheitsupdates. Es hat den modernen "
+         f"KMS-Grafiktreiber (das Display braucht keinen extra Treiber, siehe {n}.5), aber keine "
+         "Desktop-Umgebung – OwlBox startet für den Kiosk selbst nur ein minimales X.")
+    step(3, "Speicher",
+         "„Wählen Sie ihr Speichermedium aus“: die SD-Karte anklicken. Sie heißt oft nur nach dem "
+         "Kartenleser, z. B. „Generic STORAGE DEVICE Media“, mit der Größe darunter (z. B. "
+         "„238.4 GB“ – passt die Zahl zu deiner Karte?). Den Haken „Systemlaufwerke "
+         "ausschließen“ gesetzt lassen. <b>Alles auf der Karte wird überschrieben.</b> "
+         "Dann <b>WEITER</b>.")
+    step(4, "Anpassung",
+         "Jetzt folgen nacheinander fünf Seiten (links unter „Anpassung“ zu sehen). Jede mit "
+         "<b>WEITER</b> abschließen:")
     bullets([
-        "<b>Hostname</b>: z.B. „owlbox“ (damit später " + mono("owlbox.local") +
-        " statt einer IP-Adresse erreichbar ist)",
-        "<b>Benutzername und Passwort</b> für den Pi selbst festlegen (nicht zu verwechseln mit "
-        "dem OwlBox-Verwaltungslogin, das später separat im Browser eingerichtet wird)",
-        "<b>WLAN konfigurieren</b> (SSID, Passwort, Land) - bei Netzwerkkabel diesen Punkt "
-        "überspringen",
-        "<b>SSH aktivieren</b> (Passwort-Authentifizierung reicht für den Einstieg)",
-        "Zeitzone und Tastaturlayout passend setzen",
+        "<b>Hostname</b> („Anpassung: Hostnamen auswählen“): " + mono("owlbox") + " eintragen. "
+        "Damit ist der Pi später unter " + mono("owlbox.local") + " erreichbar. Nur Buchstaben, "
+        "Zahlen und Bindestriche.",
+        "<b>Lokalisierung</b>: Hauptstadt „Berlin (Germany)“, Zeitzone „Europe/Berlin“, "
+        "Tastaturlayout „de“.",
+        "<b>Benutzer</b> („Anpassung: Benutzernamen auswählen“): Benutzername, z. B. " +
+        mono("pi") + " (nur Kleinbuchstaben, Zahlen, Unterstrich, Bindestrich), und ein Passwort "
+        "zweimal. Beides aufschreiben – du brauchst es später zum Anmelden am Pi. (Das ist nicht der "
+        "OwlBox-Verwaltungslogin, der kommt später im Browser.) Hast du den Imager schon einmal "
+        "benutzt, steht dort „Gespeichert (versteckt)“: das alte Passwort wird übernommen, wenn "
+        "du nichts änderst.",
+        "<b>WLAN</b> („Anpassung: WLAN auswählen“): „GESICHERTES NETZWERK“ lassen, bei SSID den "
+        "Namen deines WLANs genau so eintragen, wie er am Handy erscheint (Groß-/Kleinschreibung, "
+        "Ausrufezeichen), Passwort zweimal. „Verborgene SSID“ nur anhaken, wenn dein WLAN "
+        "unsichtbar ist. Mit Netzwerkkabel kannst du die Felder leer lassen. Tipp: Den "
+        "WLAN-Namen nehmen, in dem auch dein Rechner ist – sonst findest du den Pi nicht.",
+        "<b>Fernzugriff</b> („Anpassung: SSH Authentifizierung“): Schalter <b>„SSH aktivieren“</b> "
+        "einschalten (rot), darunter „<b>Passwort zur Authentifizierung verwenden</b>“ wählen.",
     ])
-    story.append(screenshot_with_chrome(str(ASSETS / "imager-settings-general.png"), os_key,
-                                         "Reiter „GENERAL“ - Hostname, Benutzer/Passwort und "
-                                         "WLAN (Beispielwerte).",
-                                         app_title="OS Customization"))
-    story.append(screenshot_with_chrome(str(ASSETS / "imager-settings-services.png"), os_key,
-                                         "Reiter „SERVICES“ - SSH mit "
-                                         "Passwort-Authentifizierung aktivieren.",
-                                         app_title="OS Customization"))
-    step(5, "Schreiben", "„SAVE“, dann „YES“/„WRITE“ bestätigen. Der Vorgang dauert je nach "
-         "Kartengröße/-geschwindigkeit einige Minuten (Schreiben + Verifizieren). Danach die "
-         f"SD-Karte sicher auswerfen ({eject_hint}).")
+    step(5, "Schreiben",
+         "Seite „Schreibe Image“: die Zusammenfassung prüfen – Modell <b>Raspberry Pi 5</b>, "
+         "Betriebssystem <b>Raspberry Pi OS (Legacy, 64-bit) Lite</b>, Speicher = deine SD-Karte, "
+         "und unter „Anzuwendende Anpassungen“ fünf Punkte: Hostname, Lokalisierung, Benutzerkonto, "
+         "WLAN konfiguriert, <b>SSH aktiviert</b>. Fehlt etwas, mit ZURÜCK bzw. links auf den "
+         "Punkt klicken und nachtragen. Dann <b>SCHREIBEN</b> und bestätigen; der Mac/PC fragt "
+         "eventuell nach dem Administrator-Passwort deines Rechners.")
+    step(6, "Fertig",
+         "Schreiben und Prüfen dauern einige Minuten. Wenn „Fertig“ erscheint, die SD-Karte "
+         f"sicher auswerfen ({eject_hint}) und herausnehmen.")
 
     # -- X.3 Erster Start -------------------------------------------------------
     h2(f"{n}.3 Erster Start und Verbindung zum Pi")
@@ -234,7 +248,7 @@ def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_
     p(
         "SD-Karte in den Pi einsetzen. Für die allererste Inbetriebnahme reicht Strom + "
         "Netzwerk - die restliche Hardware (HiFiBerry, Display, RC522, Taster/Encoder) kommt "
-        f"erst in {n}.5 dazu, wenn die Software-Grundlage steht."
+        f"erst in {n}.4 dazu, wenn die Software-Grundlage steht."
     )
     p(
         "<b>Strom für den ersten Start (Pi 5):</b> Solange der Amp2 noch nicht steckt, geht ein "
@@ -339,17 +353,8 @@ def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_
         f"Kein SSH-Client zur Hand? Empfohlen wird {terminal_name}."
     ))
 
-    # -- X.4 Grundeinstellungen -------------------------------------------------
-    h2(f"{n}.4 Grundeinstellungen prüfen")
-    p(
-        "Dieser Schritt ist optional - nur für alle, die Hostname/Zeitzone/Tastaturlayout nicht "
-        f"schon beim Flashen in {n}.2 gesetzt haben:"
-    )
-    code(["sudo raspi-config"])
-    p("Menü mit „Finish“ verlassen, bei Aufforderung neu starten.")
-
-    # -- X.5 Hardware verkabeln --------------------------------------------------
-    h2(f"{n}.5 Hardware verkabeln")
+    # -- X.4 Hardware verkabeln --------------------------------------------------
+    h2(f"{n}.4 Hardware verkabeln")
     p(
         "Jetzt den Pi <b>vom Strom trennen</b> und die komplette restliche Hardware verkabeln: "
         "HiFiBerry Amp2 (wegen der aktiven Kühlung hochkant über Nano HAT Hacker und "
@@ -374,9 +379,9 @@ def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_
         f"Pflicht-Prüfung aus der Warnbox in Kapitel {n}.3."
     )
 
-    # -- X.6 Software installieren ------------------------------------------------
-    h2(f"{n}.6 OwlBox-Software installieren")
-    h3(f"{n}.6.1 Code herunterladen")
+    # -- X.5 Software installieren ------------------------------------------------
+    h2(f"{n}.5 OwlBox-Software installieren")
+    h3(f"{n}.5.1 Code herunterladen")
     story.append(terminal_mockup(app_name, [
         (True, "git clone https://github.com/Botmaster3/owlbox.git"),
         (True, "cd owlbox"),
@@ -386,7 +391,7 @@ def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_
         "git clone https://github.com/Botmaster3/owlbox.git",
         "cd owlbox",
     ])
-    h3(f"{n}.6.2 Installationsskript ausführen (1. Durchlauf)")
+    h3(f"{n}.5.2 Installationsskript ausführen (1. Durchlauf)")
     story.append(terminal_mockup(app_name, [
         (True, "sudo ./scripts/install.sh"),
         (False, "[*] Installiere Systempakete ..."),
@@ -432,7 +437,7 @@ def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_
         "beim Boot sowie der Boot-Splash-Bildschirm. Alles reine Boot-Zeit-Optimierungen ohne "
         "Funktionsverlust für OwlBox."
     ))
-    h3(f"{n}.6.3 Installationsskript erneut ausführen (2. Durchlauf, nach dem Neustart)")
+    h3(f"{n}.5.3 Installationsskript erneut ausführen (2. Durchlauf, nach dem Neustart)")
     p(
         "Nach dem Neustart erneut per SSH verbinden und das Skript noch einmal starten - dafür "
         "nicht mehr in das Repo-Verzeichnis wechseln, sondern den stabilen Befehl "
@@ -461,7 +466,7 @@ def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_
         "Den Kiosk-Autostart vorbereiten: ein eigener systemd-Dienst "
         "(" + mono("owlbox-kiosk.service") + "), der X direkt startet (kein Desktop, kein "
         "Login-Bildschirm) und darin Chromium im Vollbild - noch nicht aktiviert, siehe "
-        f"nächster Schritt ({n}.6.4)",
+        f"nächster Schritt ({n}.5.4)",
         "Den systemd-Dienst " + mono("owlbox.service") + " installieren - ebenfalls noch "
         "nicht aktiviert oder gestartet",
     ])
@@ -482,7 +487,7 @@ def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_
         "und Anpassen."
     ))
 
-    h3(f"{n}.6.4 Autostart aktivieren")
+    h3(f"{n}.5.4 Autostart aktivieren")
     p(
         "Bewusst getrennt vom Installationsskript: " + mono("owlbox.service") + " und " +
         mono("owlbox-kiosk.service") + " werden erst durch das separate, geführte Werkzeug " +
@@ -512,8 +517,8 @@ def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_
         "an, falls etwas nicht wie erwartet aussieht."
     ))
 
-    # -- X.7 Browser-Einrichtung -----------------------------------------------
-    h2(f"{n}.7 Erste Einrichtung im Browser")
+    # -- X.6 Browser-Einrichtung -----------------------------------------------
+    h2(f"{n}.6 Erste Einrichtung im Browser")
     step(1, "IP-Adresse ermitteln",
          "Direkt am Pi: " + mono("hostname -I") + f". Oder am Router nachsehen. Oder den "
          "Hostnamen bzw. die IP-Adresse aus Abschnitt „IP-Adresse des Pi herausfinden“ in "
@@ -541,8 +546,8 @@ def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_
         "OwlBox-Bedienungsanleitung.pdf, Kapitel 10.5."
     ))
 
-    # -- X.8 Erste Geschichte -----------------------------------------------------
-    h2(f"{n}.8 Erste Geschichte anlegen und Chip zuweisen")
+    # -- X.7 Erste Geschichte -----------------------------------------------------
+    h2(f"{n}.7 Erste Geschichte anlegen und Chip zuweisen")
     p(
         "Unter „Hinzufügen“ Titel vergeben und Audiodateien bzw. einen Ordner hochladen, dann "
         "in der „Bibliothek“ bei dieser Geschichte auf „Chip zuweisen“ klicken und einen "
@@ -554,8 +559,8 @@ def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_
         "OwlBox-Schnellstart.pdf."
     ))
 
-    # -- X.9 Fertig ----------------------------------------------------------------
-    h2(f"{n}.9 Fertig - wie geht es weiter?")
+    # -- X.8 Fertig ----------------------------------------------------------------
+    h2(f"{n}.8 Fertig - wie geht es weiter?")
     bullets([
         "<b>OwlBox-Schnellstart.pdf</b> - die ersten Schritte im Alltag, kompakt auf drei "
         "Seiten.",
@@ -583,7 +588,6 @@ install_section(
          "klicken."),
         ("Starten", "Raspberry Pi Imager über das Startmenü öffnen."),
     ],
-    shortcut="Strg+Umschalt+X",
     terminal_name="die Eingabeaufforderung (cmd) - seit Windows 10 Version 1809 mit eingebautem "
                    "SSH-Client; alternativ PowerShell oder die neuere Windows-Terminal-App "
                    "(Windows 11 vorinstalliert, für Windows 10 kostenlos im Microsoft Store); "
@@ -609,7 +613,6 @@ install_section(
          "App stamme von einem „nicht verifizierten Entwickler“: bei gedrückter ctrl-Taste "
          "(bzw. Rechtsklick) auf die App klicken → „Öffnen“ wählen und bestätigen."),
     ],
-    shortcut="⌘+Umschalt+X",
     terminal_name="Terminal.app (unter Programme → Dienstprogramme, mit eingebautem SSH-Client)",
     terminal_open="Terminal.app (Programme → Dienstprogramme → Terminal, oder per Spotlight - "
                    "⌘+Leertaste, „Terminal“ eingeben)",
@@ -629,7 +632,6 @@ install_section(
          "Paketmanager verfügbar ist oder eine neuere Version gewünscht wird."),
         ("Starten", "Über das Anwendungsmenü oder im Terminal mit " + mono("rpi-imager") + "."),
     ],
-    shortcut="Strg+Umschalt+X",
     terminal_name="ein beliebiges Terminalprogramm mit Bash (z.B. GNOME Terminal oder Konsole, "
                    "mit eingebautem SSH-Client)",
     terminal_open="ein Terminalprogramm (z.B. GNOME Terminal oder Konsole, über das "
@@ -663,7 +665,7 @@ story.append(spec_table(
          "verbinden und mit yes bestätigen (Kasten im Abschnitt „Erster Start“)."],
         ["SSH: „Connection closed by … port 22“ oder „Connection refused“",
          "Der Pi startet noch bzw. gerade neu (erster Start, nach sudo reboot). 1–2 Minuten "
-         "warten und erneut verbinden. Bleibt es so: SSH im Imager aktiviert? Sonst SD-Karte neu "
+         "warten und erneut verbinden. Bleibt es so: im Imager unter „Fernzugriff“ SSH aktiviert? Sonst SD-Karte neu "
          "beschreiben und dabei SSH einschalten."],
         ["SSH: „Permission denied, please try again.“",
          "Benutzername oder Passwort falsch. Benutzername ist der aus dem Imager (nicht "
