@@ -284,13 +284,25 @@ def install_section(n, os_name, imager_steps, shortcut, terminal_name, terminal_
         "Sternchen) – das ist normal. Einfach tippen und Enter.",
         "Erfolgreich verbunden, wenn die Zeile so aussieht: " + mono("pi@owlbox:~ $") +
         ". Alles Weitere tippst du jetzt auf dem Pi.",
-        "Meldung „REMOTE HOST IDENTIFICATION HAS CHANGED“ (z. B. nach neuem Beschreiben der "
-        "SD-Karte): " + mono("ssh-keygen -R owlbox.local") + " bzw. " +
-        mono("ssh-keygen -R 192.168.178.45") + " ausführen und neu verbinden.",
         "Verbindung abbrechen/beenden: " + mono("exit") + ".",
         "In allen folgenden Beispielen steht " + mono("pi") + " als Benutzername und "
         + mono("owlbox.local") + " als Adresse – setze deinen Benutzernamen bzw. die IP-Adresse ein.",
     ])
+    story.append(note_box(
+        "<b>Warnung „REMOTE HOST IDENTIFICATION HAS CHANGED!“ – kommt fast immer vor.</b> "
+        "Hast du schon einmal mit einem Pi unter dieser Adresse gearbeitet und die SD-Karte neu "
+        "beschrieben oder einen neuen Pi eingesetzt, bricht SSH mit dieser Meldung ab "
+        "(darunter „Offending ED25519 key in …/.ssh/known_hosts“ – statt ED25519 kann auch ECDSA oder RSA stehen – und „Host key verification "
+        "failed.“). Grund: Jedes frisch installierte System hat eine neue Kennung, dein Rechner "
+        "kennt aber noch die alte. Die Warnung ist dann harmlos. Lösung – auf deinem Rechner, "
+        "nicht auf dem Pi, mit deiner IP-Adresse statt der Beispieladresse:<br/>"
+        + mono("ssh-keygen -R 192.168.178.45") + "<br/>"
+        + mono("ssh-keygen -R owlbox.local") + "<br/>"
+        "(„not found“ bei einer der beiden Zeilen ist in Ordnung.) Danach neu verbinden und die "
+        "Frage nach dem Fingerprint mit " + mono("yes") + " beantworten. Nur wenn du an Pi und "
+        "SD-Karte nichts geändert hast, nimm die Warnung ernst und verbinde dich nicht.",
+        kind="warn",
+    ))
     p(
         "Jetzt wie oben per SSH verbinden. Raspberry Pi OS Lite "
         "bringt git nicht von Haus aus mit - gleich mit installieren, dann das System einmal "
@@ -635,6 +647,21 @@ story.append(spec_table(
          "sudo apt update && sudo apt install -y git. Steht dort der eigene Rechnername (lokal "
          "im Terminal, macOS), stattdessen xcode-select --install ausführen und den Dialog "
          "bestätigen."],
+        ["SSH: „WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!“ / „Host key verification failed.“",
+         "Neues System auf der SD-Karte oder neuer Pi, alte Kennung noch auf deinem Rechner. Auf "
+         "deinem Rechner ssh-keygen -R &lt;IP-Adresse&gt; und ssh-keygen -R owlbox.local, dann neu "
+         "verbinden und mit yes bestätigen (Kasten im Abschnitt „Erster Start“)."],
+        ["SSH: „Connection closed by … port 22“ oder „Connection refused“",
+         "Der Pi startet noch bzw. gerade neu (erster Start, nach sudo reboot). 1–2 Minuten "
+         "warten und erneut verbinden. Bleibt es so: SSH im Imager aktiviert? Sonst SD-Karte neu "
+         "beschreiben und dabei SSH einschalten."],
+        ["SSH: „Permission denied, please try again.“",
+         "Benutzername oder Passwort falsch. Benutzername ist der aus dem Imager (nicht "
+         "unbedingt pi); beim Passwort erscheinen beim Tippen keine Zeichen. Tastaturlayout "
+         "beachten (y/z vertauscht?)."],
+        ["SSH: „Operation timed out“ / „Connection timed out“ / „No route to host“",
+         "Falsche IP-Adresse oder Pi nicht im Netz. IP im Router prüfen, Rechner im selben "
+         "WLAN/Netz wie der Pi?"],
         ["owlbox.local nicht erreichbar", "IP-Adresse stattdessen verwenden (Router-Oberfläche "
          "oder Bildschirm+Tastatur direkt am Pi mit hostname -I)."],
         ["SSH-Verbindung wird abgelehnt", "Prüfen, ob SSH beim Flashen (Schritt „Anpassungen "
