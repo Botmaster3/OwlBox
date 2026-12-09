@@ -343,3 +343,13 @@ def test_non_ascii_filename_keeps_audio_extension(config):
     assert resp.status_code == 201
     [t] = repository.get_tracks(resp.get_json()["id"])
     assert t.filename.endswith(".mp3")
+
+
+def test_wma_upload_is_accepted(config):
+    client, engine = _make_client(config)
+    _login(client)
+    resp = client.post("/api/stories", data={"title": "W",
+                       "audio_files": [(io.BytesIO(b"x"), "01 Kapitel.wma")]}, content_type="multipart/form-data")
+    assert resp.status_code == 201
+    [t] = repository.get_tracks(resp.get_json()["id"])
+    assert t.filename == "01_Kapitel.wma"

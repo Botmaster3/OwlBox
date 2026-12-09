@@ -1,5 +1,5 @@
 (function () {
-  const AUDIO_EXTENSIONS = [".mp3", ".m4a", ".mp4", ".ogg", ".oga", ".flac", ".wav", ".opus"];
+  const AUDIO_EXTENSIONS = [".mp3", ".m4a", ".mp4", ".ogg", ".oga", ".flac", ".wav", ".opus", ".wma", ".aac"];
   const IMAGE_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp"];
 
   const createForm = document.getElementById("create-form");

@@ -15,7 +15,7 @@ from werkzeug.utils import secure_filename
 from .. import multiroom, network, repository, system_info
 from ..db import backup_to
 from ..engine import FUNCTION_ACTION_VALUES
-from ..media_utils import is_allowed_audio, is_allowed_image, probe_audio
+from ..media_utils import is_allowed_audio, is_allowed_browser_audio, is_allowed_image, probe_audio
 from .auth import admin_required
 
 logger = logging.getLogger("owlbox.web")
@@ -1034,7 +1034,7 @@ def upload_sound_clips():
     if not files:
         return jsonify({"error": "at least one sound file is required"}), 400
     for f in files:
-        if not is_allowed_audio(f.filename):
+        if not is_allowed_browser_audio(f.filename):
             return jsonify({"error": f"unsupported audio file: {f.filename}"}), 400
 
     sounds_dir = _config().media_dir / "sounds"
@@ -1085,7 +1085,7 @@ def upload_quiz_item():
         return jsonify({"error": "image and sound are both required"}), 400
     if not is_allowed_image(image.filename):
         return jsonify({"error": f"unsupported image: {image.filename}"}), 400
-    if not is_allowed_audio(sound.filename):
+    if not is_allowed_browser_audio(sound.filename):
         return jsonify({"error": f"unsupported audio file: {sound.filename}"}), 400
 
     # Flat shared folder for both images and sounds - the uuid filenames
