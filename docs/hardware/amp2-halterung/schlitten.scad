@@ -107,6 +107,12 @@ m3_kopf_h = 3.2;
 m3_durch = 3.4;
 stuetze_versatz = -2.5;  // M3-Löcher aus der Fußmitte Richtung Pi verschoben (Wunsch nach der Anprobe)
 stuetze_x = (flansch_x0 + amp_rueck_x) / 2 + stuetze_versatz; // M3-Schrauben von unten durch die Querstege in den Fuß der Stütze
+// 2. Anprobe (09.12.2026): Stütze 2 mm weiter Richtung Display. Der gedruckte Schlitten bleibt,
+// seine M3-Löcher (stuetze_x) ändern sich nicht. In der Stütze liegen die M3-Löcher damit 2 mm
+// weiter Richtung Pi; der Fuß bleibt auf der Pi-Seite bei flansch_x0, wird also 2 mm länger
+// (sonst nur 1,8 mm Wand neben dem Loch).
+stuetze_korr = 2;
+amp_anlage_x = amp_rueck_x + stuetze_korr;   // Anlagefläche der Stütze am Amp2
 stuetze_schrauben_z = [-54.5, 3.5]; // = Lage der Querstege
 
 $fn = 36;
@@ -120,7 +126,7 @@ amp_loecher_y = [for (y = amp_loch_y) y + hub + amp_hoehe_korr];
 klemm_b = platte_d - zk_h + luft + alu_d + pcb_d + abstand_h + buegel_d;   // Gegenseite bis Oberkante Bügel B
 klemm_a = klemm_b + nhh_stapel;                                          // GPIO-Seite bis Oberkante Nano HAT Hacker
 echo(str("Pi-Schrauben M2,5 Zylinderkopf von unten: GPIO-Seite Klemmlänge ", klemm_a, " mm -> M2,5 x 35 + Mutter, Gegenseite ", klemm_b, " mm -> M2,5 x 30 + Rändelmutter; Pi/Amp2 ", hub, " mm höher als ursprünglich"));
-echo(str("Amp2-Stütze: 2 x M3 x 8 Zylinderkopf von unten (", platte_d - m3_kopf_h, " mm Steg + ", flansch_d - 1, " mm Gewinde im Fuß)"));
+echo(str("Amp2-Stütze: M3-Löcher ", stuetze_x - flansch_x0, " mm von der Pi-Seite des Fußes, Fuß ", amp_anlage_x - flansch_x0, " mm breit; 2 x M3 x 8 Zylinderkopf von unten (", platte_d - m3_kopf_h, " mm Steg + ", flansch_d - 1, " mm Gewinde im Fuß)"));
 echo(str("Schlitten mit angeformten Abstandshaltern: ", front_z - rueck_z - 2 * spiel_laenge, " mm lang"));
 
 module fuss(x, z0 = platte_z[0], z1 = platte_z[1]) {
@@ -172,25 +178,25 @@ module stuetze() {
     y_oben = amp_loecher_y[1];
     difference() {
         union() {
-            for (z = pfosten_z) translate([amp_rueck_x - pfosten_d, oben_y, z - pfosten_breite / 2]) cube([pfosten_d, amp_oben - oben_y, pfosten_breite]);
+            for (z = pfosten_z) translate([amp_anlage_x - pfosten_d, oben_y, z - pfosten_breite / 2]) cube([pfosten_d, amp_oben - oben_y, pfosten_breite]);
             // Querriegel oben, hinter den oberen Amp2-Löchern
-            translate([amp_rueck_x - pfosten_d, amp_oben - 7, pfosten_z[0] - pfosten_breite / 2]) cube([pfosten_d, 7, pfosten_z[1] - pfosten_z[0] + pfosten_breite]);
-            for (z = amp_loch_z) translate([amp_rueck_x - pfosten_d, y_oben, z]) rotate([0, 90, 0]) cylinder(d = auge_d, h = pfosten_d);
+            translate([amp_anlage_x - pfosten_d, amp_oben - 7, pfosten_z[0] - pfosten_breite / 2]) cube([pfosten_d, 7, pfosten_z[1] - pfosten_z[0] + pfosten_breite]);
+            for (z = amp_loch_z) translate([amp_anlage_x - pfosten_d, y_oben, z]) rotate([0, 90, 0]) cylinder(d = auge_d, h = pfosten_d);
             // Fuß auf den Querstegen
-            translate([flansch_x0, oben_y, pfosten_z[0] - pfosten_breite / 2]) cube([amp_rueck_x - flansch_x0, flansch_d, pfosten_z[1] - pfosten_z[0] + pfosten_breite]);
+            translate([flansch_x0, oben_y, pfosten_z[0] - pfosten_breite / 2]) cube([amp_anlage_x - flansch_x0, flansch_d, pfosten_z[1] - pfosten_z[0] + pfosten_breite]);
             for (z = pfosten_z) hull() {
-                translate([amp_rueck_x - pfosten_d, oben_y, z - 2]) cube([pfosten_d, 14, 4]);
+                translate([amp_anlage_x - pfosten_d, oben_y, z - 2]) cube([pfosten_d, 14, 4]);
                 translate([flansch_x0, oben_y, z - 2]) cube([0.5, flansch_d, 4]);
             }
         }
-        for (z = amp_loch_z) translate([amp_rueck_x + 0.01, y_oben, z]) rotate([0, -90, 0]) {
+        for (z = amp_loch_z) translate([amp_anlage_x + 0.01, y_oben, z]) rotate([0, -90, 0]) {
             if (einschmelz) { cylinder(d = insert_d, h = insert_l + 0.6); cylinder(d = 2.7, h = pfosten_d + 1); }
             else { cylinder(d = kern_schneiden, h = pfosten_d + 1); cylinder(d1 = 3.2, d2 = kern_schneiden, h = 0.5); }
         }
         for (z = stuetze_schrauben_z) translate([stuetze_x, oben_y - 0.01, z]) rotate([-90, 0, 0])
             cylinder(d = stuetze_befestigung == "einschmelz" ? m3_insert : m3_kern, h = flansch_d - 1);
         // Tasche im Querriegel für die Bauteile auf der Amp2-Rückseite (laut STEP bis 2,7 mm hoch)
-        translate([amp_rueck_x - 3.4, amp_oben - 8, -39]) cube([3.5, 3.5 + 8 - (amp_oben - y_oben) - 1.4, 39]);
+        translate([amp_anlage_x - 3.4, amp_oben - 8, -39]) cube([3.5, 3.5 + 8 - (amp_oben - y_oben) - 1.4, 39]);
     }
 }
 
@@ -210,7 +216,7 @@ module abstandshalter_alle() {
 // Druckausrichtung: Schlitten mit der Oberseite aufs Bett (Füße nach oben),
 // Stütze mit der Amp2-Anlagefläche aufs Bett.
 if (teil == "schlitten") multmatrix([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, oben_y], [0, 0, 0, 1]]) schlitten();
-else if (teil == "stuetze") multmatrix([[0, 0, 1, 0], [0, 1, 0, 0], [-1, 0, 0, amp_rueck_x], [0, 0, 0, 1]]) stuetze();
+else if (teil == "stuetze") multmatrix([[0, 0, 1, 0], [0, 1, 0, 0], [-1, 0, 0, amp_anlage_x], [0, 0, 0, 1]]) stuetze();
 else if (teil == "nhh_huelsen") {
     // 2 Hülsen zwischen Stahlbügel A des GeeekPi-Kühlers und Nano HAT Hacker (innen 2,7, außen 5,8, 3,3 lang)
     for (i = [0:1]) translate([i * 9, 0, 0]) difference() { cylinder(d = 5.8, h = 3.3, $fn = 48); translate([0, 0, -1]) cylinder(d = 2.7, h = 6, $fn = 32); }

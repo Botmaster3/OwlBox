@@ -21,7 +21,7 @@ def pin(n):
     # Amp2 hochkant, GPIO-Kante unten: die GERADE Reihe liegt wie auf jedem HAT am Platinenrand, also UNTEN,
     # die ungerade Reihe oben (geprüft von pinnible-peter; vorher waren die Reihen hier vertauscht).
     y = (-31.08 if n % 2 else -33.62) + H
-    return np.array([34.28, y, z])
+    return np.array([34.28 + 2.0, y, z])   # +2: Amp2 sitzt laut 2. Anprobe 2 mm weiter außen (amp_luft)
 
 def V(*p): return np.array(p, float)
 

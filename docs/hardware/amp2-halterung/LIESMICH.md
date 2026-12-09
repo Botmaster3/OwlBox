@@ -7,7 +7,7 @@ offener **Rahmen** (zwei Längsholme über den Nuten, drei Querstege, 5,5 mm sta
 reichen über die ganze Nut von der Rückwand bis zur Frontplatte (119,4 mm), die früheren
 Abstandshalter sind angeformt – ein Bauteil, der Schlitten steht ohne Zusatzteile fest.
 Pi und Amp2 sitzen 21 mm links der ursprünglichen Lage, weg vom Display: vor dem 40-pol.
-DuPont-Stecker am Amp2 sind so ca. 28 mm Platz bis zur Display-Rückseite, und die Netzteilbuchse
+DuPont-Stecker am Amp2 sind so ca. 26–28 mm Platz bis zur Display-Rückseite (bei der Anprobe nachmessen), und die Netzteilbuchse
 kann wieder **unten** in der Rückwand sitzen (von hinten gesehen links). Die Alu-Platte des Kühlers
 liegt nicht auf, sondern sitzt auf vier **Distanzhülsen** 6 mm über dem Rahmen, darunter ist Luft.
 
@@ -41,6 +41,10 @@ liegt nicht auf, sondern sitzt auf vier **Distanzhülsen** 6 mm über dem Rahmen
   gibt es stattdessen Bohrungen für Einschmelzmuttern M3 im Fuß. Die beiden M3-Löcher sitzen 2,5 mm
   aus der Fußmitte Richtung Pi (`stuetze_versatz`); Rahmen und Stütze aus einem älteren Druck passen
   deshalb nicht zusammen, beide neu drucken.
+  **2. Anprobe (09.12.2026):** Zwischen Stütze und Amp2-Rückseite war ca. 2 mm Luft. Die Stütze steht
+  deshalb 2 mm weiter Richtung Display (`stuetze_korr = 2`); ihre M3-Löcher bleiben über den Löchern des
+  schon gedruckten Schlittens, der Fuß ist 2 mm länger. **Nur die Stütze neu drucken, der Schlitten
+  passt weiter.**
 - **Wannenstecker WSC40** (40-pol., 90°, RM 2,54) **oben** auf dem Nano HAT Hacker (Seite weg vom Pi),
   im äußeren Lochfeld, Steckseite nach außen zum Amp2. Der Stecker-Körper liegt oben, nur seine Beinchen gehen durch und werden
   auf der Pi-Seite verlötet. **Den Stecker-Körper nie unten (Pi-Seite) einsetzen:** Der Nano HAT Hacker verbindet seine beiden Lochfelder 1:1, so eingelötet kommen die
@@ -53,7 +57,12 @@ liegt nicht auf, sondern sitzt auf vier **Distanzhülsen** 6 mm über dem Rahmen
   Die unteren Amp2-Löcher liegen vor der Wanne und bleiben frei.
 - 2 × M2,5 × 6 Zylinderkopf (normale Maschinenschrauben) für den Amp2, nur in die **oberen** Löcher. Die Pfosten stehen neben der
   Wanne, der Querriegel oben hat Kernlöcher (2,2 mm), die Schrauben schneiden ihr Gewinde beim ersten Eindrehen selbst – langsam
-  eindrehen, nicht überdrehen. **Vorher anprobieren:** Amp2 in den Wannenstecker stecken und prüfen,
+  eindrehen, nicht überdrehen. **Vorher anprobieren:** Amp2 bis zum Boden und mittig in den
+  Wannenstecker stecken, Stütze mit den M3-Schrauben handfest anschrauben. Die Amp2-Rückseite muss an
+  den Pfosten anliegen, ohne gedrückt oder gezogen zu werden (höchstens ca. 0,5 mm Luft); sonst
+  `stuetze_korr` anpassen (+ = Richtung Display) und die Stütze neu drucken. Beim Eindrehen der M2,5
+  darf sich der Amp2 nicht in der Wanne bewegen. Danach die Pflicht-Prüfung ab Schritt 2 wiederholen
+  (der Amp2 wurde neu gesteckt). Außerdem prüfen,
   ob seine Löcher über den Bohrungen stehen; weicht die Höhe ab, `amp_hoehe_korr` in der `.scad`
   anpassen (+ = höher) und die Stütze neu drucken. Alternativen über `befestigung`:
   `"einschmelz"` (Einschmelzmuttern M2,5, Bohrung 3,6 mm, dann M2,5 × 5) oder `"langloch"`

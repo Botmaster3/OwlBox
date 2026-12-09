@@ -20,12 +20,12 @@ module display() {
 module power() {
     // Einbaubuchse in der Rückwand (3MF): Loch D22 unten rechts von vorn (x=52,4, y=-42,4) = von hinten unten links
     color("#151515") translate([52.4,-42.4,-72]) { translate([-13,-12,0]) cube([26,24,3]); translate([0,0,3]) cylinder(d=20,h=12,$fn=40); translate([0,0,15]) cylinder(d1=12,d2=6,h=12,$fn=30); }
-    // Winkelstecker auf der Hohlbuchse oben am Amp2, Kabelabgang zur Display-Seite
+    // Winkelstecker auf der Hohlbuchse oben am Amp2, Kabelabgang zur Display-Seite (+2 mm: Amp2-Lage nach 2. Anprobe)
     color("#151515") {
-    translate([24,15,-31.5]) rotate([-90,0,0]) cylinder(d=5.5,h=6,$fn=20);
-    translate([24,21,-31.5]) rotate([-90,0,0]) cylinder(d=11,h=14,$fn=30);
-    translate([24,30,-31.5]) rotate([0,90,0]) cylinder(d=11,h=14,$fn=30);
-    translate([38,30,-31.5]) rotate([0,90,0]) cylinder(d=9,h=12,$fn=24);
+    translate([26,15,-31.5]) rotate([-90,0,0]) cylinder(d=5.5,h=6,$fn=20);
+    translate([26,21,-31.5]) rotate([-90,0,0]) cylinder(d=11,h=14,$fn=30);
+    translate([26,30,-31.5]) rotate([0,90,0]) cylinder(d=11,h=14,$fn=30);
+    translate([40,30,-31.5]) rotate([0,90,0]) cylinder(d=9,h=12,$fn=24);
     }
 }
 

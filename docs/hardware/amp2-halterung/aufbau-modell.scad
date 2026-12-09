@@ -161,7 +161,9 @@ pin_tip_y = wanne_front_y - 0.5;
 // Platine 65 x 56 (im STEP 1,4 mm, real 1,58 mm), Buchse 2x20 unten 7,15 mm hoch, Klemmen 14 mm.
 // Die Buchse des Amp2 steckt bis zum Boden in der Wanne, die Wanne hält den Amp2 unten.
 amp_d = 1.58;                         // Platinendicke Amp2 (gemessen)
-amp_y = wanne_boden_y + 7.15;         // Rückseite der Amp2-Platine
+amp_luft = 2;                         // 2. Anprobe 09.12.2026: Amp2 sitzt real 2 mm weiter außen als mit den
+                                      // angenommenen Wannenmaßen berechnet (Stütze hatte 2 mm Luft)
+amp_y = wanne_boden_y + 7.15 + amp_luft;   // Rückseite der Amp2-Platine
 amp_z0 = hdr_z - 3.51;                // Unterkante (Header-Mitte 3,51 mm vom Rand, laut STEP)
 amp_h = 56;
 if (show_amp) {
