@@ -512,7 +512,10 @@ def test_shuffle_function_tag_toggles_on_then_off_across_two_placements(config):
         engine.simulate_scan("SHUFFLECARD")
         time.sleep(0.15)
         state = engine.get_state()
-        assert state["story"] is None
+        # Die geladene Geschichte läuft weiter und bleibt auf dem Display sichtbar
+        # (früher: story None -> Kiosk zeigte "Kein Chip aufgelegt" ohne Cover/Tracks).
+        assert state["story"]["id"] == story.id
+        assert state["story"]["shuffle"] is True
         assert state["function_tag"] == "shuffle_toggle"
         assert engine._player._shuffle_enabled is True
         assert repository.get_story(story.id).shuffle is True
@@ -715,7 +718,8 @@ def test_function_tag_toggles_pause_without_being_treated_as_unknown(config):
         assert state["player"]["playing"] is False
         assert state["function_tag"] == "toggle_pause"
         assert state["unknown_tag"] is None
-        assert state["story"] is None
+        # pausierte Geschichte bleibt auf dem Display sichtbar
+        assert state["story"] is not None
     finally:
         engine.stop()
 
@@ -2515,3 +2519,53 @@ def test_set_multiroom_config_bypasses_the_throttle(config, monkeypatch):
     engine.set_multiroom_config(True, True)  # would otherwise still be inside the 15s window
     assert len(calls) == 2  # the bypass actually ran a fresh check, not throttled away
     assert engine.get_state()["multiroom"]["effective_role"] == "master"
+
+
+def test_function_tag_keeps_showing_the_loaded_story_and_stream(config):
+    config.rfid.poll_interval = 0.01
+    config.rfid.missing_reads_to_remove = 2
+    story = _make_story_with_file(config, "AABBCC")
+    radio = repository.create_story(title="Radio", stream_url="http://example.com/stream")
+    repository.assign_uid(radio.id, "STREAMCARD")
+    repository.set_function_tag("VOLUPCARD", "volume_up")
+
+    engine = Engine(config)
+    engine.start()
+    try:
+        engine.simulate_scan("AABBCC")
+        time.sleep(0.15)
+        engine.simulate_scan("VOLUPCARD")
+        time.sleep(0.15)
+        state = engine.get_state()
+        assert state["story"]["title"] == story.title
+        assert state["story"]["tracks"]
+        engine.simulate_remove()
+        time.sleep(0.15)
+        assert engine.get_state()["story"]["id"] == story.id
+
+        engine.simulate_scan("STREAMCARD")
+        time.sleep(0.15)
+        engine.simulate_scan("VOLUPCARD")
+        time.sleep(0.15)
+        state = engine.get_state()
+        assert state["story"]["title"] == "Radio"
+        assert state["story"]["is_stream"] is True
+    finally:
+        engine.stop()
+
+
+def test_stop_clears_the_displayed_story(config):
+    config.rfid.poll_interval = 0.01
+    _make_story_with_file(config, "AABBCC")
+    repository.set_function_tag("VOLUPCARD", "volume_up")
+    engine = Engine(config)
+    engine.start()
+    try:
+        engine.simulate_scan("AABBCC")
+        time.sleep(0.15)
+        engine.stop_playback()
+        engine.simulate_scan("VOLUPCARD")
+        time.sleep(0.15)
+        assert engine.get_state()["story"] is None
+    finally:
+        engine.stop()

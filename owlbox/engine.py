@@ -85,6 +85,12 @@ class Engine:
         # function-card scanned after lifting the story chip still knows
         # what to apply itself to.
         self._loaded_story_id: Optional[int] = None
+        # Zuletzt geladene Geschichte (auch Livestream), solange der Player sie noch hat.
+        # Funktions-, Eltern- und unbekannte Chips setzen _current_story auf None, die
+        # Geschichte läuft aber weiter – die Anzeige soll sie dann weiter zeigen statt
+        # "Kein Chip aufgelegt" (an echter Hardware so aufgefallen: nach dem WLAN-Chip
+        # verschwanden Cover, Titel und Tracks vom Kiosk).
+        self._displayed_story: Optional[repository.Story] = None
         self._current_function_action: Optional[str] = None
         self._current_parent_label: Optional[str] = None
         self._last_unknown_uid: Optional[str] = None
@@ -355,6 +361,7 @@ class Engine:
         self._last_stat_time = time.monotonic()
         self._play_chime("known")
 
+        self._displayed_story = story
         if story.stream_url:
             # A livestream has no tracks/position to resume - always join live,
             # and it has no shuffle/repeat concept either.
@@ -482,6 +489,7 @@ class Engine:
             self._current_function_action = None
             self._current_parent_label = None
             self._loaded_story_id = None
+            self._displayed_story = None
         self._player.pause()
 
     def _execute_function_action(self, action: str) -> None:
@@ -1430,6 +1438,7 @@ class Engine:
     def get_state(self) -> dict:
         with self._lock:
             story = self._current_story
+            displayed_story = self._displayed_story
             current_uid = self._current_uid
             function_action = self._current_function_action
             parent_label = self._current_parent_label
@@ -1506,6 +1515,14 @@ class Engine:
         if sleep_timer_end is not None:
             sleep_timer_remaining = max(0, round(sleep_timer_end - time.monotonic()))
 
+        is_unknown = (
+            story is None and function_action is None and parent_label is None and current_uid is not None
+        )
+        if story is None and displayed_story is not None:
+            # Funktions-/Eltern-/unbekannter Chip: die geladene Geschichte läuft weiter,
+            # also weiter anzeigen (frisch aus der DB, damit Shuffle/Repeat aktuell sind).
+            story = repository.get_story(displayed_story.id)  # None, falls inzwischen gelöscht
+
         track_title = None
         track_titles: list[str] = []
         current_track_index: Optional[int] = None
@@ -1517,9 +1534,6 @@ class Engine:
                 track_title = track_titles[index]
                 current_track_index = index
 
-        is_unknown = (
-            story is None and function_action is None and parent_label is None and current_uid is not None
-        )
 
         return {
             "uid": current_uid,
