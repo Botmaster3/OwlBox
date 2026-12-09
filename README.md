@@ -118,7 +118,7 @@ den Pi geladen und einem Chip zugewiesen.
     wie oft und wie lange gehört sowie zuletzt gespielt). Jeder Titel hat eine Checkbox - eine oder
     mehrere ausgewählte (auch über mehrere Geschichten hinweg gemischt) lassen sich über eine
     einblendende Leiste am unteren Rand direkt zu einer neuen Playlist zusammenfassen, ohne den
-    Umweg über Hinzufügen.
+    Umweg über Hinzufügen. Pro Geschichte gibt es „➕ Als Nächstes“ (Warteschlange, siehe unten).
   - **Hinzufügen** - einzelne Dateien, einen ganzen Ordner oder eine Livestream-URL (Internetradio o.ä.)
     hochladen/anlegen, Cover/Titel wird aus dem Ordner erkannt. Vierte Option „Playlist aus
     Bibliothek“: eine neue Geschichte aus bereits hochgeladenen Titeln anderer Geschichten
@@ -159,6 +159,14 @@ den Pi geladen und einem Chip zugewiesen.
   Beim ersten Besuch führt ein Einrichtungsassistent durchs Anlegen des
   Admin-Kontos. Die Now-Playing-Anzeige (`/`) für den Touchscreen selbst
   bleibt bewusst ohne Login, da das Display keine Tastatur hat.
+- **Warteschlange**: In der Bibliothek bei einer Geschichte „➕ Als Nächstes“
+  tippen - sie startet automatisch, sobald die laufende Geschichte zu Ende ist.
+  Die Liste steht auf dem Home-Reiter im Web-Admin (▲/▼ zum Umsortieren, ✕
+  zum Entfernen, „Leeren“). Der Nachfolger startet nur, wenn die laufende
+  Geschichte endet, also bei Wiederholung „Aus“; bei „Ordner“ oder „Track“
+  wiederholt sich die Geschichte und die Warteschlange wartet. „Weiter“ beim
+  letzten Track springt sofort zur nächsten. Die Warteschlange wird nicht
+  gespeichert und ist nach einem Neustart der OwlBox leer.
 - **Fallback-Hotspot bei WLAN-Ausfall**: ist WLAN an, aber eine Weile mit
   keinem Netzwerk verbunden, macht der Pi automatisch seinen eigenen
   Access Point auf (SSID/Passwort werden auf Kiosk-Display und im
