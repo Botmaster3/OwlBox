@@ -29,6 +29,10 @@
   let mode = "files";
   let folderAudioFiles = [];
   let folderCoverFile = null;
+  let cdFolders = []; // [{name, files:[File], cover:File|null}] – mehrere CDs nacheinander
+  const cdList = document.getElementById("cd-list");
+  const addCdBtn = document.getElementById("add-cd-btn");
+  const naturalCompare = (a, b) => a.localeCompare(b, "de", { numeric: true, sensitivity: "base" });
   let allTracks = null; // null = not fetched yet
   let selectedTracks = [];
 
@@ -163,35 +167,82 @@
     btn.addEventListener("click", () => setMode(btn.dataset.mode));
   });
 
-  audioFolderInput.addEventListener("change", () => {
-    const allFiles = Array.from(audioFolderInput.files);
-    if (allFiles.length === 0) {
-      folderAudioFiles = [];
-      folderCoverFile = null;
-      folderSummary.textContent = "";
-      coverAutoHint.hidden = true;
-      return;
-    }
-
-    allFiles.sort((a, b) => a.webkitRelativePath.localeCompare(b.webkitRelativePath));
-
-    folderAudioFiles = allFiles.filter((f) => AUDIO_EXTENSIONS.includes(extOf(f.name)));
-    const imageCandidates = allFiles.filter((f) => IMAGE_EXTENSIONS.includes(extOf(f.name)));
-    folderCoverFile = imageCandidates.find((f) => /^(cover|folder|art)\./i.test(f.name)) || imageCandidates[0] || null;
-
-    folderSummary.textContent =
-      `${folderAudioFiles.length} Audiodatei(en) gefunden` + (folderCoverFile ? `, Cover: ${folderCoverFile.name}` : "");
-
+  function rebuildFolderSelection() {
+    folderAudioFiles = cdFolders.flatMap((cd) => cd.files);
+    const firstCover = cdFolders.map((cd) => cd.cover).find((c) => c) || null;
+    folderCoverFile = firstCover;
+    const total = folderAudioFiles.length;
+    folderSummary.textContent = total
+      ? `${total} Audiodatei(en) aus ${cdFolders.length} Ordner(n)` + (folderCoverFile ? `, Cover: ${folderCoverFile.name}` : "")
+      : "";
     if (folderCoverFile) {
       coverAutoHint.hidden = false;
       coverAutoHint.textContent = `Automatisch erkannt: ${folderCoverFile.name} (manuelle Auswahl oben überschreibt das)`;
     } else {
       coverAutoHint.hidden = true;
     }
+    cdList.hidden = cdFolders.length === 0;
+    addCdBtn.hidden = cdFolders.length === 0;
+    cdList.innerHTML = "";
+    cdFolders.forEach((cd, index) => {
+      // Unterordner innerhalb dieses Ordners (z. B. CD1, CD2) gleich mit anzeigen
+      const subs = [...new Set(cd.files.map((f) => f.webkitRelativePath.split("/").slice(1, -1).join("/")).filter(Boolean))];
+      const li = document.createElement("li");
+      li.className = "playlist-track-row";
+      li.innerHTML = `
+        <span class="track-order">
+          <button type="button" data-action="up" ${index === 0 ? "disabled" : ""}>▲</button>
+          <button type="button" data-action="down" ${index === cdFolders.length - 1 ? "disabled" : ""}>▼</button>
+        </span>
+        <div class="playlist-track-info">
+          <div class="playlist-track-title"></div>
+          <div class="playlist-track-story"></div>
+        </div>
+        <button type="button" class="btn secondary small" data-action="remove">Entfernen</button>`;
+      li.querySelector(".playlist-track-title").textContent = `${index + 1}. ${cd.name} – ${cd.files.length} Datei(en)`;
+      li.querySelector(".playlist-track-story").textContent = subs.length > 1 ? `enthält ${subs.join(", ")} (in dieser Reihenfolge)` : "";
+      li.querySelector('[data-action="up"]').addEventListener("click", () => {
+        [cdFolders[index - 1], cdFolders[index]] = [cdFolders[index], cdFolders[index - 1]];
+        rebuildFolderSelection();
+      });
+      li.querySelector('[data-action="down"]').addEventListener("click", () => {
+        [cdFolders[index + 1], cdFolders[index]] = [cdFolders[index], cdFolders[index + 1]];
+        rebuildFolderSelection();
+      });
+      li.querySelector('[data-action="remove"]').addEventListener("click", () => {
+        cdFolders.splice(index, 1);
+        rebuildFolderSelection();
+      });
+      cdList.appendChild(li);
+    });
+  }
 
-    if (!titleInput.value.trim() && allFiles[0].webkitRelativePath) {
-      titleInput.value = allFiles[0].webkitRelativePath.split("/")[0];
+  addCdBtn.addEventListener("click", () => audioFolderInput.click());
+
+  audioFolderInput.addEventListener("change", () => {
+    const allFiles = Array.from(audioFolderInput.files);
+    audioFolderInput.value = ""; // derselbe Ordner darf erneut gewählt werden
+    if (allFiles.length === 0) return;
+
+    allFiles.sort((a, b) => naturalCompare(a.webkitRelativePath, b.webkitRelativePath));
+    const files = allFiles.filter((f) => AUDIO_EXTENSIONS.includes(extOf(f.name)));
+    const images = allFiles.filter((f) => IMAGE_EXTENSIONS.includes(extOf(f.name)));
+    const cover = images.find((f) => /^(cover|folder|art)\./i.test(f.name)) || images[0] || null;
+    const name = allFiles[0].webkitRelativePath.split("/")[0] || `CD ${cdFolders.length + 1}`;
+    if (files.length === 0) {
+      showToast(`Im Ordner „${name}“ sind keine unterstützten Audiodateien.`, true);
+      return;
     }
+    if (cdFolders.some((cd) => cd.name === name && cd.files.length === files.length)) {
+      showToast(`„${name}“ ist schon in der Liste.`, true);
+      return;
+    }
+    cdFolders.push({ name, files, cover });
+    if (!titleInput.value.trim()) {
+      // "Hörspiel CD1" -> "Hörspiel"
+      titleInput.value = name.replace(/[\s_-]*(cd|disc|teil)\s*\d+\s*$/i, "").trim() || name;
+    }
+    rebuildFolderSelection();
   });
 
   async function submitPlaylist() {
@@ -246,7 +297,9 @@
         return;
       }
       for (const f of folderAudioFiles) {
-        formData.append("audio_files", f, f.name);
+        // relativer Pfad mitschicken (z. B. "Hörspiel/CD2/01.mp3"): der Server macht daraus
+        // eindeutige Dateinamen, damit gleich benannte Titel verschiedener CDs sich nicht überschreiben
+        formData.append("audio_files", f, f.webkitRelativePath || f.name);
       }
       const cover = manualCover || folderCoverFile;
       if (cover) formData.append("cover", cover, cover.name);

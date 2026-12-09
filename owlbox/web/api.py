@@ -165,6 +165,36 @@ def get_story(story_id):
     return jsonify(_story_to_dict(story))
 
 
+def _store_audio_upload(story_dir: Path, upload) -> tuple[str, str]:
+    """Speichert eine hochgeladene Audiodatei und gibt (Dateiname, Titel-Vorschlag) zurück.
+
+    Mehrere CDs einer Geschichte haben oft gleich benannte Dateien ("01 Kapitel.mp3"
+    auf CD 1 und CD 2). Der Browser schickt im Ordner-Modus den relativen Pfad mit
+    (z. B. "Hörspiel/CD2/01 Kapitel.mp3"); der Unterordner kommt deshalb als Präfix
+    in den Dateinamen, und bereits vorhandene Namen bekommen eine Nummer angehängt –
+    so überschreibt eine CD nie die andere.
+    """
+    raw = (upload.filename or "").replace("\\", "/")
+    parts = [p for p in raw.split("/") if p not in ("", ".", "..")]
+    base = parts[-1] if parts else "audio"
+    # nur der direkte Elternordner (z. B. "CD2"), nicht der ganze Pfad
+    prefix = secure_filename(parts[-2]) if len(parts) >= 2 else ""
+    name = secure_filename(base) or "audio"
+    suffix_orig = Path(base).suffix.lower()
+    if suffix_orig and not name.lower().endswith(suffix_orig):
+        # z. B. "日本語.mp3" -> secure_filename liefert nur "mp3": Endung retten
+        name = f"{Path(name).stem or 'audio'}{suffix_orig}"
+    if prefix:
+        name = f"{prefix}_{name}"
+    stem, suffix = Path(name).stem, Path(name).suffix
+    candidate, n = name, 2
+    while (story_dir / candidate).exists():
+        candidate = f"{stem}_{n}{suffix}"
+        n += 1
+    upload.save(story_dir / candidate)
+    return candidate, Path(base).stem
+
+
 @api_bp.route("/stories", methods=["POST"])
 @admin_required
 def create_story():
@@ -200,11 +230,9 @@ def create_story():
 
     if not stream_url:
         for position, f in enumerate(audio_files):
-            filename = secure_filename(f.filename)
-            dest = story_dir / filename
-            f.save(dest)
-            duration, tag_title = probe_audio(dest)
-            track_title = tag_title or Path(f.filename).stem
+            filename, fallback_title = _store_audio_upload(story_dir, f)
+            duration, tag_title = probe_audio(story_dir / filename)
+            track_title = tag_title or fallback_title
             repository.add_track(story.id, position, filename, track_title, duration)
 
     uid = request.form.get("uid", "").strip()
@@ -425,11 +453,9 @@ def add_tracks(story_id):
     story_dir.mkdir(parents=True, exist_ok=True)
     next_pos = repository.next_track_position(story_id)
     for offset, f in enumerate(audio_files):
-        filename = secure_filename(f.filename)
-        dest = story_dir / filename
-        f.save(dest)
-        duration, tag_title = probe_audio(dest)
-        repository.add_track(story_id, next_pos + offset, filename, tag_title, duration)
+        filename, fallback_title = _store_audio_upload(story_dir, f)
+        duration, tag_title = probe_audio(story_dir / filename)
+        repository.add_track(story_id, next_pos + offset, filename, tag_title or fallback_title, duration)
     return jsonify(_story_to_dict(repository.get_story(story_id)))
 
 

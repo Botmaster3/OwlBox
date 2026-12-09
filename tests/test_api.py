@@ -279,3 +279,67 @@ def test_game_mode_toggle_flips_state(config):
     assert resp.status_code == 200
     assert resp.get_json() == {"active": False}
     assert engine.get_state()["game_mode"]["active"] is False
+
+
+def test_multi_cd_upload_keeps_same_named_tracks_of_each_cd(config):
+    # Hörspiel mit zwei CDs: beide haben "01 Kapitel.mp3"/"02 Kapitel.mp3".
+    # Früher überschrieb CD 2 die Dateien von CD 1 (nur der Dateiname zählte).
+    client, engine = _make_client(config)
+    _login(client)
+    files = [
+        (io.BytesIO(b"cd1-t1"), "Hoerspiel/CD1/01 Kapitel.mp3"),
+        (io.BytesIO(b"cd1-t2"), "Hoerspiel/CD1/02 Kapitel.mp3"),
+        (io.BytesIO(b"cd2-t1"), "Hoerspiel/CD2/01 Kapitel.mp3"),
+        (io.BytesIO(b"cd2-t2"), "Hoerspiel/CD2/02 Kapitel.mp3"),
+    ]
+    resp = client.post("/api/stories", data={"title": "Hörspiel", "audio_files": files},
+                       content_type="multipart/form-data")
+    assert resp.status_code == 201
+    story_id = resp.get_json()["id"]
+    tracks = repository.get_tracks(story_id)
+    assert [t.filename for t in tracks] == ["CD1_01_Kapitel.mp3", "CD1_02_Kapitel.mp3",
+                                            "CD2_01_Kapitel.mp3", "CD2_02_Kapitel.mp3"]
+    assert [t.position for t in tracks] == [0, 1, 2, 3]
+    story_dir = config.media_dir / str(story_id)
+    assert (story_dir / "CD1_01_Kapitel.mp3").read_bytes() == b"cd1-t1"
+    assert (story_dir / "CD2_01_Kapitel.mp3").read_bytes() == b"cd2-t1"
+    assert tracks[2].title == "01 Kapitel"
+
+
+def test_adding_another_cd_later_appends_without_overwriting(config):
+    client, engine = _make_client(config)
+    _login(client)
+    resp = client.post("/api/stories", data={"title": "Hörspiel",
+                       "audio_files": [(io.BytesIO(b"a"), "01.mp3")]}, content_type="multipart/form-data")
+    story_id = resp.get_json()["id"]
+    # zweite CD über "Titel hinzufügen", gleicher Dateiname ohne Ordner
+    resp = client.post(f"/api/stories/{story_id}/tracks",
+                       data={"audio_files": [(io.BytesIO(b"b"), "01.mp3")]}, content_type="multipart/form-data")
+    assert resp.status_code == 200
+    tracks = repository.get_tracks(story_id)
+    assert [t.filename for t in tracks] == ["01.mp3", "01_2.mp3"]
+    story_dir = config.media_dir / str(story_id)
+    assert (story_dir / "01.mp3").read_bytes() == b"a"
+    assert (story_dir / "01_2.mp3").read_bytes() == b"b"
+
+
+def test_upload_path_traversal_is_neutralised(config):
+    client, engine = _make_client(config)
+    _login(client)
+    resp = client.post("/api/stories", data={"title": "X",
+                       "audio_files": [(io.BytesIO(b"x"), "../../etc/evil.mp3")]}, content_type="multipart/form-data")
+    assert resp.status_code == 201
+    story_id = resp.get_json()["id"]
+    [t] = repository.get_tracks(story_id)
+    assert "/" not in t.filename and ".." not in t.filename
+    assert (config.media_dir / str(story_id) / t.filename).exists()
+
+
+def test_non_ascii_filename_keeps_audio_extension(config):
+    client, engine = _make_client(config)
+    _login(client)
+    resp = client.post("/api/stories", data={"title": "J",
+                       "audio_files": [(io.BytesIO(b"x"), "日本語.mp3")]}, content_type="multipart/form-data")
+    assert resp.status_code == 201
+    [t] = repository.get_tracks(resp.get_json()["id"])
+    assert t.filename.endswith(".mp3")

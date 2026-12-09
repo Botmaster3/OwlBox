@@ -365,8 +365,15 @@ ctrl("Cover-Bild", "Datei-Upload (optional)", "Funktioniert in den Modi Einzelne
 ctrl("Audio-Dateien", "Mehrfach-Datei-Upload (Modus „Einzelne Dateien“)",
      "Die Auswahlreihenfolge im Dateidialog bestimmt die spätere Abspielreihenfolge - nachträglich "
      "änderbar über die ▲/▼-Buttons in der Bibliothek (Kapitel 7.2).")
-ctrl("Ordner", "Ordner-Upload (Modus „Ganzer Ordner“)",
-     "Alle enthaltenen Audiodateien werden alphabetisch sortiert übernommen.")
+ctrl("Ordner", "Ordner-Upload (Modus „Ganzer Ordner“), auch mehrere CDs",
+     "Alle enthaltenen Audiodateien werden in natürlicher Reihenfolge übernommen („Track 2“ vor "
+     "„Track 10“, „CD2“ vor „CD10“). <b>Hörspiel mit mehreren CDs:</b> entweder den Ordner wählen, in "
+     "dem die CD-Unterordner liegen (CD1, CD2 …), oder erst CD 1 wählen und dann mit „+ Weitere CD "
+     "(Ordner) anhängen“ die nächsten. Die CDs erscheinen als Liste, ihre Reihenfolge lässt sich mit "
+     "▲/▼ ändern. Gespeichert wird alles als <b>eine</b> Geschichte, die CDs laufen nacheinander und "
+     "der Chip setzt an der zuletzt gehörten Stelle fort. Gleich benannte Dateien verschiedener CDs "
+     "überschreiben sich nicht. Eine weitere CD lässt sich auch später in der Bibliothek über "
+     "„Titel hinzufügen“ hinten anhängen.")
 ctrl("Livestream-URL", "Textfeld (Modus „Livestream-URL“)",
      "Direkte Adresse eines Audio-Streams (Internetradio o.ä.), beginnend mit http:// oder https://. "
      "Ein zugehöriger Chip verbindet beim Auflegen immer live - es gibt weder eine gespeicherte "
