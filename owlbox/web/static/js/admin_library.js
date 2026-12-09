@@ -337,7 +337,7 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ title, track_ids: selectedTracks.map((t) => t.id) }),
       });
-      showToast(`Playlist "${body.title}" mit ${selectedTracks.length} Titel(n) erstellt.`);
+      showToast(`Playlist „${body.title}“ mit ${selectedTracks.length} Titel erstellt.`);
       selectedTracks = [];
       updateSelectionBar();
       loadStories();
@@ -413,11 +413,13 @@
           <button class="btn danger" data-action="delete">Löschen</button>
         </div>
         <p class="field-help">
-          „Abspielen“ startet diese Geschichte sofort, genau wie das Auflegen ihres Chips - auch
+          „Abspielen“ startet diese Geschichte sofort, genau wie das Auflegen ihres Chips – auch
           ohne dass ihr überhaupt ein Chip zugewiesen ist. „Als Nächstes“ stellt sie in die
           Warteschlange: Sie startet automatisch, sobald die laufende Geschichte zu Ende ist (läuft
           gerade nichts, sofort). Mehrmals bei verschiedenen Geschichten getippt, laufen alle
-          nacheinander - die Reihenfolge lässt sich im Dashboard ändern. „Chip zuweisen“ verknüpft den nächsten
+          nacheinander – die Reihenfolge lässt sich im Dashboard ändern. Bei einem Livestream oder
+          mit Wiederholung „Ordner“/„Track“ endet die laufende Geschichte nie von selbst – dann
+          führt nur „Weiter“ zur nächsten. „Stop“ und ein Neustart leeren die Warteschlange. „Chip zuweisen“ verknüpft den nächsten
           aufgelegten Chip mit dieser Geschichte, „Chip entfernen“ löst die Verknüpfung wieder
           (löscht die Geschichte nicht). „Cover ändern“ ersetzt das Vorschaubild jederzeit, egal
           wie die Geschichte ursprünglich angelegt wurde - praktisch besonders bei Livestream- und
@@ -427,7 +429,7 @@
           CDs: jede CD einzeln über diesen Button nachladen, alle landen in derselben Geschichte, in
           der Reihenfolge des Hinzufügens. Shuffle mischt die Tracks zufällig. „Ordner“ wiederholt
           die ganze Geschichte endlos, „Track“ nur den gerade laufenden Titel, „Aus“ beendet die
-          Wiedergabe nach dem letzten Track - wirkt sofort, falls diese Geschichte gerade läuft.
+          Wiedergabe nach dem letzten Track – wirkt sofort, falls diese Geschichte gerade läuft.
           „Löschen“ entfernt die Geschichte inklusive aller Audiodateien unwiderruflich.
         </p>
       `;
@@ -522,10 +524,10 @@
         });
       }
       header.querySelector('[data-action="delete"]').addEventListener("click", async () => {
-        if (!confirm(`"${story.title}" wirklich löschen?`)) return;
+        if (!confirm(`„${story.title}“ wirklich löschen?`)) return;
         try {
           await api(`/api/stories/${story.id}`, { method: "DELETE" });
-          showToast(`"${story.title}" gelöscht.`);
+          showToast(`„${story.title}“ gelöscht.`);
           loadStories();
         } catch (err) {
           showToast(err.message, true);
@@ -542,7 +544,7 @@
         trackHelp.className = "field-help";
         trackHelp.textContent =
           "Checkbox markiert einen Titel für eine neue Playlist (unten erscheint dann eine Leiste " +
-          "zum Erstellen) - auch über mehrere Geschichten hinweg kombinierbar. ▲/▼ verschieben einen " +
+          "zum Erstellen) – auch über mehrere Geschichten hinweg kombinierbar. ▲/▼ verschieben einen " +
           "Track in der Abspielreihenfolge, das Papierkorb-Symbol entfernt ihn aus der Geschichte " +
           "(die Datei wird dabei ebenfalls gelöscht, auch aus Playlists, die ihn enthalten).";
         row.appendChild(trackHelp);
@@ -553,7 +555,7 @@
   }
 
   function startAssign(story) {
-    assignStatus.textContent = `Halte den Chip für "${story.title}" jetzt an die Box…`;
+    assignStatus.textContent = `Halte den Chip für „${story.title}“ jetzt an die Box…`;
     assignOverlay.hidden = false;
 
     api("/api/scans/last").then((baseline) => {
@@ -594,7 +596,7 @@
     files.forEach((f) => formData.append("audio_files", f));
     try {
       await api(`/api/stories/${storyId}/tracks`, { method: "POST", body: formData });
-      showToast(`${files.length} Track(s) hinzugefügt.`);
+      showToast(`${files.length} Titel hinzugefügt.`);
       loadStories();
     } catch (err) {
       showToast(err.message, true);

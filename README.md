@@ -165,8 +165,10 @@ den Pi geladen und einem Chip zugewiesen.
   zum Entfernen, „Leeren“). Der Nachfolger startet nur, wenn die laufende
   Geschichte endet, also bei Wiederholung „Aus“; bei „Ordner“ oder „Track“
   wiederholt sich die Geschichte und die Warteschlange wartet. „Weiter“ beim
-  letzten Track springt sofort zur nächsten. Die Warteschlange wird nicht
-  gespeichert und ist nach einem Neustart der OwlBox leer.
+  letzten Track (Taster, Funktions-Chip oder Weboberfläche) springt sofort zur
+  nächsten. „Stop“ leert die Warteschlange. Ein aufgelegter Chip spielt seine
+  Geschichte sofort, danach geht es mit der Warteschlange weiter. Die
+  Warteschlange wird nicht gespeichert und ist nach einem Neustart der OwlBox leer.
 - **Fallback-Hotspot bei WLAN-Ausfall**: ist WLAN an, aber eine Weile mit
   keinem Netzwerk verbunden, macht der Pi automatisch seinen eigenen
   Access Point auf (SSID/Passwort werden auf Kiosk-Display und im

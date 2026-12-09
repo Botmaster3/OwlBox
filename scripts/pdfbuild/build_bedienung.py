@@ -84,7 +84,7 @@ story.append(spec_table(
         ["Bekannter Chip auflegen", "Zugehörige Playlist lädt, Wiedergabe startet ab der zuletzt gespeicherten Position."],
         ["Unbekannter Chip auflegen", "Anzeige „Unbekannter Chip“, der Scan wird geloggt und kann in der Bibliothek direkt einer Geschichte zugewiesen werden."],
         ["Chip abnehmen", "Wiedergabe läuft normal weiter - erst ein anderer Chip wechselt, was gerade läuft. Die Position wird währenddessen laufend gespeichert."],
-        ["Funktions-Chip auflegen", "Löst statt einer Geschichte eine Aktion aus, z.B. Play/Pause, Lauter/Leiser, WLAN an/aus (volle Liste in Kapitel 9)."],
+        ["Funktions-Chip auflegen", "Löst statt einer Geschichte eine Aktion aus, z. B. Play/Pause, Lauter/Leiser, WLAN an/aus (volle Liste in Kapitel 9)."],
         ["Eltern-Chip auflegen", "Aktiviert den Eltern-Modus: Display zeigt einen QR-Code zur Login-Seite, damit Eltern sich per Handy einloggen, ohne dass Kinder Zugangsdaten sehen."],
     ],
     col_widths=[55 * mm, 105 * mm],
@@ -106,7 +106,7 @@ p("Nach dem Absenden ist die Einrichtung abgeschlossen - jeder weitere Aufruf je
 h2("2.2 Login-Seite")
 ctrl("Benutzername / Passwort", "Textfeld + Passwortfeld", "Klassischer Login mit den beim Setup festgelegten Zugangsdaten.")
 ctrl("„Mit RFID-Chip anmelden“", "Button",
-     "Startet einen Scan-Modus (Overlay „Halte den Login-Chip jetzt an die Box…“) - wird ein Eltern-Chip "
+     "Startet einen Scan-Modus (Overlay „Halte den Login-Chip jetzt an die Box…“) – wird ein Eltern-Chip "
      "aufgelegt, ist die Anmeldung ohne Passworteingabe erfolgreich. „Abbrechen“ beendet den Scan-Modus wieder.",
      extra="Nur Eltern-Chips (siehe Kapitel 9.1) funktionieren hier, keine Story- oder Funktions-Chips.")
 
@@ -119,12 +119,12 @@ story.append(spec_table(
         ["Taster „Zurück“", "Vorheriger Track. Liefen vom aktuellen Track schon mehr als 3 Sekunden, "
          "startet er stattdessen neu von vorn.", "Gehalten (ab 0,4s): spult im aktuellen Track zurück, "
          "in 10-Sekunden-Schritten, solange der Taster gedrückt bleibt - kein Trackwechsel währenddessen."],
-        ["Taster „Weiter“", "Nächster Track.", "Gehalten (ab 0,4s): spult im aktuellen Track vor, "
+        ["Taster „Weiter“", "Nächster Track. Beim letzten Track: nächste Geschichte der Warteschlange (Kapitel 6.2), falls eine wartet.", "Gehalten (ab 0,4s): spult im aktuellen Track vor, "
          "in 10-Sekunden-Schritten."],
         ["Lautstärke-Encoder, drehen", "Jede Rastung ändert die Lautstärke um die eingestellte "
          "Schrittweite (Standard 4%).", "–"],
         ["Lautstärke-Encoder, drücken", "Play/Pause umschalten.", "Ab 4 Sekunden gehalten: fährt den Pi "
-         "sicher herunter - praktisch als Not-Aus ohne Terminalzugriff."],
+         "sicher herunter – praktisch als Not-Aus ohne Terminalzugriff."],
         ["Helligkeits-Encoder, drehen", "Jede Rastung ändert die Display-Helligkeit um die eingestellte "
          "Schrittweite (Standard 5%).", "–"],
         ["Helligkeits-Encoder, drücken", "Schaltet den Nachtmodus um: normale Helligkeit („Tag“) "
@@ -142,7 +142,7 @@ story.append(note_box(
     "Noch nicht an echter Hardware verifiziert: ob eine Helligkeitsänderung über Software auf diesem "
     "Display überhaupt sichtbar etwas bewirkt (siehe OwlBox-Verkabelung.pdf, Abschnitt „Zweiter "
     "Dreh-Encoder für Helligkeit“). Das Display kann seine Helligkeit auch eigenständig per Touch "
-    "regeln - diese Box nutzt das bewusst nicht, ausschließlich Encoder und Web-UI.",
+    "regeln - diese Box nutzt das bewusst nicht, ausschließlich Encoder und Weboberfläche.",
     kind="warn",
 ))
 story.append(note_box(
@@ -153,7 +153,7 @@ story.append(note_box(
 # ============================================================ 4. Kiosk-Display
 h1("4. Kiosk-Display (5″ Waveshare Touch Display)")
 p(
-    "Die unauthentifizierte „Jetzt läuft“-Anzeige, die im Vollbild-Kiosk-Modus permanent auf dem "
+    "Die „Jetzt läuft“-Anzeige, die ohne Anmeldung zu sehen ist und im Vollbild-Kiosk-Modus permanent auf dem "
     "am Gerät verbauten Display läuft. Die Touch-Hardware wird von der Oberfläche einzig im "
     "Spiele-Menü ausgewertet (siehe Kapitel 4.1 sowie 9.2, 10.5) - überall sonst ist die "
     "Anzeige reine Information, bedient wird über die physischen Elemente aus Kapitel 3 oder über die "
@@ -180,7 +180,7 @@ story.append(spec_table(
          "Geschichte aktiv ist", "Kleine Markierungen unter dem Titel - egal ob per Funktions-Chip "
          "(Kapitel 9.2) oder über die Web-Verwaltung (Kapitel 6.2) eingeschaltet"],
         ["Einschlaf-Timer-Badge", "Solange ein Timer läuft", "Verbleibende Zeit bis zum automatischen Ausblenden/Pausieren"],
-        ["„Unbekannter Chip“-Banner", "Nach dem Auflegen eines nicht zugewiesenen Chips", "Hinweis, den Chip im Admin-Bereich zuzuweisen"],
+        ["„Unbekannter Chip“-Banner", "Nach dem Auflegen eines nicht zugewiesenen Chips", "Hinweis, den Chip in der Verwaltung zuzuweisen"],
         ["Schlafmodus-Anzeige", "Nach der eingestellten Pause-Dauer im automatischen Ruhemodus (Kapitel 10.3)", "Schlafende Eule + Hinweis, wie man sie weckt"],
         ["Eltern-Modus / QR-Code", "Solange ein Eltern-Chip aufliegt", "QR-Code zur Login-Seite, damit sich Eltern per Handy einloggen können"],
         ["Spiele-Menü-Ansicht", "Solange das Spiele-Menü per Funktions-Chip aktiv ist (Kapitel 9.2)",
@@ -213,7 +213,7 @@ story.append(spec_table(
          "antippen, bevor sie wieder verschwindet. Die Schwierigkeit bestimmt nur das Tempo "
          "(wie lange sie sichtbar bleibt), nicht die Feldgröße. Endet nach 15 Durchgängen mit "
          "Trefferzahl."],
-        ["Tier-Sound-Quiz", "Ein Klang spielt ab, aus mehreren Bildern das passende antippen (z.B. "
+        ["Tier-Sound-Quiz", "Ein Klang spielt ab, aus mehreren Bildern das passende antippen (z. B. "
          "Kuh-Bild zu Muh-Ton). Ein „🔊 Nochmal anhören“-Knopf spielt den Klang erneut ab. Nutzt die "
          "unter Kapitel 10.5 angelegten Bild+Ton-Paare, endet nach 8 Runden mit Punktzahl."],
         ["Sound-Memory", "Wie Memory, aber es werden Klangpaare statt Bildpaare per Gehör gesucht: "
@@ -287,8 +287,9 @@ ctrl("Warteschlange", "Liste unter den Tracks (nur sichtbar, wenn etwas wartet)"
      "„➕ Als Nächstes“ in der Bibliothek, Kapitel 7.2). ▲/▼ ändert die Reihenfolge, ✕ entfernt eine "
      "Geschichte, „Leeren“ entfernt alle.",
      extra="Die nächste startet, sobald die laufende nach ihrem letzten Track endet - also nur mit "
-           "Wiederholung „Aus“. Die Warteschlange wird nicht gespeichert: Nach einem Neustart der "
-           "OwlBox ist sie leer.")
+           "Wiederholung „Aus“. „Stop“ leert die Warteschlange. Ein aufgelegter Chip spielt seine "
+           "Geschichte sofort, danach geht es mit der Warteschlange weiter. Die Warteschlange wird "
+           "nicht gespeichert: Nach einem Neustart der OwlBox ist sie leer.")
 ctrl("Lautstärke-Regler", "Schieberegler (0-100%)",
      "Ändert die Lautstärke sofort - technisch identisch mit dem Regler unter Einstellungen → Audio "
      "und dem Lautstärke-Encoder am Gerät; alle drei zeigen denselben Wert.")
@@ -325,7 +326,7 @@ ctrl("„▶️ Abspielen“", "Button", "Startet diese Geschichte sofort, genau
      "fort, egal ob diese über einen Chip-Scan oder einen früheren Klick auf „Abspielen“ zustande kam.")
 ctrl("„➕ Als Nächstes“", "Button", "Stellt diese Geschichte in die Warteschlange: Sie startet "
      "automatisch, sobald die laufende Geschichte zu Ende ist. Läuft gerade nichts, startet sie sofort. "
-     "Bei mehreren Geschichten nacheinander getippt, laufen alle in dieser Reihenfolge - z.B. drei "
+     "Bei mehreren Geschichten nacheinander getippt, laufen alle in dieser Reihenfolge - z. B. drei "
      "Folgen hintereinander zum Einschlafen. Anzeigen und ändern lässt sich die Warteschlange im "
      "Dashboard (Kapitel 6.2).")
 ctrl("„Chip zuweisen“", "Button", "Öffnet ein Overlay „Halte den gewünschten Chip jetzt an die Box…“ - "
@@ -358,7 +359,7 @@ ctrl("Auswahlleiste", "Leiste am unteren Bildschirmrand, erscheint automatisch s
      "wieder ab, ohne etwas anzulegen. „+ Playlist erstellen“ fragt nach einem Namen und erstellt "
      "sofort eine neue Geschichte aus genau den ausgewählten Titeln, in der Reihenfolge, in der sie "
      "angehakt wurden - technisch identisch zur „Playlist aus Bibliothek“ auf der Hinzufügen-Seite "
-     "(Hardlink, kein doppelter Speicherbedarf).",
+     "(die Datei wird nur verknüpft, kein doppelter Speicherbedarf).",
      extra="Die Auswahl bleibt beim Navigieren zwischen anderen Aktionen auf dieser Seite erhalten, "
      "wird aber automatisch bereinigt, falls ein ausgewählter Titel zwischenzeitlich gelöscht wurde.")
 
@@ -372,7 +373,7 @@ ctrl("Titel", "Textfeld (Pflichtfeld)", "Name der Geschichte, wie er später üb
      "und auf dem Kiosk-Display erscheint.")
 ctrl("Cover-Bild", "Datei-Upload (optional)", "Funktioniert in den Modi Einzelne Dateien, Ganzer "
      "Ordner und Livestream-URL. Wird kein Cover hochgeladen und ein Ordner ausgewählt, übernimmt "
-     "OwlBox automatisch ein im Ordner liegendes Bild (z.B. cover.jpg), falls vorhanden. Im Modus "
+     "OwlBox automatisch ein im Ordner liegendes Bild (z. B. cover.jpg), falls vorhanden. Im Modus "
      "„Playlist aus Bibliothek“ gibt es kein eigenes Cover-Feld - dort wird automatisch das Cover "
      "der Geschichte übernommen, aus der der erste ausgewählte Titel stammt (falls vorhanden).")
 ctrl("Audio-Dateien", "Mehrfach-Datei-Upload (Modus „Einzelne Dateien“)",
@@ -388,7 +389,7 @@ ctrl("Ordner", "Ordner-Upload (Modus „Ganzer Ordner“), auch mehrere CDs",
      "überschreiben sich nicht. Eine weitere CD lässt sich auch später in der Bibliothek über "
      "„Titel hinzufügen“ hinten anhängen.")
 ctrl("Livestream-URL", "Textfeld (Modus „Livestream-URL“)",
-     "Direkte Adresse eines Audio-Streams (Internetradio o.ä.), beginnend mit http:// oder https://. "
+     "Direkte Adresse eines Audio-Streams (Internetradio o. Ä.), beginnend mit http:// oder https://. "
      "Ein zugehöriger Chip verbindet beim Auflegen immer live - es gibt weder eine gespeicherte "
      "Position noch Vor-/Zurückspulen noch Shuffle/Wiederholung.")
 ctrl("Titel suchen", "Suchfeld (Modus „Playlist aus Bibliothek“)",
@@ -398,7 +399,7 @@ ctrl("Verfügbare Titel / Playlist", "Liste mit „+ Hinzufügen“ je Titel, da
      "Liste mit ▲/▼ und „Entfernen“ (Modus „Playlist aus Bibliothek“)",
      "Baut eine neue Geschichte aus bereits hochgeladenen Titeln anderer Geschichten zusammen, ohne "
      "erneutes Hochladen - die Reihenfolge in der unteren Liste ist die spätere Abspielreihenfolge. "
-     "Die Originaldateien werden nicht dupliziert (Hardlink auf dieselbe Datei). Wird die "
+     "Die Originaldateien werden nicht dupliziert (dieselbe Datei wird nur verknüpft). Wird die "
      "Quell-Geschichte oder einzeln einer ihrer Titel später gelöscht, verschwindet der jeweilige "
      "Titel automatisch auch aus jeder Playlist, die ihn enthält - der Rest der Playlist bleibt "
      "bestehen.")
@@ -414,7 +415,7 @@ p(
     "einen QR-Code zur Login-Seite zeigt - Eltern können sich damit per Handy anmelden, ohne dass "
     "Kinder je den QR-Code oder die Login-Seite zu Gesicht bekommen."
 )
-ctrl("Bezeichnung", "Textfeld", "Freier Name zur Wiedererkennung, z.B. „Vater“ oder „Mutter“.")
+ctrl("Bezeichnung", "Textfeld", "Freier Name zur Wiedererkennung, z. B. „Vater“ oder „Mutter“.")
 ctrl("„Chip auflegen und speichern“", "Button", "Startet den Scan-Modus - der nächste erkannte Chip wird "
      "als Eltern-Chip mit der eingetragenen Bezeichnung gespeichert.")
 
@@ -453,7 +454,7 @@ story.append(spec_table(
 story.append(note_box(
     "Shuffle-/Wiederholungs-Chips wirken immer auf die Geschichte, die zuletzt tatsächlich geladen "
     "wurde - auch nachdem deren eigener Story-Chip schon wieder abgenommen wurde. Ohne jemals zuvor "
-    "geladene Geschichte (z.B. direkt nach dem Systemstart) haben sie keine Wirkung. Das Spiele-Menü "
+    "geladene Geschichte (z. B. direkt nach dem Systemstart) haben sie keine Wirkung. Das Spiele-Menü "
     "ist davon unabhängig - es lässt sich unabhängig davon, ob gerade eine Geschichte läuft, jederzeit "
     "ein-/ausschalten, und eine im Hintergrund laufende Geschichte spielt währenddessen normal weiter."
 ))
@@ -467,7 +468,7 @@ p(
 # ============================================================ 10. Einstellungen
 h1("10. Web-Verwaltung: Einstellungen")
 p("Über die Sprungleiste am oberen Seitenrand direkt zu einem Abschnitt springen: Konto, Design, "
-  "Audio, Anzeige, Netzwerk, System.")
+  "Audio, Anzeige, Spiel, Netzwerk, System.")
 
 h2("10.1 Konto")
 ctrl("Benutzername", "Textfeld", "Ändert den Login-Namen für die gesamte Verwaltung.")
@@ -485,7 +486,7 @@ p(
 )
 ctrl("Automatische Auswahl nach Datum", "Eine Checkbox pro Design",
      "Ist ein Design angehakt, wählt OwlBox es automatisch, sobald der kalendarische Zeitraum dieses "
-     "Designs beginnt (z.B. Frühling ab dem 20. März) - und fällt danach automatisch auf das "
+     "Designs beginnt (z. B. Frühling ab dem 20. März) - und fällt danach automatisch auf das "
      "nächstniedrigere aktive Design bzw. den manuell gewählten Favoriten zurück. Ein abgehaktes "
      "Design wird nie automatisch gewählt, bleibt aber weiter unten manuell auswählbar.")
 story.append(spec_table(
@@ -566,7 +567,7 @@ ctrl("Einblendzeit", "Zahlenfeld in Sekunden (0-600, Standard 60, 0 = sofort vol
      "statt die Geschichte abrupt in voller Lautstärke zu starten.")
 ctrl("„Speichern“", "Button", "Speichert alle vier Weckmodus-Einstellungen zusammen.")
 story.append(note_box(
-    "Der Weckmodus greift nur, wenn gerade nichts läuft (z.B. über Nacht pausiert oder noch kein "
+    "Der Weckmodus greift nur, wenn gerade nichts läuft (z. B. über Nacht pausiert oder noch kein "
     "Chip aufgelegt) - eine bereits laufende Geschichte wird dadurch nie unterbrochen, auch nicht "
     "genau zur eingestellten Weckzeit. Löst pro Tag höchstens einmal aus, auch wenn die Weckzeit "
     "eine ganze Minute lang zutrifft."
@@ -599,8 +600,8 @@ ctrl("„🌙 Nachtmodus: An/Aus“", "Umschalter-Button",
 story.append(note_box(
     "Ein Druck auf den Taster des Helligkeits-Encoders merkt sich die zuletzt aktive Tag-Helligkeit "
     "und wechselt zur Nachtmodus-Helligkeit; der nächste Druck stellt die Tag-Helligkeit wieder her. "
-    "Kein automatischer Zeitplan - bleibt aktiv, bis erneut umgeschaltet wird, außer über einen "
-    "Neustart des Geräts hinweg (startet immer im Tag-Modus). Wird die Helligkeit während des "
+    "Kein automatischer Zeitplan: Der Nachtmodus bleibt aktiv, bis er erneut umgeschaltet wird. "
+    "Nach einem Neustart des Geräts ist wieder der Tag-Modus aktiv. Wird die Helligkeit während des "
     "Nachtmodus direkt geändert (Regler oben, Drehen am selben Encoder), beendet das den Nachtmodus "
     "automatisch - der neu eingestellte Wert gilt dann als neuer Tag-Wert."
 ))
@@ -631,7 +632,7 @@ ctrl("Klänge-Übersicht", "Liste mit eingebettetem Audio-Player und Papierkorb-
 
 h3("Rätsel (Tier-Sound-Quiz)")
 ctrl("Bild + Ton + Bezeichnung (optional)", "Zwei Datei-Auswahlfelder + Textfeld + „Hinzufügen“-Button",
-     "Legt ein neues Bild+Ton-Paar an, z.B. ein Kuh-Foto plus eine Muh-Aufnahme. Die Bezeichnung "
+     "Legt ein neues Bild+Ton-Paar an, z. B. ein Kuh-Foto plus eine Muh-Aufnahme. Die Bezeichnung "
      "dient nur der eigenen Übersicht hier in der Liste - im Spiel selbst wird sie nie angezeigt.")
 ctrl("Rätsel-Übersicht", "Liste mit Bild-Miniatur, Audio-Player, Bezeichnung und Papierkorb-Symbol "
      "je Rätsel", "Zum Probehören/-ansehen sowie zum endgültigen Löschen eines Rätsels.")
@@ -722,7 +723,7 @@ story.append(spec_table(
          "Abschnitt Hintergrundbeleuchtung."],
         ["Passwort vergessen", "Auf dem Pi direkt: Datenbankdatei (data/owlbox.db) sichern, Tabelle "
          "admin_user leeren und den Server neu starten - der Setup-Assistent (Kapitel 2.1) erscheint dann erneut."],
-        ["AirPlay-Abzeichen erscheint nie", "AirPlay ist ein optionales Extra, nicht Teil der "
+        ["AirPlay-Anzeige erscheint nie", "AirPlay ist ein optionales Extra, nicht Teil der "
          "Standardinstallation - erst nach sudo ./scripts/install.sh airplay auf dem Pi (siehe "
          "OwlBox-Verkabelung.pdf) verfügbar. Danach als AirPlay-Ziel „OwlBox“ von einem "
          "iPhone/iPad/Mac im selben WLAN aus antippen."],

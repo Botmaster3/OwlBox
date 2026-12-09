@@ -377,7 +377,8 @@ def queue_clear():
 @api_bp.route("/queue/<int:index>", methods=["DELETE"])
 @admin_required
 def queue_remove(index):
-    if not _engine().queue_remove(index):
+    story_id = request.args.get("story_id", type=int)
+    if not _engine().queue_remove(index, story_id):
         return jsonify({"error": "not found"}), 404
     return jsonify({"ok": True})
 
@@ -387,9 +388,12 @@ def queue_remove(index):
 def queue_move(index):
     data = request.get_json(silent=True) or {}
     direction = data.get("direction")
-    if direction not in (-1, 1):
+    if type(direction) is not int or direction not in (-1, 1):
         return jsonify({"error": "expected 'direction' -1 or 1"}), 400
-    if not _engine().queue_move(index, direction):
+    story_id = data.get("story_id")
+    if story_id is not None and type(story_id) is not int:
+        return jsonify({"error": "expected integer 'story_id'"}), 400
+    if not _engine().queue_move(index, direction, story_id):
         return jsonify({"error": "not found"}), 404
     return jsonify({"ok": True})
 

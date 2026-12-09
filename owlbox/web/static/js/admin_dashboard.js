@@ -82,15 +82,16 @@
     const btn = event.target.closest("button[data-queue-action]");
     if (!btn) return;
     const index = Number(btn.dataset.index);
+    const storyId = Number(btn.dataset.storyId);
     const action = btn.dataset.queueAction;
     btn.disabled = true;
     if (action === "remove") {
-      await fetch(`/api/queue/${index}`, { method: "DELETE" });
+      await fetch(`/api/queue/${index}?story_id=${storyId}`, { method: "DELETE" });
     } else {
       await fetch(`/api/queue/${index}/move`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ direction: action === "up" ? -1 : 1 }),
+        body: JSON.stringify({ direction: action === "up" ? -1 : 1, story_id: storyId }),
       });
     }
     poll();
@@ -125,6 +126,7 @@
           b.title = hint;
           b.dataset.queueAction = action;
           b.dataset.index = entry.index;
+          b.dataset.storyId = entry.id;
           b.disabled = disabled;
           li.append(b);
         }
@@ -303,7 +305,7 @@
     }
 
     if (story && story.is_stream) {
-      npTrack.textContent = "🔴 Live-Stream";
+      npTrack.textContent = "🔴 Livestream";
       npTrack.hidden = false;
     } else if (story && story.track_title) {
       npTrack.textContent = story.track_title;

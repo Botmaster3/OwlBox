@@ -2717,3 +2717,127 @@ def test_repeat_folder_story_never_ends_so_queue_waits(config):
     for t in range(5):
         engine._check_queue(1000.0 + t * 1.5)
     assert engine.get_state()["story"]["id"] == first.id
+
+
+def test_next_in_the_middle_of_a_story_does_not_jump_to_the_queue(config):
+    # "Weiter" darf nur am letzten Track in die Warteschlange springen,
+    # sonst gingen die restlichen Kapitel der laufenden Geschichte verloren.
+    first = _make_story_with_file(config, "AA01", title="Erste")
+    (config.media_dir / str(first.id) / "track2.mp3").write_bytes(b"fake audio")
+    repository.add_track(first.id, 1, "track2.mp3", None, None)
+    second = _make_story_with_file(config, "AA02", title="Zweite")
+    engine = Engine(config)
+    engine.play_story(first.id)
+    engine.queue_add(second.id)
+    engine.manual_next()
+    state = engine.get_state()
+    assert state["story"]["id"] == first.id
+    assert [e["title"] for e in state["queue"]] == ["Zweite"]
+
+
+def test_next_during_a_livestream_jumps_to_the_queued_story(config):
+    radio = repository.create_story(title="Radio", stream_url="http://example.com/stream")
+    second = _make_story_with_file(config, "AA02", title="Zweite")
+    engine = Engine(config)
+    engine.play_story(radio.id)
+    assert engine.queue_add(second.id) == "queued"
+    # Ein Livestream endet nie von selbst - die Ende-Erkennung ignoriert ihn.
+    for t in range(4):
+        engine._check_queue(1000.0 + t * 1.5)
+    assert engine.get_state()["story"]["id"] == radio.id
+    engine.manual_next()
+    assert engine.get_state()["story"]["id"] == second.id
+    assert engine.get_state()["queue"] == []
+
+
+def test_queue_with_only_deleted_stories_ends_quietly(config):
+    first = _make_story_with_file(config, "AA01", title="Erste")
+    gone = _make_story_with_file(config, "AA02", title="Weg")
+    engine = Engine(config)
+    engine.play_story(first.id)
+    engine.queue_add(gone.id)
+    repository.delete_story(gone.id)
+    _finish_current_story(engine)
+    # Nichts zu spielen: keine Exception, Warteschlange leer, Geschichte bleibt angezeigt.
+    assert engine.get_state()["queue"] == []
+    assert engine.get_state()["story"]["id"] == first.id
+
+
+def test_queue_advance_with_the_chip_still_on_the_reader_does_not_reload_it(config):
+    # Liegt der Chip von A noch auf, darf der nächste RFID-Poll nach dem
+    # Weiterschalten A nicht wieder laden (B ginge sonst verloren).
+    first = _make_story_with_file(config, "CHIPA", title="Erste")
+    second = _make_story_with_file(config, "CHIPB", title="Zweite")
+    engine = Engine(config)
+    engine.start()
+    try:
+        engine.simulate_scan("CHIPA")
+        deadline = time.monotonic() + 2
+        while engine.get_state()["uid"] != "CHIPA" and time.monotonic() < deadline:
+            time.sleep(0.02)
+        engine.queue_add(second.id)
+        engine.manual_next()  # A hat nur einen Track -> springt zu B
+        time.sleep(0.4)  # mehrere Poll-Durchläufe mit weiterhin aufliegendem Chip A
+        assert engine.get_state()["story"]["id"] == second.id
+    finally:
+        engine.stop()
+
+
+def test_stop_clears_the_queue(config):
+    first = _make_story_with_file(config, "AA01", title="Erste")
+    second = _make_story_with_file(config, "AA02", title="Zweite")
+    engine = Engine(config)
+    engine.play_story(first.id)
+    engine.queue_add(second.id)
+    engine.stop_playback()
+    assert engine.get_state()["queue"] == []
+
+
+def test_queue_remove_refuses_a_stale_index(config):
+    first = _make_story_with_file(config, "AA01", title="Erste")
+    a = _make_story_with_file(config, "AA02", title="A")
+    b = _make_story_with_file(config, "AA03", title="B")
+    engine = Engine(config)
+    engine.play_story(first.id)
+    engine.queue_add(a.id)
+    engine.queue_add(b.id)
+    # Anzeige zeigte noch A an Platz 0, inzwischen ist B dort -> nichts löschen.
+    engine.queue_remove(0, a.id)
+    assert engine.queue_remove(0, a.id) is False
+    assert [e["title"] for e in engine.get_state()["queue"]] == ["B"]
+
+
+def test_queue_skips_a_story_without_tracks(config):
+    first = _make_story_with_file(config, "AA01", title="Erste")
+    empty = repository.create_story(title="Leer")
+    third = _make_story_with_file(config, "AA03", title="Dritte")
+    engine = Engine(config)
+    engine.play_story(first.id)
+    engine.queue_add(empty.id)
+    engine.queue_add(third.id)
+    _finish_current_story(engine)
+    assert engine.get_state()["story"]["id"] == third.id
+
+
+def test_story_that_never_played_still_ends_after_a_few_seconds(config):
+    # Kaputte Datei: mpv ist sofort wieder idle, ohne je zu spielen - die
+    # Warteschlange darf trotzdem nicht ewig hängen.
+    first = _make_story_with_file(config, "AA01", title="Erste")
+    second = _make_story_with_file(config, "AA02", title="Zweite")
+    engine = Engine(config)
+    engine.play_story(first.id)
+    engine.queue_add(second.id)
+    engine._player.simulate_finish()
+    for t in range(6):
+        engine._check_queue(1000.0 + t * 1.5)
+    assert engine.get_state()["story"]["id"] == second.id
+
+
+def test_finished_story_resumes_from_the_start(config):
+    first = _make_story_with_file(config, "AA01", title="Erste")
+    engine = Engine(config)
+    engine.play_story(first.id)
+    engine._player.seek(120)
+    engine._persist_current_position()
+    _finish_current_story(engine)
+    assert repository.get_playback_state("AA01") == (0, 0.0)
