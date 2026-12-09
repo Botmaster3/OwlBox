@@ -1411,7 +1411,14 @@ html[data-theme="weihnachten"] .advent-wreath {
   max-height: 7.5em;
   overflow-y: auto;
 }
-.np-upcoming-list li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.np-upcoming-list li {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  /* In der Flex-Spalte mit max-height würden die Zeilen sonst zusammengestaucht
+     (overflow:hidden macht ihre Mindesthöhe 0) und der Text oben/unten abgeschnitten –
+     so behält jede Zeile ihre volle Höhe und die Liste scrollt stattdessen. */
+  flex-shrink: 0;
+  line-height: 1.4;
+}
 .np-upcoming-list li.current { color: var(--accent); font-weight: 600; }
 .np-upcoming-list li.current::marker { color: var(--accent); }
 
