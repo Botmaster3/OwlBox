@@ -21,6 +21,7 @@ liegt nicht auf, sondern sitzt auf vier **Distanzhülsen** 6 mm über dem Rahmen
 | `nhh-huelsen.stl` | 2 Hülsen Ø 5,8 / 2,7 × 3,3 mm zwischen Stahlbügel A des GeeekPi-Kühlers und dem Nano HAT Hacker |
 | `distanzhuelsen.stl` | Teil 4: 4 Distanzhülsen Ø 7 × 6 mm zwischen Rahmen und Alu-Platte |
 | `pi-abstandshalter.stl` | Teil 5: 4 Abstandshalter Ø 6 / 2,8 × 7 mm auf dem Pi, ersetzen die Kupfersäulen des GeeekPi-Kits |
+| `dupont-klammer.stl` | Klammer für 4 × DuPont 1×10 als Ersatz für ein 2×20-Gehäuse (Stecker X1). Aufrecht drucken. Pin-1-Ecke ist abgeschrägt und mit „1“ beschriftet, Leisten A–D außen beschriftet, Auflagerand unten (Leisten von oben einschieben); Spiel über `spiel` in `dupont-klammer.scad` |
 
 **Material/Druck:** PETG oder ASA, 4 Wände, 30–40 % Füllung, keine Stützen nötig.
 
@@ -141,9 +142,50 @@ RC522-3,3-V-Ader darf nicht mit Pin 2/4 piepen.
 Dann Netzteil an, Geräte weiterhin ab: Display-5-V-Ader (falls vorhanden) etwa 5 V; RC522-3,3-V-Ader höchstens der Wert von
 Pin 1 aus Schritt 4, KY-040-„+“ höchstens der Wert von Pin 17 aus Schritt 4 – beide **nie über 3,6 V**. Netzteil ab, erst jetzt die Geräte anschließen.
 
-**Nach jedem späteren Neu-Aufstecken von X1** (ohne Strom): Die RC522-GND-Ader (Pin 25) piept mit Masse
+**Nach jedem späteren Neu-Aufstecken von X1** (ohne Strom; bei X1 aus vier 1×10-Leisten nur, wenn beide
+Lackstriche durchgehend sind und keine Leiste herausgenommen wurde, sonst die Kennadern oben): Die RC522-GND-Ader (Pin 25) piept mit Masse
 (Pin 6 der Buchse, oder bei eingebautem Pi das Blech einer USB-Buchse). Piept sie nicht, steckt X1 verdreht
 oder versetzt.
+
+**X1 aus 4 × DuPont 1×10 statt eines 2×20-Gehäuses** (mit `dupont-klammer.stl`): Einzelne Leisten
+lassen sich vertauschen und einzeln umdrehen – bei Leiste B kämen dann 5 V auf Signalleitungen oder das
+Display würde verpolt. Deshalb:
+- Leisten kennzeichnen (Buchstabe + Farbpunkt am Ende mit der niedrigsten Pinnummer): **A** gelb =
+  ungerade 1–19, **B rot** = gerade 2–20 (5 V/GND Display), **C** blau = ungerade 21–39, **D** grün =
+  gerade 22–40. Die Klammer trägt dieselben Buchstaben außen an den passenden Plätzen, A an der Ecke „1“.
+- Lage der Klammer am Amp2 (von der Display-Seite auf die Stifte gesehen): Seite mit „1“, **A** und **C**
+  = ungerade Reihe = **oben**; Seite mit **B** und **D** = gerade Reihe = unten; Ecke „1“ **rechts** (zur
+  Rückwand). Die abgeschrägte Ecke reicht nur über die obere Hälfte der Klammer – diese Hälfte zeigt zur
+  Kabelseite, die gerade Kante sitzt am Amp2.
+- Block ohne Kraft über alle 40 Stifte schieben, an beiden Enden bündig, Ecke „1“ an der Pin-1-Markierung.
+- Vorher die freie Stiftlänge vorn am Amp2 messen (ab Platine bis zur Spitze): **mindestens 6 mm**, weil
+  0,6 mm durch den Rand der Klammer abgehen. Ist sie kürzer, die Klammer nicht verwenden.
+- **Kennadern messen** (ohne Strom, Pi ab, freies Aderende gegen die Buchse unten). Jede muss genau mit
+  ihrem Pin piepen – damit sind Platz und Richtung jeder Leiste bewiesen:
+  A: MOSI grün → **19**, B: Helligkeits-Encoder CLK gelb → **16**, C: RST violett → **37**,
+  D: CS weiß → **24**.
+- Versorgung gegenprüfen: RC522-3,3-V-Ader und Encoder-„+“ **kein** Durchgang mit 2/4 und mit 6;
+  Display-GND-Ader (falls vorhanden) piept mit 6, **nicht** mit 2; Display-5-V-Ader piept mit 4,
+  **nicht** mit 6.
+- Kein Kleber nötig: Die Klammer hat unten (Amp2-Seite) einen 0,5-mm-Rand, die Leisten werden **von
+  oben** eingeschoben und liegen darauf.
+  - **Aufstecken:** mit dem Daumen gleichmäßig auf die Oberseiten **aller vier Gehäuse** drücken, bis der
+    Rand der Klammer auf der Platine aufsitzt – nicht auf die Klammer drücken (sie rutscht sonst über die
+    Gehäuse, die Kontakte stecken nur halb).
+  - **Abziehen:** nur an der Klammer, nie an einzelnen Leisten oder Adern – dann kommt der Block als
+    Ganzes mit.
+- Nach der Prüfung mit Lackstift **zwei Striche** ziehen, beide bis auf die Klammer: einen
+  **Längsstrich** über die ganze Länge genau auf der Fuge zwischen den beiden Reihen (über A/B und C/D)
+  und einen **Querstrich** über die Mittelfuge (zwischen Pin 19/20 und 21/22). Nur diese Form bricht bei
+  jeder Vertauschung, auch bei A↔B.
+- Vor jedem Einschalten bei geöffnetem Gehäuse hinsehen: Ist ein Strich unterbrochen oder versetzt, wurde
+  eine Leiste bewegt – dann **nicht einschalten** und die Kennadern neu messen.
+- **Ist eine Leiste herausgefallen oder herausgenommen worden, gelten die Striche als ungültig, auch wenn
+  sie danach wieder passen** – immer die Kennadern messen und die Striche neu ziehen.
+- Kennadern messen, wenn die Geräte schon angeschlossen sind: am Bauteil statt am freien Aderende – MOSI
+  am RC522 gegen Buchse 19, SDA/CS am RC522 gegen 24, RST am RC522 gegen 37, CLK am Helligkeits-Encoder
+  gegen 16. Die Buchse ist nur ohne Pi zugänglich: Netzteil ab, Pi abnehmen, messen, erst danach wieder
+  aufstecken.
 
 **6. Pi aufstecken, noch ohne Strom.** Netzteil ab. Nano HAT Hacker auf den Pi stecken und die vier
 Schrauben mit den Muttern einsetzen (Muttern nur handfest, die gedruckten Abstandshalter nicht quetschen).
