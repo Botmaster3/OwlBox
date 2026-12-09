@@ -30,6 +30,10 @@ class GpioControls:
     ):
         from gpiozero import Button, RotaryEncoder
 
+        from owlbox.gpio_chip import use_for_gpiozero
+
+        use_for_gpiozero()  # richtiger gpiochip auch auf neueren Kerneln
+
         self._on_next = on_next
         self._on_prev = on_prev
         self._on_toggle_pause = on_toggle_pause

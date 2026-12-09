@@ -733,6 +733,13 @@ story.append(spec_table(
          "- grep -n dtparam=audio config.txt prüfen, sollte nur noch dtparam=audio=off zeigen. "
          "sudo owlbox-install erneut ausführen (entfernt vorbestehende dtparam=audio=on-Zeilen "
          "automatisch) und neu starten."],
+        ["Display zeigt „This site can’t be reached – localhost refused to connect“",
+         "Der Kiosk-Browser läuft, aber die OwlBox-Software nicht (er wartet beim Start bis zu 60 s "
+         "auf sie und zeigt dann diese Seite). Deshalb ist auch die Verwaltung im Browser nicht "
+         "erreichbar. Per SSH: sudo journalctl -u owlbox -b -n 60 zeigt den Grund. Steht dort "
+         "„can not open gpiochip“: Software aktualisieren (sudo owlbox-install) – ältere Stände "
+         "fanden den GPIO-Chip auf neueren Pi-5-Kerneln (gpiochip11 … 16) nicht. Danach "
+         "sudo systemctl restart owlbox owlbox-kiosk."],
         ["Display bleibt schwarz", "dmesg | grep -i drm prüfen - „Cannot find any crtc or "
          "sizes“ bedeutet, dass in config.txt der displayspezifische Overlay fehlt oder falsch "
          "ist: neben dtoverlay=vc4-kms-v3d,noaudio wird zusätzlich "

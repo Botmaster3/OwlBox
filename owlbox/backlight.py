@@ -102,6 +102,10 @@ class GpioBacklight:
     def __init__(self, pin: int):
         from gpiozero import PWMLED
 
+        from owlbox.gpio_chip import use_for_gpiozero
+
+        use_for_gpiozero()
+
         self._led = PWMLED(pin)
 
     def set_brightness(self, percent: int) -> None:

@@ -90,15 +90,16 @@ verifiziert** - die Software-Anpassungen unten sind vorbereitet, aber
 dieses Projekt lief bis zur Umstellung auf einem Pi 3B+.
 
 - **GPIO-Chip-Nummer:** Auf einem Pi 3B+/4 sitzen die 40-Pin-Header-GPIOs
-  direkt auf dem SoC und damit auf `/dev/gpiochip0`. Auf einem Pi 5 hängen
-  sie stattdessen hinter einem separaten Chip (RP1), der je nach Kernel als
-  `/dev/gpiochip4` auftaucht statt als `gpiochip0`. `owlbox/rfid/
-  lgpio_compat.py` (der RC522-Reset-Pin) erkennt das jetzt automatisch -
-  exakt dieselbe Erkennung, die `gpiozero`s eigene `lgpio`-Pin-Factory
-  bereits für die Taster/Encoder verwendet (Revision-Code prüfen, nur auf
-  `gpiochip4` wechseln, wenn der auch tatsächlich existiert), damit beide
-  Hälften der GPIO-Ansteuerung dieses Projekts immer denselben Chip für
-  dieselben physischen Pins verwenden.
+  direkt auf dem SoC (`pinctrl-bcm2835`/`pinctrl-bcm2711`). Auf einem Pi 5
+  hängen sie hinter dem RP1-Chip (`pinctrl-rp1`), dessen Nummer je nach Kernel
+  wechselt: `gpiochip4`, `gpiochip0` oder – an echter Hardware mit Kernel 6.12
+  gesehen – z. B. `gpiochip15` (vorhanden waren nur `gpiochip11` … `16`).
+  `owlbox/gpio_chip.py` sucht den Chip deshalb über seinen **Namen**, nicht
+  über eine feste Nummer, und stellt RFID-Leser (`lgpio_compat.py`) und
+  gpiozero (Taster, Encoder, Hintergrundbeleuchtung) auf denselben Chip ein.
+  Dafür ist gpiozero ≥ 2.0.1.post3 nötig (ältere Versionen ignorieren die
+  Chip-Angabe). Prüfen am Pi: `gpiodetect` muss eine Zeile `[pinctrl-rp1]`
+  zeigen.
 - **`RPi.GPIO` → `rpi-lgpio`:** Die echte `RPi.GPIO`-Paket kennt den Pi 5
   gar nicht (sein Board-Erkennungscode ist älter als der Pi 5) - `import
   RPi.GPIO` bricht auf einem Pi 5 mit „This module can only be run on a
@@ -785,10 +786,9 @@ irgendetwas umzuleiten. `requirements.txt` installiert deshalb `rpi-lgpio`
 (ein Drop-in-Ersatz, installiert sich unter demselben `RPi.GPIO`-Namen,
 läuft aber selbst schon auf `lgpio`) statt der echten `RPi.GPIO` - siehe
 „Raspberry Pi 5: was sich geändert hat" oben für den genauen Grund.
-Zusätzlich wählt `owlbox/rfid/lgpio_compat.py` jetzt automatisch den
-richtigen `lgpio`-Chip (`gpiochip4` statt `gpiochip0` auf einem Pi 5, falls
-vorhanden) - exakt dieselbe Erkennung, die `gpiozero`s eigene
-`lgpio`-Pin-Factory für die Taster/Encoder ohnehin schon macht.
+Zusätzlich sucht `owlbox/gpio_chip.py` den richtigen `lgpio`-Chip über
+seinen Namen (`pinctrl-rp1` auf dem Pi 5) und stellt RFID-Leser und
+gpiozero auf denselben Chip ein – siehe oben.
 
 **Historischer Hintergrund zum Lautstärke-Encoder auf GPIO1 statt GPIO17:**
 Das frühere SPI-Display beanspruchte zusätzlich zu SPI0 CE0/CE1 auch

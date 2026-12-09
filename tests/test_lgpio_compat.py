@@ -130,51 +130,51 @@ def test_explicit_chip_argument_bypasses_detection(fake_lgpio):
 
 def test_detect_chip_defaults_to_0_when_no_revision_is_readable(fake_lgpio, monkeypatch, tmp_path):
     # The sandbox/CI environment this test suite normally runs in has neither
-    # /proc/device-tree nor a Pi-style /proc/cpuinfo - _detect_chip() must
+    # /proc/device-tree nor a Pi-style /proc/cpuinfo - _legacy_chip() must
     # degrade to the historical default rather than raise.
-    from owlbox.rfid import lgpio_compat
+    from owlbox import gpio_chip
 
-    monkeypatch.setattr(lgpio_compat, "_get_pi_revision", lambda: None)
+    monkeypatch.setattr(gpio_chip, "_get_pi_revision", lambda: None)
 
-    assert lgpio_compat._detect_chip() == 0
+    assert gpio_chip._legacy_chip() == 0
 
 
 def test_detect_chip_picks_4_on_a_pi5_revision_when_gpiochip4_exists(fake_lgpio, monkeypatch):
-    from owlbox.rfid import lgpio_compat
+    from owlbox import gpio_chip
 
     # 0x17 in bits 4-11 is BCM2712 (Pi 5) in the new-style revision code -
     # the rest of the bits are arbitrary/don't matter for this check.
-    monkeypatch.setattr(lgpio_compat, "_get_pi_revision", lambda: 0xC04170)
-    monkeypatch.setattr(lgpio_compat.os.path, "exists", lambda path: path == "/dev/gpiochip4")
+    monkeypatch.setattr(gpio_chip, "_get_pi_revision", lambda: 0xC04170)
+    monkeypatch.setattr(gpio_chip.os.path, "exists", lambda path: path == "/dev/gpiochip4")
 
-    assert lgpio_compat._detect_chip() == 4
+    assert gpio_chip._legacy_chip() == 4
 
 
 def test_detect_chip_falls_back_to_0_on_pi5_if_gpiochip4_is_missing(fake_lgpio, monkeypatch):
     # Matches gpiozero's own guard: a kernel where the RP1 chip enumerates
     # back at gpiochip0 (no /dev/gpiochip4 node at all) must not still force
     # chip 4 just because the revision says Pi 5.
-    from owlbox.rfid import lgpio_compat
+    from owlbox import gpio_chip
 
-    monkeypatch.setattr(lgpio_compat, "_get_pi_revision", lambda: 0xC04170)
-    monkeypatch.setattr(lgpio_compat.os.path, "exists", lambda path: False)
+    monkeypatch.setattr(gpio_chip, "_get_pi_revision", lambda: 0xC04170)
+    monkeypatch.setattr(gpio_chip.os.path, "exists", lambda path: False)
 
-    assert lgpio_compat._detect_chip() == 0
+    assert gpio_chip._legacy_chip() == 0
 
 
 def test_detect_chip_defaults_to_0_on_a_non_pi5_revision(fake_lgpio, monkeypatch):
     # 0x11 is a Pi 3B+ (BCM2837B0) - must never pick chip 4, even if
     # /dev/gpiochip4 happens to exist for some unrelated reason.
-    from owlbox.rfid import lgpio_compat
+    from owlbox import gpio_chip
 
-    monkeypatch.setattr(lgpio_compat, "_get_pi_revision", lambda: 0xA020D3)
-    monkeypatch.setattr(lgpio_compat.os.path, "exists", lambda path: True)
+    monkeypatch.setattr(gpio_chip, "_get_pi_revision", lambda: 0xA020D3)
+    monkeypatch.setattr(gpio_chip.os.path, "exists", lambda path: True)
 
-    assert lgpio_compat._detect_chip() == 0
+    assert gpio_chip._legacy_chip() == 0
 
 
 def test_get_pi_revision_reads_device_tree_first(fake_lgpio, monkeypatch, tmp_path):
-    from owlbox.rfid import lgpio_compat
+    from owlbox import gpio_chip
 
     dt_path = tmp_path / "linux,revision"
     dt_path.write_bytes((0xC04170).to_bytes(4, "big"))
@@ -186,13 +186,13 @@ def test_get_pi_revision_reads_device_tree_first(fake_lgpio, monkeypatch, tmp_pa
             return real_open(dt_path, mode, *args, **kwargs)
         raise AssertionError(f"unexpected open: {path}")
 
-    monkeypatch.setattr(lgpio_compat, "open", fake_open, raising=False)
+    monkeypatch.setattr(gpio_chip, "open", fake_open, raising=False)
 
-    assert lgpio_compat._get_pi_revision() == 0xC04170
+    assert gpio_chip._get_pi_revision() == 0xC04170
 
 
 def test_get_pi_revision_falls_back_to_cpuinfo(fake_lgpio, monkeypatch):
-    from owlbox.rfid import lgpio_compat
+    from owlbox import gpio_chip
 
     import io
 
@@ -203,15 +203,15 @@ def test_get_pi_revision_falls_back_to_cpuinfo(fake_lgpio, monkeypatch):
             return io.StringIO("Hardware\t: BCM2835\nRevision\t: c04170\n")
         raise AssertionError(f"unexpected open: {path}")
 
-    monkeypatch.setattr(lgpio_compat, "open", fake_open, raising=False)
+    monkeypatch.setattr(gpio_chip, "open", fake_open, raising=False)
 
-    assert lgpio_compat._get_pi_revision() == 0xC04170
+    assert gpio_chip._get_pi_revision() == 0xC04170
 
 
 def test_get_pi_revision_strips_the_overvolted_prefix_from_cpuinfo(fake_lgpio, monkeypatch):
     # Old-style 4-hex-digit revision "000d" (Pi Model B rev 2), overvolted -
     # "100" gets prepended ("100000d"); the real code is the last 4 chars.
-    from owlbox.rfid import lgpio_compat
+    from owlbox import gpio_chip
 
     import io
 
@@ -222,6 +222,120 @@ def test_get_pi_revision_strips_the_overvolted_prefix_from_cpuinfo(fake_lgpio, m
             return io.StringIO("Revision\t: 100000d\n")
         raise AssertionError(f"unexpected open: {path}")
 
-    monkeypatch.setattr(lgpio_compat, "open", fake_open, raising=False)
+    monkeypatch.setattr(gpio_chip, "open", fake_open, raising=False)
 
-    assert lgpio_compat._get_pi_revision() == 0x000D
+    assert gpio_chip._get_pi_revision() == 0x000D
+
+
+def _fake_chips(fake, labels):
+    """labels: {chip_nummer: label}; erweitert das Fake-lgpio um Chip-Infos."""
+    opened = {}
+    def gpiochip_open(chip):
+        if chip not in labels:
+            raise RuntimeError("can not open gpiochip")
+        h = 100 + chip
+        opened[h] = chip
+        return h
+    fake.gpiochip_open = gpiochip_open
+    fake.gpio_get_chip_info = lambda h: (0, 54, f"gpiochip{opened[h]}", labels[opened[h]])
+    fake.gpiochip_close = lambda h: None
+
+
+def test_find_header_chip_by_label_on_new_pi5_kernel(fake_lgpio, monkeypatch):
+    # So an echter Hardware gesehen (Pi 5, Kernel 6.12): nur gpiochip11..16,
+    # kein 0 und kein 4 – der Chip der Stiftleiste muss über "pinctrl-rp1" gefunden werden.
+    from owlbox import gpio_chip
+    _fake_chips(fake_lgpio, {11: "gpio-brcmstb@107d508500", 12: "gpio-brcmstb@107d508520",
+                             13: "gpio-brcmstb@107d517c00", 14: "gpio-brcmstb@107d517c20",
+                             15: "pinctrl-rp1", 16: "rp1-xyz"})
+    monkeypatch.setattr(gpio_chip, "_chip_numbers", lambda: [11, 12, 13, 14, 15, 16])
+    assert gpio_chip.find_header_chip(refresh=True) == 15
+
+
+def test_find_header_chip_prefers_rp1_over_bcm(fake_lgpio, monkeypatch):
+    from owlbox import gpio_chip
+    _fake_chips(fake_lgpio, {0: "pinctrl-bcm2711", 4: "pinctrl-rp1"})
+    monkeypatch.setattr(gpio_chip, "_chip_numbers", lambda: [0, 4])
+    assert gpio_chip.find_header_chip(refresh=True) == 4
+
+
+def test_find_header_chip_pi4_label(fake_lgpio, monkeypatch):
+    from owlbox import gpio_chip
+    _fake_chips(fake_lgpio, {0: "pinctrl-bcm2711", 1: "raspberrypi-exp-gpio"})
+    monkeypatch.setattr(gpio_chip, "_chip_numbers", lambda: [0, 1])
+    assert gpio_chip.find_header_chip(refresh=True) == 0
+
+
+def test_find_header_chip_falls_back_to_legacy_rule(fake_lgpio, monkeypatch):
+    from owlbox import gpio_chip
+    monkeypatch.setattr(gpio_chip, "_chip_numbers", lambda: [])
+    monkeypatch.setattr(gpio_chip, "_legacy_chip", lambda: 7)
+    assert gpio_chip.find_header_chip(refresh=True) == 7
+
+
+def test_lgpio_compat_opens_the_detected_chip(fake_lgpio, monkeypatch):
+    from owlbox import gpio_chip
+    monkeypatch.setattr(gpio_chip, "find_header_chip", lambda refresh=False: 15)
+    from owlbox.rfid.lgpio_compat import LgpioCompat
+    LgpioCompat()
+    assert ("gpiochip_open", 15) in fake_lgpio.calls
+
+
+@pytest.fixture(autouse=True)
+def _reset_chip_cache():
+    import owlbox.gpio_chip as gc
+    gc._cached = None
+    yield
+    gc._cached = None
+
+
+def _fake_gpiozero(monkeypatch, honours_chip=True, fails=False):
+    gz = types.ModuleType("gpiozero")
+    pins = types.ModuleType("gpiozero.pins")
+    lg = types.ModuleType("gpiozero.pins.lgpio")
+
+    class Device:
+        pin_factory = None
+
+    class LGPIOFactory:
+        closed = []
+
+        def __init__(self, chip=None):
+            if fails:
+                raise RuntimeError("can not open gpiochip")
+            self.chip = chip if honours_chip else 4
+
+        def close(self):
+            LGPIOFactory.closed.append(self.chip)
+
+    gz.Device = Device
+    lg.LGPIOFactory = LGPIOFactory
+    monkeypatch.setitem(sys.modules, "gpiozero", gz)
+    monkeypatch.setitem(sys.modules, "gpiozero.pins", pins)
+    monkeypatch.setitem(sys.modules, "gpiozero.pins.lgpio", lg)
+    return Device, LGPIOFactory
+
+
+def test_use_for_gpiozero_sets_factory_on_detected_chip(fake_lgpio, monkeypatch):
+    from owlbox import gpio_chip
+    monkeypatch.setattr(gpio_chip, "find_header_chip", lambda refresh=False: 15)
+    Device, _ = _fake_gpiozero(monkeypatch)
+    gpio_chip.use_for_gpiozero()
+    assert Device.pin_factory.chip == 15
+
+
+def test_use_for_gpiozero_keeps_default_if_gpiozero_ignores_chip(fake_lgpio, monkeypatch):
+    from owlbox import gpio_chip
+    monkeypatch.setattr(gpio_chip, "find_header_chip", lambda refresh=False: 15)
+    Device, F = _fake_gpiozero(monkeypatch, honours_chip=False)
+    gpio_chip.use_for_gpiozero()
+    assert Device.pin_factory is None
+    assert 4 in F.closed
+
+
+def test_use_for_gpiozero_does_not_crash_if_factory_fails(fake_lgpio, monkeypatch):
+    from owlbox import gpio_chip
+    monkeypatch.setattr(gpio_chip, "find_header_chip", lambda refresh=False: 15)
+    Device, _ = _fake_gpiozero(monkeypatch, fails=True)
+    gpio_chip.use_for_gpiozero()
+    assert Device.pin_factory is None
