@@ -1397,6 +1397,12 @@ html[data-theme="weihnachten"] .advent-wreath {
 .control-buttons .segmented-btn { font-size: 1rem; padding: 10px 14px; }
 
 .np-upcoming { max-width: 640px; }
+.np-queue { margin-top: 10px; }
+.np-queue .np-upcoming-label { display: flex; align-items: center; gap: 8px; }
+.np-queue .np-upcoming-label .btn { text-transform: none; letter-spacing: normal; }
+.np-queue-list { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 4px; }
+.np-queue-list li { display: flex; align-items: center; gap: 6px; }
+.np-queue-title { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .np-upcoming-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px; }
 .np-upcoming-list {
   margin: 0;

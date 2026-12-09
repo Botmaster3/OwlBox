@@ -2569,3 +2569,151 @@ def test_stop_clears_the_displayed_story(config):
         assert engine.get_state()["story"] is None
     finally:
         engine.stop()
+
+
+# -- Warteschlange (mehrere Geschichten nacheinander) ---------------------------
+
+
+def _finish_current_story(engine, start=1000.0):
+    """Lässt die Engine einmal "läuft" und danach zweimal "idle" sehen -
+    so wie mpv nach dem letzten Track einer Geschichte."""
+    engine._check_queue(start)
+    engine._player.simulate_finish()
+    engine._check_queue(start + 1.5)
+    engine._check_queue(start + 3.0)
+
+
+def test_queue_add_starts_immediately_when_nothing_is_playing(config):
+    story = _make_story_with_file(config, "AA01", title="Erste")
+    engine = Engine(config)
+    assert engine.queue_add(story.id) == "started"
+    state = engine.get_state()
+    assert state["story"]["id"] == story.id
+    assert state["queue"] == []
+
+
+def test_queue_add_returns_none_for_unknown_story(config):
+    engine = Engine(config)
+    assert engine.queue_add(999999) is None
+
+
+def test_queued_stories_play_one_after_another(config):
+    first = _make_story_with_file(config, "AA01", title="Erste")
+    second = _make_story_with_file(config, "AA02", title="Zweite")
+    third = _make_story_with_file(config, "AA03", title="Dritte")
+    engine = Engine(config)
+    engine.play_story(first.id)
+    assert engine.queue_add(second.id) == "queued"
+    assert engine.queue_add(third.id) == "queued"
+    assert [e["title"] for e in engine.get_state()["queue"]] == ["Zweite", "Dritte"]
+
+    _finish_current_story(engine, 1000.0)
+    state = engine.get_state()
+    assert state["story"]["id"] == second.id
+    assert state["player"]["playing"] is True
+    assert [e["title"] for e in state["queue"]] == ["Dritte"]
+
+    _finish_current_story(engine, 2000.0)
+    assert engine.get_state()["story"]["id"] == third.id
+    assert engine.get_state()["queue"] == []
+
+
+def test_queue_does_not_advance_on_a_single_idle_reading(config):
+    # mpv ist beim Laden kurz idle - ein einzelner idle-Wert darf nicht als
+    # Ende zählen, sonst würde die Warteschlange Geschichten überspringen.
+    first = _make_story_with_file(config, "AA01", title="Erste")
+    second = _make_story_with_file(config, "AA02", title="Zweite")
+    engine = Engine(config)
+    engine.play_story(first.id)
+    engine.queue_add(second.id)
+    engine._check_queue(1000.0)
+    engine._player.simulate_finish()
+    engine._check_queue(1001.5)
+    assert engine.get_state()["story"]["id"] == first.id
+
+
+def test_queue_does_not_advance_before_the_story_was_seen_playing(config):
+    first = _make_story_with_file(config, "AA01", title="Erste")
+    second = _make_story_with_file(config, "AA02", title="Zweite")
+    engine = Engine(config)
+    engine.play_story(first.id)
+    engine.queue_add(second.id)
+    engine._player.simulate_finish()  # idle direkt nach dem Laden
+    engine._check_queue(1000.0)
+    engine._check_queue(1001.5)
+    engine._check_queue(1003.0)
+    assert engine.get_state()["story"]["id"] == first.id
+
+
+def test_queue_add_after_the_story_ended_starts_right_away(config):
+    first = _make_story_with_file(config, "AA01", title="Erste")
+    second = _make_story_with_file(config, "AA02", title="Zweite")
+    engine = Engine(config)
+    engine.play_story(first.id)
+    _finish_current_story(engine)
+    assert engine.queue_add(second.id) == "started"
+    assert engine.get_state()["story"]["id"] == second.id
+
+
+def test_queue_skips_stories_deleted_in_the_meantime(config):
+    first = _make_story_with_file(config, "AA01", title="Erste")
+    gone = _make_story_with_file(config, "AA02", title="Weg")
+    third = _make_story_with_file(config, "AA03", title="Dritte")
+    engine = Engine(config)
+    engine.play_story(first.id)
+    engine.queue_add(gone.id)
+    engine.queue_add(third.id)
+    repository.delete_story(gone.id)
+    assert [e["title"] for e in engine.get_state()["queue"]] == ["Dritte"]
+    _finish_current_story(engine)
+    assert engine.get_state()["story"]["id"] == third.id
+
+
+def test_queue_remove_move_and_clear(config):
+    first = _make_story_with_file(config, "AA01", title="Erste")
+    a = _make_story_with_file(config, "AA02", title="A")
+    b = _make_story_with_file(config, "AA03", title="B")
+    c = _make_story_with_file(config, "AA04", title="C")
+    engine = Engine(config)
+    engine.play_story(first.id)
+    for s in (a, b, c):
+        engine.queue_add(s.id)
+    assert engine.queue_move(2, -1) is True
+    assert [e["title"] for e in engine.get_state()["queue"]] == ["A", "C", "B"]
+    assert engine.queue_move(0, -1) is False
+    assert engine.queue_remove(0) is True
+    assert engine.queue_remove(5) is False
+    assert [e["title"] for e in engine.get_state()["queue"]] == ["C", "B"]
+    engine.queue_clear()
+    assert engine.get_state()["queue"] == []
+
+
+def test_next_on_the_last_track_jumps_to_the_queued_story(config):
+    first = _make_story_with_file(config, "AA01", title="Erste")
+    second = _make_story_with_file(config, "AA02", title="Zweite")
+    engine = Engine(config)
+    engine.play_story(first.id)
+    engine.queue_add(second.id)
+    engine.manual_next()  # Erste hat nur einen Track
+    assert engine.get_state()["story"]["id"] == second.id
+
+
+def test_next_without_queue_keeps_the_current_story(config):
+    first = _make_story_with_file(config, "AA01", title="Erste")
+    engine = Engine(config)
+    engine.play_story(first.id)
+    engine.manual_next()
+    assert engine.get_state()["story"]["id"] == first.id
+
+
+def test_repeat_folder_story_never_ends_so_queue_waits(config):
+    # Mit Wiederholung "Ordner" wird mpv nie idle - die Warteschlange wartet.
+    first = _make_story_with_file(config, "AA01", title="Erste")
+    second = _make_story_with_file(config, "AA02", title="Zweite")
+    engine = Engine(config)
+    engine.set_story_repeat(first.id, "folder")
+    engine.play_story(first.id)
+    engine.queue_add(second.id)
+    for t in range(5):
+        engine._check_queue(1000.0 + t * 1.5)
+    assert engine.get_state()["story"]["id"] == first.id

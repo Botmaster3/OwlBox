@@ -91,6 +91,18 @@ class Engine:
         # "Kein Chip aufgelegt" (an echter Hardware so aufgefallen: nach dem WLAN-Chip
         # verschwanden Cover, Titel und Tracks vom Kiosk).
         self._displayed_story: Optional[repository.Story] = None
+        # Warteschlange: Geschichten-IDs, die nach dem Ende der laufenden
+        # Geschichte automatisch nacheinander starten (nur im Speicher, über
+        # die Weboberfläche befüllt - "Als Nächstes" in der Bibliothek).
+        self._queue: list[int] = []
+        # Ende-Erkennung für die Warteschlange: mpv meldet "idle", sobald der
+        # letzte Track durch ist. Erst zählen, nachdem die geladene Geschichte
+        # wirklich lief (beim Laden ist mpv kurz idle), und zwei Prüfungen in
+        # Folge abwarten, damit ein kurzer Ladezustand nicht als Ende gilt.
+        self._queue_seen_playing = False
+        self._queue_idle_checks = 0
+        self._story_finished = False
+        self._last_queue_check = 0.0
         self._current_function_action: Optional[str] = None
         self._current_parent_label: Optional[str] = None
         self._last_unknown_uid: Optional[str] = None
@@ -340,6 +352,7 @@ class Engine:
                 self._check_alarm(now)
                 self._check_wifi_status(now)
                 self._check_multiroom(now)
+                self._check_queue(now)
             except Exception:
                 logger.exception("engine loop iteration failed")
 
@@ -362,6 +375,9 @@ class Engine:
         self._play_chime("known")
 
         self._displayed_story = story
+        self._queue_seen_playing = False
+        self._queue_idle_checks = 0
+        self._story_finished = False
         if story.stream_url:
             # A livestream has no tracks/position to resume - always join live,
             # and it has no shuffle/repeat concept either.
@@ -472,6 +488,77 @@ class Engine:
             self._load_story_locked(story, key)
         self._wake_from_sleep_on_scan()
         return True
+
+    # -- Warteschlange (mehrere Geschichten nacheinander) --------------------
+
+    def queue_add(self, story_id: int) -> Optional[str]:
+        """Hängt eine Geschichte an die Warteschlange an. Läuft gerade nichts
+        (oder ist die geladene Geschichte schon zu Ende), startet sie sofort.
+        Gibt "started" bzw. "queued" zurück, None wenn es sie nicht gibt."""
+        if repository.get_story(story_id) is None:
+            return None
+        with self._lock:
+            start_now = self._displayed_story is None or self._story_finished
+            if not start_now:
+                self._queue.append(story_id)
+        if start_now:
+            return "started" if self.play_story(story_id) else None
+        logger.info("queued story %s (queue length %d)", story_id, len(self._queue))
+        return "queued"
+
+    def queue_remove(self, index: int) -> bool:
+        with self._lock:
+            if 0 <= index < len(self._queue):
+                del self._queue[index]
+                return True
+        return False
+
+    def queue_move(self, index: int, direction: int) -> bool:
+        with self._lock:
+            target = index + direction
+            if 0 <= index < len(self._queue) and 0 <= target < len(self._queue):
+                self._queue[index], self._queue[target] = self._queue[target], self._queue[index]
+                return True
+        return False
+
+    def queue_clear(self) -> None:
+        with self._lock:
+            self._queue.clear()
+
+    def _advance_queue(self) -> bool:
+        """Startet die nächste noch vorhandene Geschichte der Warteschlange
+        (inzwischen gelöschte werden übersprungen). False, wenn keine wartet."""
+        while True:
+            with self._lock:
+                if not self._queue:
+                    return False
+                story_id = self._queue.pop(0)
+            if self.play_story(story_id):
+                logger.info("queue: started next story %s", story_id)
+                return True
+
+    def _check_queue(self, now: float, interval: float = 1.0) -> None:
+        if now - self._last_queue_check < interval:
+            return
+        self._last_queue_check = now
+        with self._lock:
+            story = self._displayed_story
+            if story is None or story.stream_url or self._story_finished:
+                return
+            if not self._player.is_idle():
+                self._queue_seen_playing = True
+                self._queue_idle_checks = 0
+                return
+            if not self._queue_seen_playing:
+                return
+            self._queue_idle_checks += 1
+            if self._queue_idle_checks < 2:
+                return
+            self._story_finished = True
+            has_next = bool(self._queue)
+        logger.info("story '%s' finished%s", story.title, " - starting next from queue" if has_next else "")
+        if has_next:
+            self._advance_queue()
 
     def stop_playback(self) -> None:
         """Pauses and fully clears the "now playing" state (story/uid/loaded
@@ -672,7 +759,18 @@ class Engine:
 
     def manual_next(self) -> None:
         if self._is_streaming():
+            # Ein Livestream endet nie von selbst - "Weiter" springt dann zur
+            # nächsten Geschichte der Warteschlange, falls eine wartet.
+            self._advance_queue()
             return
+        if self._queue:
+            status = self._player.get_status()
+            count = status.get("playlist_count", 0)
+            if self._player.is_idle() or status.get("playlist_pos", 0) >= count - 1:
+                # Schon beim letzten Track: "Weiter" startet die nächste
+                # Geschichte der Warteschlange statt nichts zu tun.
+                if self._advance_queue():
+                    return
         self._player.next()
 
     def manual_prev(self) -> None:
@@ -1439,6 +1537,7 @@ class Engine:
         with self._lock:
             story = self._current_story
             displayed_story = self._displayed_story
+            queue_ids = list(self._queue)
             current_uid = self._current_uid
             function_action = self._current_function_action
             parent_label = self._current_parent_label
@@ -1523,6 +1622,20 @@ class Engine:
             # also weiter anzeigen (frisch aus der DB, damit Shuffle/Repeat aktuell sind).
             story = repository.get_story(displayed_story.id)  # None, falls inzwischen gelöscht
 
+        queue_entries = []
+        for index, queued_id in enumerate(queue_ids):
+            queued = repository.get_story(queued_id)
+            if queued is None:
+                continue  # inzwischen gelöscht - wird beim Weiterschalten übersprungen
+            queue_entries.append(
+                {
+                    "index": index,
+                    "id": queued.id,
+                    "title": queued.title,
+                    "cover_url": f"/media/{queued.id}/{queued.cover_path}" if queued.cover_path else None,
+                }
+            )
+
         track_title = None
         track_titles: list[str] = []
         current_track_index: Optional[int] = None
@@ -1550,6 +1663,7 @@ class Engine:
                 "shuffle": story.shuffle,
                 "repeat": story.repeat,
             },
+            "queue": queue_entries,
             "function_tag": function_action,
             "unknown_tag": current_uid if is_unknown else None,
             "last_unknown_uid": last_unknown,

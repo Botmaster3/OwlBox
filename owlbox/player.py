@@ -162,6 +162,7 @@ class PlayerBase(Protocol):
     def set_volume(self, percent: int) -> None: ...
     def get_volume(self) -> int: ...
     def get_status(self) -> dict: ...
+    def is_idle(self) -> bool: ...
 
 
 class MpvPlayer:
@@ -352,6 +353,17 @@ class MpvPlayer:
     def get_volume(self) -> int:
         return self._mixer.get_percent()
 
+    def is_idle(self) -> bool:
+        """True, sobald mpv nichts mehr abspielt - z.B. nach dem letzten Track
+        einer Geschichte (--idle=yes). Eine einzelne IPC-Abfrage statt des ganzen
+        get_status(), weil die Engine das jede Sekunde prüft."""
+        if self._ipc is None:
+            return True
+        try:
+            return bool(self._ipc.command("get_property", "idle-active"))
+        except PlayerError:
+            return False
+
     def get_status(self) -> dict:
         def prop(name, default=None):
             try:
@@ -397,6 +409,7 @@ class StubPlayer:
         self._position = 0.0
         self._repeat_mode = "off"
         self._shuffle_enabled = False
+        self._finished = False
 
     def start(self, multiroom_role: str = "off") -> None:
         pass
@@ -412,6 +425,14 @@ class StubPlayer:
         self._index = min(max(start_index, 0), max(len(filepaths) - 1, 0))
         self._position = start_seconds
         self._paused = False
+        self._finished = False
+
+    def simulate_finish(self) -> None:
+        """Nur für Tests/Simulation: tut so, als wäre der letzte Track zu Ende."""
+        self._finished = True
+
+    def is_idle(self) -> bool:
+        return self._finished or not self._playlist
 
     def set_repeat_mode(self, mode: str) -> None:
         # No actual playback loop to drive here (StubPlayer never simulates
@@ -452,7 +473,7 @@ class StubPlayer:
 
     def get_status(self) -> dict:
         return {
-            "playing": (not self._paused) and bool(self._playlist),
+            "playing": (not self._paused) and bool(self._playlist) and not self._finished,
             "paused": self._paused,
             "time_pos": self._position,
             "duration": 0.0,

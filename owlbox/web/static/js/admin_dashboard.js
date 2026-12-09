@@ -10,6 +10,10 @@
   const npProgressFill = document.getElementById("np-progress-fill");
   const npUpcoming = document.getElementById("np-upcoming");
   const npUpcomingList = document.getElementById("np-upcoming-list");
+  const npQueue = document.getElementById("np-queue");
+  const npQueueList = document.getElementById("np-queue-list");
+  const npQueueClear = document.getElementById("np-queue-clear");
+  let lastQueueKey = null;
   const npSleepTimerBadge = document.getElementById("np-sleep-timer-badge");
   const npSleepTimerRemaining = document.getElementById("np-sleep-timer-remaining");
   const npAutoSleepBadge = document.getElementById("np-auto-sleep-badge");
@@ -71,6 +75,63 @@
   npBtnToggle.addEventListener("click", () => fetch("/api/control/toggle", { method: "POST" }));
   npBtnNext.addEventListener("click", () => fetch("/api/control/next", { method: "POST" }));
   npBtnStop.addEventListener("click", () => fetch("/api/control/stop", { method: "POST" }));
+
+  // Warteschlange: ein Listener für alle Zeilen-Buttons, weil die Liste bei
+  // jeder Änderung neu aufgebaut wird.
+  npQueueList.addEventListener("click", async (event) => {
+    const btn = event.target.closest("button[data-queue-action]");
+    if (!btn) return;
+    const index = Number(btn.dataset.index);
+    const action = btn.dataset.queueAction;
+    btn.disabled = true;
+    if (action === "remove") {
+      await fetch(`/api/queue/${index}`, { method: "DELETE" });
+    } else {
+      await fetch(`/api/queue/${index}/move`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ direction: action === "up" ? -1 : 1 }),
+      });
+    }
+    poll();
+  });
+  npQueueClear.addEventListener("click", async () => {
+    await fetch("/api/queue", { method: "DELETE" });
+    poll();
+  });
+
+  function applyQueue(queue) {
+    const key = JSON.stringify(queue);
+    if (key === lastQueueKey) return; // nur neu aufbauen, wenn sich etwas geändert hat
+    lastQueueKey = key;
+    npQueue.hidden = queue.length === 0;
+    npQueueList.replaceChildren(
+      ...queue.map((entry, pos) => {
+        const li = document.createElement("li");
+        const title = document.createElement("span");
+        title.className = "np-queue-title";
+        title.textContent = entry.title;
+        li.append(title);
+        const buttons = [
+          ["up", "▲", "Nach oben", pos === 0],
+          ["down", "▼", "Nach unten", pos === queue.length - 1],
+          ["remove", "✕", "Aus der Warteschlange entfernen", false],
+        ];
+        for (const [action, label, hint, disabled] of buttons) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "btn small secondary";
+          b.textContent = label;
+          b.title = hint;
+          b.dataset.queueAction = action;
+          b.dataset.index = entry.index;
+          b.disabled = disabled;
+          li.append(b);
+        }
+        return li;
+      })
+    );
+  }
   npBtnGameMode.addEventListener("click", () => fetch("/api/game-mode/toggle", { method: "POST" }));
 
   npBtnShuffle.addEventListener("click", () => {
@@ -310,6 +371,8 @@
         .map((title, index) => `<li class="${index === story.current_track_index ? "current" : ""}">${title}</li>`)
         .join("");
     }
+
+    applyQueue(state.queue || []);
 
     const sleepTimer = state.sleep_timer || {};
     if (sleepTimer.active) {

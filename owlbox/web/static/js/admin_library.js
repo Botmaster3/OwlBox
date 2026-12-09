@@ -394,6 +394,7 @@
         </div>
         <div class="story-actions">
           <button class="btn" data-action="play">▶️ Abspielen</button>
+          <button class="btn secondary" data-action="enqueue" title="Nach der laufenden Geschichte abspielen">➕ Als Nächstes</button>
           <button class="btn secondary" data-action="assign">Chip zuweisen</button>
           ${story.uid ? '<button class="btn secondary" data-action="unassign">Chip entfernen</button>' : ""}
           <button class="btn secondary" data-action="change-cover">🖼️ Cover ändern</button>
@@ -413,7 +414,10 @@
         </div>
         <p class="field-help">
           „Abspielen“ startet diese Geschichte sofort, genau wie das Auflegen ihres Chips - auch
-          ohne dass ihr überhaupt ein Chip zugewiesen ist. „Chip zuweisen“ verknüpft den nächsten
+          ohne dass ihr überhaupt ein Chip zugewiesen ist. „Als Nächstes“ stellt sie in die
+          Warteschlange: Sie startet automatisch, sobald die laufende Geschichte zu Ende ist (läuft
+          gerade nichts, sofort). Mehrmals bei verschiedenen Geschichten getippt, laufen alle
+          nacheinander - die Reihenfolge lässt sich im Dashboard ändern. „Chip zuweisen“ verknüpft den nächsten
           aufgelegten Chip mit dieser Geschichte, „Chip entfernen“ löst die Verknüpfung wieder
           (löscht die Geschichte nicht). „Cover ändern“ ersetzt das Vorschaubild jederzeit, egal
           wie die Geschichte ursprünglich angelegt wurde - praktisch besonders bei Livestream- und
@@ -439,6 +443,22 @@
         try {
           await api(`/api/stories/${story.id}/play`, { method: "POST" });
           showToast(`„${story.title}“ wird abgespielt.`);
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      });
+      header.querySelector('[data-action="enqueue"]').addEventListener("click", async () => {
+        try {
+          const body = await api("/api/queue", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ story_id: story.id }),
+          });
+          showToast(
+            body.result === "started"
+              ? `„${story.title}“ wird abgespielt.`
+              : `„${story.title}“ kommt als Nächstes dran.`
+          );
         } catch (err) {
           showToast(err.message, true);
         }

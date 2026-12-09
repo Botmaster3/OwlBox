@@ -272,7 +272,8 @@ ctrl("„Zurück“", "Button", "Wie der physische Taster „Zurück“ (Kapitel
 ctrl("Play/Pause-Button", "Button, wechselt Symbol/Beschriftung automatisch",
      "Zeigt ein Pause-Symbol, solange gerade etwas läuft (Klick pausiert), sonst ein Play-Symbol (Klick "
      "spielt ab) - die Beschriftung zeigt also immer die Aktion, die der nächste Klick auslöst.")
-ctrl("„Weiter“", "Button", "Wie der physische Taster „Weiter“.")
+ctrl("„Weiter“", "Button", "Wie der physische Taster „Weiter“. Beim letzten Track (oder bei einem "
+     "Livestream) startet „Weiter“ die nächste Geschichte der Warteschlange, falls eine wartet.")
 ctrl("„Stop“-Button", "Button, deaktiviert solange kein Chip aufliegt",
      "Beendet die aktuelle Geschichte ganz, statt nur zu pausieren - die Anzeige geht zurück auf "
      "„Kein Chip aufgelegt“. Die Position bleibt dabei gespeichert: der nächste Start (Chip "
@@ -281,6 +282,13 @@ ctrl("Wiederholung: „Aus“ / „Ordner“ / „Track“", "Drei-Wege-Auswahl 
      "„Ordner“ wiederholt die ganze Geschichte in Dauerschleife, „Track“ wiederholt nur den gerade "
      "laufenden Titel endlos, „Aus“ deaktiviert beides - die Geschichte endet dann nach dem letzten Track.",
      extra="Ebenfalls deaktiviert bei einem Livestream oder wenn gerade kein Chip aufliegt.")
+ctrl("Warteschlange", "Liste unter den Tracks (nur sichtbar, wenn etwas wartet)",
+     "Zeigt die Geschichten, die nach der laufenden automatisch nacheinander starten (befüllt über "
+     "„➕ Als Nächstes“ in der Bibliothek, Kapitel 7.2). ▲/▼ ändert die Reihenfolge, ✕ entfernt eine "
+     "Geschichte, „Leeren“ entfernt alle.",
+     extra="Die nächste startet, sobald die laufende nach ihrem letzten Track endet - also nur mit "
+           "Wiederholung „Aus“. Die Warteschlange wird nicht gespeichert: Nach einem Neustart der "
+           "OwlBox ist sie leer.")
 ctrl("Lautstärke-Regler", "Schieberegler (0-100%)",
      "Ändert die Lautstärke sofort - technisch identisch mit dem Regler unter Einstellungen → Audio "
      "und dem Lautstärke-Encoder am Gerät; alle drei zeigen denselben Wert.")
@@ -315,6 +323,11 @@ p("Für jede angelegte Geschichte bzw. jeden Livestream steht eine Zeile mit fol
 ctrl("„▶️ Abspielen“", "Button", "Startet diese Geschichte sofort, genau wie das Auflegen ihres Chips - "
      "auch wenn ihr (noch) gar kein Chip zugewiesen ist. Setzt an der zuletzt gespeicherten Position "
      "fort, egal ob diese über einen Chip-Scan oder einen früheren Klick auf „Abspielen“ zustande kam.")
+ctrl("„➕ Als Nächstes“", "Button", "Stellt diese Geschichte in die Warteschlange: Sie startet "
+     "automatisch, sobald die laufende Geschichte zu Ende ist. Läuft gerade nichts, startet sie sofort. "
+     "Bei mehreren Geschichten nacheinander getippt, laufen alle in dieser Reihenfolge - z.B. drei "
+     "Folgen hintereinander zum Einschlafen. Anzeigen und ändern lässt sich die Warteschlange im "
+     "Dashboard (Kapitel 6.2).")
 ctrl("„Chip zuweisen“", "Button", "Öffnet ein Overlay „Halte den gewünschten Chip jetzt an die Box…“ - "
      "der nächste erkannte Chip wird sofort mit dieser Geschichte verknüpft. „Abbrechen“ bricht ab, ohne etwas zu ändern.")
 ctrl("„Chip entfernen“", "Button (nur sichtbar, wenn ein Chip zugewiesen ist)",

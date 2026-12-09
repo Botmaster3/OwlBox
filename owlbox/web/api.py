@@ -350,6 +350,50 @@ def play_story(story_id):
     return jsonify({"ok": True})
 
 
+# -- Warteschlange: mehrere Geschichten nacheinander -------------------------
+
+
+@api_bp.route("/queue", methods=["POST"])
+@admin_required
+def queue_add():
+    data = request.get_json(silent=True) or {}
+    try:
+        story_id = int(data["story_id"])
+    except (KeyError, TypeError, ValueError):
+        return jsonify({"error": "expected integer 'story_id'"}), 400
+    result = _engine().queue_add(story_id)
+    if result is None:
+        return jsonify({"error": "not found"}), 404
+    return jsonify({"ok": True, "result": result})
+
+
+@api_bp.route("/queue", methods=["DELETE"])
+@admin_required
+def queue_clear():
+    _engine().queue_clear()
+    return jsonify({"ok": True})
+
+
+@api_bp.route("/queue/<int:index>", methods=["DELETE"])
+@admin_required
+def queue_remove(index):
+    if not _engine().queue_remove(index):
+        return jsonify({"error": "not found"}), 404
+    return jsonify({"ok": True})
+
+
+@api_bp.route("/queue/<int:index>/move", methods=["POST"])
+@admin_required
+def queue_move(index):
+    data = request.get_json(silent=True) or {}
+    direction = data.get("direction")
+    if direction not in (-1, 1):
+        return jsonify({"error": "expected 'direction' -1 or 1"}), 400
+    if not _engine().queue_move(index, direction):
+        return jsonify({"error": "not found"}), 404
+    return jsonify({"ok": True})
+
+
 @api_bp.route("/stories/<int:story_id>/assign", methods=["POST"])
 @admin_required
 def assign_story(story_id):

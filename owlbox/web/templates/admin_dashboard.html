@@ -53,6 +53,13 @@
         <div class="np-upcoming-label">Tracks</div>
         <ol id="np-upcoming-list" class="np-upcoming-list"></ol>
       </div>
+      <div id="np-queue" class="np-upcoming np-queue" hidden>
+        <div class="np-upcoming-label">
+          Danach in der Warteschlange
+          <button class="btn small secondary" id="np-queue-clear" type="button">Leeren</button>
+        </div>
+        <ol id="np-queue-list" class="np-queue-list"></ol>
+      </div>
       <div class="control-buttons">
         <button class="btn secondary" id="np-btn-shuffle" type="button" title="Zufällige Wiedergabe">🔀 Shuffle</button>
         <button class="btn secondary" id="np-btn-prev" type="button">⏮️ Zurück</button>
@@ -72,6 +79,10 @@
         Klick auslöst. „Ordner“ wiederholt die ganze Geschichte endlos, „Track“ nur den gerade
         laufenden Titel, „Aus“ beendet die Wiedergabe nach dem letzten Track. Alle vier sind
         deaktiviert, solange kein Chip mit lokalen Tracks aufliegt (z.B. bei einem Livestream).
+        „Warteschlange“: In der Bibliothek bei mehreren Geschichten „➕ Als Nächstes“ tippen - sie
+        laufen dann automatisch nacheinander, sobald die aktuelle zu Ende ist (Wiederholung „Aus“).
+        „Weiter“ beim letzten Track springt sofort zur nächsten. Die Warteschlange lebt nur bis zum
+        nächsten Neustart der OwlBox.
         „Stop“ beendet die aktuelle Geschichte ganz (statt nur zu pausieren) - die
         Dashboard-Anzeige geht zurück auf „Kein Chip aufgelegt“. Die Position bleibt dabei
         gespeichert, der nächste Start (Chip auflegen oder „Abspielen“ in der Bibliothek) setzt

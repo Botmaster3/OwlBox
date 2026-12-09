@@ -353,3 +353,40 @@ def test_wma_upload_is_accepted(config):
     assert resp.status_code == 201
     [t] = repository.get_tracks(resp.get_json()["id"])
     assert t.filename == "01_Kapitel.wma"
+
+
+def test_queue_endpoints_add_move_remove_and_clear(config):
+    client, engine = _make_client(config)
+    _login(client)
+    stories = []
+    for i, title in enumerate(["Erste", "A", "B"]):
+        story = repository.create_story(title=title)
+        story_dir = config.media_dir / str(story.id)
+        story_dir.mkdir(parents=True, exist_ok=True)
+        (story_dir / "t.mp3").write_bytes(b"x")
+        repository.add_track(story.id, 0, "t.mp3", None, None)
+        stories.append(story)
+
+    res = client.post("/api/queue", json={"story_id": stories[0].id})
+    assert res.status_code == 200 and res.get_json()["result"] == "started"
+    assert client.post("/api/queue", json={"story_id": stories[1].id}).get_json()["result"] == "queued"
+    assert client.post("/api/queue", json={"story_id": stories[2].id}).get_json()["result"] == "queued"
+    assert client.post("/api/queue", json={"story_id": 999999}).status_code == 404
+    assert client.post("/api/queue", json={"story_id": "x"}).status_code == 400
+
+    assert client.post("/api/queue/1/move", json={"direction": -1}).status_code == 200
+    titles = [e["title"] for e in client.get("/api/state").get_json()["queue"]]
+    assert titles == ["B", "A"]
+    assert client.post("/api/queue/0/move", json={"direction": 5}).status_code == 400
+
+    assert client.delete("/api/queue/0").status_code == 200
+    assert client.delete("/api/queue/7").status_code == 404
+    assert [e["title"] for e in engine.get_state()["queue"]] == ["A"]
+    assert client.delete("/api/queue").status_code == 200
+    assert engine.get_state()["queue"] == []
+
+
+def test_queue_endpoints_require_admin_login(config):
+    client, _ = _make_client(config)
+    res = client.post("/api/queue", json={"story_id": 1})
+    assert res.status_code in (302, 401)
