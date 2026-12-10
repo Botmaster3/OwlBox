@@ -124,7 +124,8 @@ story.append(spec_table(
         ["Lautstärke-Encoder, drehen", "Jede Rastung ändert die Lautstärke um die eingestellte "
          "Schrittweite (Standard 4%).", "–"],
         ["Lautstärke-Encoder, drücken", "Play/Pause umschalten.", "Ab 4 Sekunden gehalten: fährt den Pi "
-         "sicher herunter – praktisch als Not-Aus ohne Terminalzugriff."],
+         "sicher herunter – praktisch als Not-Aus ohne Terminalzugriff. Der Pi 5 schaltet sich dabei "
+         "ganz ab. Wieder einschalten: Stecker ~10 s ziehen, dann wieder einstecken."],
         ["Helligkeits-Encoder, drehen", "Jede Rastung ändert die Display-Helligkeit um die eingestellte "
          "Schrittweite (Standard 5%).", "–"],
         ["Helligkeits-Encoder, drücken", "Schaltet den Nachtmodus um: normale Helligkeit („Tag“) "

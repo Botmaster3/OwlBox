@@ -20,9 +20,9 @@ den Pi geladen und einem Chip zugewiesen.
   an/aus, Wiederholung Ordner an/aus, Wiederholung Track an/aus,
   Einschlaf-Timer starten (15/30/45/60 Min., blendet die Lautstärke in den
   letzten 60s sanft aus statt hart abzuschneiden und fährt die Box danach
-  herunter - abschaltbar unter Einstellungen, bei aktivem Weckmodus bleibt sie an)
+  herunter - Pi 5 dann komplett aus, wieder einschalten: Netzteil ziehen, ~10 s warten, einstecken; abschaltbar unter Einstellungen, bei aktivem Weckmodus bleibt sie an)
   oder abbrechen,
-  Spiele-Menü an/aus (siehe unten), Pi neu starten/herunterfahren. Praktisch
+  Spiele-Menü an/aus (siehe unten), Pi neu starten/herunterfahren (Pi 5: Herunterfahren schaltet komplett aus, s. „Bedienkonzept“). Praktisch
   als "Bedienkarten" ohne Taster anfassen zu müssen. Die
   Shuffle-/Wiederholungs-/Spiele-Menü-Chips wirken auch nachdem der jeweils
   auslösende Chip schon wieder abgenommen wurde, und schalten beim ersten
@@ -85,7 +85,7 @@ den Pi geladen und einem Chip zugewiesen.
 - **Physische Bedienung**: zwei Taster (vor/zurück - kurz drücken springt zum
   nächsten/vorherigen Track, gedrückt halten spult stattdessen im aktuellen
   Track vor/zurück) + Dreh-Encoder (drehen = Lautstärke, drücken = Play/Pause,
-  lang drücken = herunterfahren) + zweiter Dreh-Encoder (drehen = Helligkeit).
+  lang drücken = herunterfahren, danach wieder einschalten: siehe „Bedienkonzept“) + zweiter Dreh-Encoder (drehen = Helligkeit).
   Lautstärke ganz runter drehen (0%) pausiert automatisch, wieder hochdrehen
   setzt die Wiedergabe fort - egal ob per Encoder oder Web-Regler.
 - **Automatischer Ruhemodus (schlafende Eule)**: bleibt eine Geschichte eine
@@ -402,8 +402,15 @@ unter `owlbox/web/static/docs/` bzw. herunterladbar über die Verwaltung
 | Taster "Weiter"                  | nächster Track                              |
 | Encoder drehen                   | Lautstärke rauf/runter                      |
 | Encoder drücken                  | Play/Pause                                  |
-| Encoder lang drücken (4s)        | Pi sicher herunterfahren                    |
+| Encoder lang drücken (4s)        | Pi sicher herunterfahren (Pi 5: komplett aus, s. unten) |
 | Zweiter Encoder drehen (optional) | Helligkeit rauf/runter                      |
+
+**Wieder einschalten nach dem Herunterfahren (Pi 5):** Herunterfahren schaltet
+den Pi 5 komplett ab (`sudo owlbox-install` setzt dafür `POWER_OFF_ON_HALT=1`,
+gilt ab dem nächsten Neustart). Gilt für Encoder-Langdruck, Einschlaf-Timer,
+Funktions-Chip und Web-UI gleichermaßen. Einschalten: Netzteil abziehen, etwa
+10 Sekunden warten, wieder einstecken. Details: [docs/hardware.md](docs/hardware.md),
+Abschnitt „Dreh-Encoder mit Taster (KY-040)“.
 
 ## Konfiguration
 
