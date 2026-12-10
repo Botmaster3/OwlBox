@@ -210,16 +210,29 @@ rm -f /etc/systemd/system/owlbox-fbcp.service /usr/local/bin/fbcp /etc/X11/xorg.
 # (Raspberry-Pi-Doku, "Bootloader configuration"). Wird als Bootloader-Update
 # vorgemerkt und gilt ab dem nächsten Neustart. Wieder an: Netzteil ziehen,
 # ~10 s warten, einstecken (oder Power-Taster auf dem Pi 5).
-if [ "$IS_PI5" -eq 1 ] && command -v rpi-eeprom-config >/dev/null 2>&1; then
+if [ "$IS_PI5" -eq 1 ]; then
   echo "==> [Basis] Pi 5: beim Herunterfahren komplett ausschalten (POWER_OFF_ON_HALT=1)"
+  command -v rpi-eeprom-config >/dev/null 2>&1 || apt-get install -y rpi-eeprom >/dev/null 2>&1 || true
+fi
+if [ "$IS_PI5" -eq 1 ] && ! command -v rpi-eeprom-config >/dev/null 2>&1; then
+  echo "    WARNUNG: rpi-eeprom-config fehlt - übersprungen (Box fährt herunter, bleibt aber im Halt-Zustand)." >&2
+elif [ "$IS_PI5" -eq 1 ]; then
   EEPROM_CUR="$(rpi-eeprom-config 2>/dev/null || true)"
-  if printf '%s\n' "$EEPROM_CUR" | grep -qx 'POWER_OFF_ON_HALT=1' \
+  if [ -f /boot/firmware/pieeprom.upd ]; then
+    # Bis zum Neustart liest rpi-eeprom-config noch den alten Stand - nicht
+    # bei jedem Lauf erneut ein Bootloader-Update vormerken.
+    echo "    Bootloader-Update ist schon vorgemerkt - gilt nach dem nächsten Neustart"
+  elif printf '%s\n' "$EEPROM_CUR" | grep -qx 'POWER_OFF_ON_HALT=1' \
      && printf '%s\n' "$EEPROM_CUR" | grep -qx 'WAKE_ON_GPIO=0'; then
     echo "    bereits eingestellt"
   elif [ -n "$EEPROM_CUR" ]; then
     EEPROM_TMP="$(mktemp)"
-    printf '%s\n' "$EEPROM_CUR" | grep -v -E '^(POWER_OFF_ON_HALT|WAKE_ON_GPIO)=' > "$EEPROM_TMP"
-    printf 'POWER_OFF_ON_HALT=1\nWAKE_ON_GPIO=0\n' >> "$EEPROM_TMP"
+    # "|| true": grep -v ohne Ausgabezeile endet mit 1 und würde unter
+    # set -e/pipefail das ganze Install abbrechen.
+    { printf '%s\n' "$EEPROM_CUR" | grep -v -E '^(POWER_OFF_ON_HALT|WAKE_ON_GPIO)=' || true; } > "$EEPROM_TMP"
+    # Eigener [all]-Abschnitt, damit die Werte nicht in einem anderen
+    # Abschnitt (z.B. [cm5]) landen, falls die Datei mit einem solchen endet.
+    printf '[all]\nPOWER_OFF_ON_HALT=1\nWAKE_ON_GPIO=0\n' >> "$EEPROM_TMP"
     if rpi-eeprom-config --apply "$EEPROM_TMP"; then
       echo "    vorgemerkt - gilt ab dem nächsten Neustart"
     else
