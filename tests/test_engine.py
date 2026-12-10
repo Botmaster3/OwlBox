@@ -2888,3 +2888,26 @@ def test_request_shutdown_never_runs_the_real_command_in_simulate_mode(config, m
     engine.request_shutdown(chime=False)
     engine.request_restart()
     assert not any(c and c[0][:2] == ["sudo", "shutdown"] for c in calls)
+
+
+def test_cancelled_or_unexpired_sleep_timer_does_not_shut_down(config):
+    engine = Engine(config)
+    shutdowns = []
+    engine.request_shutdown = lambda chime=True: shutdowns.append(chime)
+    engine.start_sleep_timer(30)
+    engine._check_sleep_timer(time.monotonic() + 60)  # noch nicht abgelaufen
+    assert shutdowns == []
+    assert engine.get_state()["sleep_timer"]["active"] is True
+    engine.cancel_sleep_timer()
+    engine._check_sleep_timer(time.monotonic() + 3600)  # abgebrochen: nichts passiert
+    assert shutdowns == []
+    assert engine.get_state()["sleep_timer"]["active"] is False
+
+
+def test_sleep_timer_state_reports_effective_shutdown(config):
+    engine = Engine(config)
+    st = engine.get_state()["sleep_timer"]
+    assert st["shutdown"] is True and st["shutdown_effective"] is True
+    engine.set_sleep_timer_shutdown(False)
+    st = engine.get_state()["sleep_timer"]
+    assert st["shutdown"] is False and st["shutdown_effective"] is False

@@ -278,9 +278,9 @@
         <button type="button" class="btn secondary" data-minutes="45">45 min</button>
         <button type="button" class="btn secondary" data-minutes="60">60 min</button>
       </div>
-      <p class="field-help">Startet sofort einen Timer mit der gewählten Dauer, der die Wiedergabe
-        danach beendet - in den letzten 60 Sekunden wird die Lautstärke sanft ausgeblendet statt
-        hart abzuschneiden.</p>
+      <p class="field-help">Startet sofort einen Timer mit der gewählten Dauer. Danach endet die
+        Wiedergabe (je nach Schalter unten fährt die OwlBox danach herunter) - in den letzten
+        60 Sekunden wird die Lautstärke sanft ausgeblendet statt hart abzuschneiden.</p>
     </div>
     <div class="field">
       <label for="sleep-timer-custom">Eigene Dauer (Minuten)</label>
@@ -292,8 +292,10 @@
       <label class="switch"><input type="checkbox" id="sleep-timer-shutdown" checked><span class="switch-slider"></span></label>
     </div>
     <p class="field-help">An: Ist der Timer abgelaufen, wird die Wiedergabe ausgeblendet und die
-      OwlBox fährt sich danach von selbst ganz herunter (ohne Abschaltton). Wieder einschalten:
-      Netzteil kurz aus- und wieder einstecken. Ist der Weckmodus aktiv, bleibt die Box an
+      OwlBox fährt sich danach von selbst herunter (ohne Abschaltton). Wieder einschalten:
+      den kleinen Power-Taster auf dem Raspberry Pi 5 drücken (falls von außen erreichbar) oder
+      das Netzteil ziehen, etwa 10 Sekunden warten und wieder einstecken. Ist der Weckmodus aktiv oder läuft gerade
+      AirPlay, bleibt die Box an
       (ausgeschaltet könnte sie nicht wecken) und pausiert nur. Aus: Der Timer pausiert nur.</p>
     <button class="btn" id="sleep-timer-start-btn" type="button">Timer starten</button>
     <button class="btn danger" id="sleep-timer-cancel-btn" type="button" hidden>Timer abbrechen</button>

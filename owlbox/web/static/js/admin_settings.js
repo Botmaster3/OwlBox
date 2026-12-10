@@ -523,11 +523,16 @@
   let sleepTimerShutdownSynced = false;
   sleepTimerShutdownInput.addEventListener("change", withErrorToast(async () => {
     const enabled = sleepTimerShutdownInput.checked;
-    await api("/api/sleep-timer/shutdown", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ enabled }),
-    });
+    try {
+      await api("/api/sleep-timer/shutdown", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ enabled }),
+      });
+    } catch (err) {
+      sleepTimerShutdownInput.checked = !enabled; // Schalter zeigt wieder den echten Stand
+      throw err;
+    }
     showToast(enabled ? "Nach dem Timer fährt die OwlBox herunter." : "Der Timer pausiert nur noch.");
   }));
 

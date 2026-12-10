@@ -1252,8 +1252,13 @@ class Engine:
                 # Ein ausgeschalteter Pi kann nicht wecken - dann nur pausieren.
                 logger.info("sleep timer: alarm is enabled, staying on instead of shutting down")
                 return
-        # Außerhalb des Locks: das Herunterfahren dauert, und bis dahin soll die
-        # Engine normal weiterlaufen. Ohne Ton - das Kind schläft ja.
+            if self._airplay_active:
+                # Jemand streamt gerade vom Handy - nicht einfach ausschalten.
+                logger.info("sleep timer: AirPlay is active, staying on instead of shutting down")
+                return
+        # Außerhalb des Locks, damit Web-Anfragen bis zuletzt nicht blockieren
+        # (der Engine-Loop selbst wartet kurz auf "shutdown", das ist egal - die
+        # Box geht ohnehin aus). Ohne Ton - das Kind schläft ja.
         logger.warning("sleep timer expired, shutting down")
         self.request_shutdown(chime=False)
 

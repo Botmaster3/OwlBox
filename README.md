@@ -147,8 +147,9 @@ den Pi geladen und einem Chip zugewiesen.
     Akustisches Feedback (Töne beim Scannen/Hoch-/Herunterfahren an/aus); Helligkeit (aktuelle Helligkeit, sowie ein
     einstellbarer Minimal-/Maximalwert, der den Schieberegler hier und den Helligkeits-Encoder am
     Gerät begrenzt); Automatischer Ruhemodus (Minuten bis zur schlafenden Eule nach dem Pausieren,
-    0 = aus); Einschlaf-Timer (Schnellauswahl 15/30/45/60 Min. oder eigene Dauer, pausiert
-    automatisch nach Ablauf, mit sanftem Ausblenden); Weckmodus (an/aus, tägliche Weckzeit,
+    0 = aus); Einschlaf-Timer (Schnellauswahl 15/30/45/60 Min. oder eigene Dauer, blendet vor
+    Ablauf sanft aus und fährt die Box danach herunter - Schalter „Danach OwlBox herunterfahren“,
+    ab Werk an; aus = nur pausieren; bei aktivem Weckmodus bleibt die Box an); Weckmodus (an/aus, tägliche Weckzeit,
     Geschichte, eigene Weck-Lautstärke als Prozentsatz der maximalen Lautstärke, Einblendzeit,
     siehe oben); Spiel (Bild- und Klang-Pools fürs
     Spiele-Menü hochladen/löschen, siehe oben); WLAN (Status, an/aus, nach Netzwerken suchen

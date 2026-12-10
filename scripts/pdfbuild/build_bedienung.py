@@ -180,7 +180,7 @@ story.append(spec_table(
         ["Shuffle-/Wiederholungs-Anzeige", "Solange Shuffle bzw. Ordner-/Track-Wiederholung für die laufende "
          "Geschichte aktiv ist", "Kleine Markierungen unter dem Titel - egal ob per Funktions-Chip "
          "(Kapitel 9.2) oder über die Web-Verwaltung (Kapitel 6.2) eingeschaltet"],
-        ["Einschlaf-Timer-Badge", "Solange ein Timer läuft", "Verbleibende Zeit bis zum automatischen Ausblenden/Pausieren; "
+        ["Einschlaf-Timer-Badge", "Solange ein Timer läuft", "Verbleibende Zeit bis zum automatischen Ausblenden und Pausieren bzw. Herunterfahren; "
          "mit dem Zusatz „dann Gute Nacht“, wenn die Box danach herunterfährt"],
         ["„Unbekannter Chip“-Banner", "Nach dem Auflegen eines nicht zugewiesenen Chips", "Hinweis, den Chip in der Verwaltung zuzuweisen"],
         ["Schlafmodus-Anzeige", "Nach der eingestellten Pause-Dauer im automatischen Ruhemodus (Kapitel 10.3)", "Schlafende Eule + Hinweis, wie man sie weckt"],
@@ -443,7 +443,8 @@ story.append(spec_table(
          "um (gleiches Ein-/Aus-Prinzip wie Shuffle oben). Ist gerade Track-Wiederholung aktiv, "
          "wechselt dieser Chip direkt zu Ordner-Wiederholung, statt sie abzuschalten."],
         ["Wiederholung Track an/aus", "Wie oben, für die Track-Wiederholung eines einzelnen Titels."],
-        ["Einschlaf-Timer 15/30/45/60 Min", "Startet einen Einschlaf-Timer mit der jeweiligen Dauer "
+        ["Einschlaf-Timer 15/30/45/60 Min", "Startet einen Einschlaf-Timer mit der jeweiligen Dauer; "
+         "danach fährt die Box herunter, sofern der Schalter „Danach OwlBox herunterfahren“ an ist "
          "(siehe Kapitel 10.3)."],
         ["Einschlaf-Timer abbrechen", "Bricht einen laufenden Einschlaf-Timer sofort ab."],
         ["Spiele-Menü an/aus", "Blendet das Spiele-Menü auf dem Kiosk-Display ein/aus - "
@@ -554,10 +555,13 @@ ctrl("Eigene Dauer", "Zahlenfeld in Minuten (1-480) + „Timer starten“-Button
      "Startet einen Timer mit frei gewählter Länge.")
 ctrl("„Timer abbrechen“", "Button (nur sichtbar bei laufendem Timer)", "Bricht den aktiven Timer sofort ab.")
 ctrl("„Danach OwlBox herunterfahren“", "Schalter (ab Werk an)",
-     "An: Nach Ablauf blendet die Box aus und fährt sich dann ganz herunter, ohne Abschaltton. "
+     "An: Nach Ablauf blendet die Wiedergabe aus, und die Box fährt sich danach herunter, ohne Abschaltton. "
      "Aus: Der Timer pausiert nur.",
      extra="Ist der Weckmodus aktiv, bleibt die Box trotzdem an und pausiert nur - ausgeschaltet "
-           "könnte sie morgens nicht wecken. Wieder einschalten: Netzteil kurz aus- und wieder einstecken.")
+           "könnte sie morgens nicht wecken. Ebenso, solange gerade AirPlay läuft. Wieder einschalten: den "
+           "kleinen Power-Taster auf dem Raspberry Pi 5 drücken (falls von außen erreichbar) oder das "
+           "Netzteil ziehen, etwa 10 Sekunden warten und wieder einstecken (zu schnelles Wiedereinstecken "
+           "kann den Neustart verhindern).")
 story.append(note_box(
     "In den letzten 60 Sekunden vor Ablauf blendet der Timer die Lautstärke sanft aus, statt hart "
     "abzuschneiden (einstellbar über config.yaml → playback.sleep_fade_seconds, 0 = sofortige "
