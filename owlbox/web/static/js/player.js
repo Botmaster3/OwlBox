@@ -21,6 +21,9 @@
   const parentModeLabelEl = document.getElementById("parent-mode-label");
   const parentModeQrEl = document.getElementById("parent-mode-qr");
   const sleepTimerBadge = document.getElementById("sleep-timer-badge");
+  const sleepTimerOff = document.getElementById("sleep-timer-off");
+  const nextStoryEl = document.getElementById("next-story");
+  const nextStoryTitle = document.getElementById("next-story-title");
   const sleepTimerRemaining = document.getElementById("sleep-timer-remaining");
   const splashEl = document.getElementById("splash");
   const brightnessOsd = document.getElementById("brightness-osd");
@@ -412,6 +415,16 @@
       upcomingListEl.innerHTML = upcomingTracks.map((title) => `<li>${title}</li>`).join("");
     }
 
+    // Warteschlange: nächste Geschichte nennen (plus wie viele danach noch kommen).
+    const queue = state.queue || [];
+    if (queue.length === 0) {
+      nextStoryEl.hidden = true;
+    } else {
+      nextStoryEl.hidden = false;
+      nextStoryTitle.textContent =
+        queue[0].title + (queue.length > 1 ? ` (+ ${queue.length - 1} weitere)` : "");
+    }
+
     volumeFill.style.width = `${relativePercent(player.volume || 0, 0, settings.max_volume || 100)}%`;
     setVuPlaying(!!player.playing);
 
@@ -421,6 +434,7 @@
     if (sleepTimer.active) {
       sleepTimerBadge.hidden = false;
       sleepTimerRemaining.textContent = formatTime(sleepTimer.remaining_seconds);
+      sleepTimerOff.hidden = !sleepTimer.shutdown_effective;
     } else {
       sleepTimerBadge.hidden = true;
     }

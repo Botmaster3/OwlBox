@@ -390,3 +390,11 @@ def test_queue_endpoints_require_admin_login(config):
     client, _ = _make_client(config)
     res = client.post("/api/queue", json={"story_id": 1})
     assert res.status_code in (302, 401)
+
+
+def test_sleep_timer_shutdown_endpoint(config):
+    client, engine = _make_client(config)
+    _login(client)
+    assert client.post("/api/sleep-timer/shutdown", json={"enabled": False}).status_code == 200
+    assert engine.get_state()["sleep_timer"]["shutdown"] is False
+    assert client.post("/api/sleep-timer/shutdown", json={"enabled": "ja"}).status_code == 400

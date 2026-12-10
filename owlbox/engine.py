@@ -146,6 +146,9 @@ class Engine:
         self._sleep_timer_end: Optional[float] = None
         self._sleep_timer_minutes: Optional[float] = None
         self._sleep_fade_seconds = config.playback.sleep_fade_seconds
+        # Nach Ablauf des Einschlaf-Timers die ganze Box herunterfahren statt
+        # nur zu pausieren (Wunsch des Nutzers; abschaltbar in den Einstellungen).
+        self._sleep_timer_shutdown = repository.get_int_setting("sleep_timer_shutdown", 1) == 1
         self._sleep_timer_fading = False
 
         # Auto-sleep (sleeping-owl screen) - distinct from the sleep timer above:
@@ -1202,6 +1205,11 @@ class Engine:
             self._sleep_timer_end = time.monotonic() + minutes * 60
         logger.info("sleep timer set: %.1f minutes", minutes)
 
+    def set_sleep_timer_shutdown(self, enabled: bool) -> None:
+        with self._lock:
+            self._sleep_timer_shutdown = bool(enabled)
+        repository.set_setting("sleep_timer_shutdown", "1" if enabled else "0")
+
     def cancel_sleep_timer(self) -> None:
         with self._lock:
             self._sleep_timer_end = None
@@ -1220,24 +1228,34 @@ class Engine:
             if self._sleep_timer_end is None:
                 return
             remaining = self._sleep_timer_end - now
-            if remaining <= 0:
-                self._sleep_timer_end = None
-                self._sleep_timer_minutes = None
-                self._sleep_timer_fading = False
-                logger.info("sleep timer expired, pausing playback")
-                self._persist_position_locked()
-                self._player.pause()
-                # Restore the real volume so the next play/resume isn't silent -
-                # the fade only ever touches the player's instantaneous output,
-                # never the configured target volume (self._volume).
-                self._apply_volume(self._volume)
+            if remaining > 0:
+                if self._sleep_fade_seconds > 0 and remaining <= self._sleep_fade_seconds:
+                    self._sleep_timer_fading = True
+                    faded = round(self._volume * (remaining / self._sleep_fade_seconds))
+                    self._apply_volume(faded)
+                else:
+                    self._restore_volume_after_fade_locked()
                 return
-            if self._sleep_fade_seconds > 0 and remaining <= self._sleep_fade_seconds:
-                self._sleep_timer_fading = True
-                faded = round(self._volume * (remaining / self._sleep_fade_seconds))
-                self._apply_volume(faded)
-            else:
-                self._restore_volume_after_fade_locked()
+            self._sleep_timer_end = None
+            self._sleep_timer_minutes = None
+            self._sleep_timer_fading = False
+            logger.info("sleep timer expired, pausing playback")
+            self._persist_position_locked()
+            self._player.pause()
+            # Restore the real volume so the next play/resume isn't silent -
+            # the fade only ever touches the player's instantaneous output,
+            # never the configured target volume (self._volume).
+            self._apply_volume(self._volume)
+            if not self._sleep_timer_shutdown:
+                return
+            if self._alarm_enabled:
+                # Ein ausgeschalteter Pi kann nicht wecken - dann nur pausieren.
+                logger.info("sleep timer: alarm is enabled, staying on instead of shutting down")
+                return
+        # Außerhalb des Locks: das Herunterfahren dauert, und bis dahin soll die
+        # Engine normal weiterlaufen. Ohne Ton - das Kind schläft ja.
+        logger.warning("sleep timer expired, shutting down")
+        self.request_shutdown(chime=False)
 
     # -- Spiele-Menü --------------------------------------------------------
     # Purely a display-mode flag - the menu, which mini-game is open and its
@@ -1548,9 +1566,14 @@ class Engine:
         logger.warning("shutdown requested via encoder long-press")
         self.request_shutdown()
 
-    def request_shutdown(self) -> None:
+    def request_shutdown(self, chime: bool = True) -> None:
         self._persist_current_position()
-        self._play_chime("shutdown")
+        if chime:
+            self._play_chime("shutdown")
+        if self._config.simulate:
+            # Simulationsmodus (Entwicklungsrechner, Tests): nie den echten Rechner abschalten.
+            logger.warning("simulate mode: not shutting down")
+            return
         try:
             subprocess.run(["sudo", "shutdown", "-h", "now"], check=False)
         except Exception:
@@ -1559,6 +1582,10 @@ class Engine:
     def request_restart(self) -> None:
         self._persist_current_position()
         self._play_chime("shutdown")
+        if self._config.simulate:
+            # Simulationsmodus (Entwicklungsrechner, Tests): nie den echten Rechner abschalten.
+            logger.warning("simulate mode: not restarting")
+            return
         try:
             subprocess.run(["sudo", "shutdown", "-r", "now"], check=False)
         except Exception:
@@ -1599,6 +1626,7 @@ class Engine:
             theme = seasonal_theme_active or manual_theme
             sleep_timer_end = self._sleep_timer_end
             sleep_timer_minutes = self._sleep_timer_minutes
+            sleep_timer_shutdown = self._sleep_timer_shutdown
             auto_sleep_minutes = self._auto_sleep_minutes
             sleep_mode_active = self._sleep_mode_active
             game_mode_active = self._game_mode_active
@@ -1744,6 +1772,9 @@ class Engine:
                 "active": sleep_timer_end is not None,
                 "minutes": sleep_timer_minutes,
                 "remaining_seconds": sleep_timer_remaining,
+                # Fährt die Box nach Ablauf herunter? (Nicht, wenn der Wecker an ist.)
+                "shutdown": sleep_timer_shutdown,
+                "shutdown_effective": sleep_timer_shutdown and not alarm_enabled,
             },
             "auto_sleep": {
                 "active": sleep_mode_active,

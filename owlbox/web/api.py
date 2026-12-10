@@ -904,6 +904,17 @@ def start_sleep_timer():
     return jsonify({"ok": True})
 
 
+@api_bp.route("/sleep-timer/shutdown", methods=["POST"])
+@admin_required
+def set_sleep_timer_shutdown():
+    data = request.get_json(silent=True) or {}
+    enabled = data.get("enabled")
+    if not isinstance(enabled, bool):
+        return jsonify({"error": "expected boolean 'enabled'"}), 400
+    _engine().set_sleep_timer_shutdown(enabled)
+    return jsonify({"ok": True})
+
+
 @api_bp.route("/sleep-timer", methods=["DELETE"])
 @admin_required
 def cancel_sleep_timer():

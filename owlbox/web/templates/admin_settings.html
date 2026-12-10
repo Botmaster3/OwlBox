@@ -287,6 +287,14 @@
       <input type="number" id="sleep-timer-custom" min="1" max="480">
       <p class="field-help">Startet mit „Timer starten“ einen Timer mit frei gewählter Länge.</p>
     </div>
+    <div class="switch-row">
+      <span class="switch-row-label">Danach OwlBox herunterfahren</span>
+      <label class="switch"><input type="checkbox" id="sleep-timer-shutdown" checked><span class="switch-slider"></span></label>
+    </div>
+    <p class="field-help">An: Ist der Timer abgelaufen, wird die Wiedergabe ausgeblendet und die
+      OwlBox fährt sich danach von selbst ganz herunter (ohne Abschaltton). Wieder einschalten:
+      Netzteil kurz aus- und wieder einstecken. Ist der Weckmodus aktiv, bleibt die Box an
+      (ausgeschaltet könnte sie nicht wecken) und pausiert nur. Aus: Der Timer pausiert nur.</p>
     <button class="btn" id="sleep-timer-start-btn" type="button">Timer starten</button>
     <button class="btn danger" id="sleep-timer-cancel-btn" type="button" hidden>Timer abbrechen</button>
     <p class="field-help">„Timer abbrechen“ bricht einen laufenden Timer sofort ab, ohne die

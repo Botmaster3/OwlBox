@@ -175,11 +175,13 @@ story.append(spec_table(
         ["AirPlay-Anzeige (unten rechts)", "Solange eine AirPlay-Wiedergabe läuft (optionales Extra, siehe Kapitel 12)", "„📡 AirPlay“ - eine laufende Geschichte pausiert währenddessen automatisch und läuft danach von selbst weiter"],
         ["Hotspot-Banner", "Solange der Notfall-Hotspot aktiv ist (siehe Kapitel 10.6)", "SSID, Passwort und die Verwaltungs-URL im Hotspot"],
         ["„Jetzt läuft“-Ansicht", "Sobald ein Story-Chip aufliegt bzw. weiterläuft", "Cover, Titel, aktueller Track, VU-Meter-Animation, "
-         "Fortschritt, Lautstärkebalken, die nächsten 3 kommenden Tracks"],
+         "Fortschritt, Lautstärkebalken, die nächsten 3 kommenden Tracks und - falls die "
+         "Warteschlange nicht leer ist - „⏭️ Als Nächstes: …“ mit der nächsten Geschichte"],
         ["Shuffle-/Wiederholungs-Anzeige", "Solange Shuffle bzw. Ordner-/Track-Wiederholung für die laufende "
          "Geschichte aktiv ist", "Kleine Markierungen unter dem Titel - egal ob per Funktions-Chip "
          "(Kapitel 9.2) oder über die Web-Verwaltung (Kapitel 6.2) eingeschaltet"],
-        ["Einschlaf-Timer-Badge", "Solange ein Timer läuft", "Verbleibende Zeit bis zum automatischen Ausblenden/Pausieren"],
+        ["Einschlaf-Timer-Badge", "Solange ein Timer läuft", "Verbleibende Zeit bis zum automatischen Ausblenden/Pausieren; "
+         "mit dem Zusatz „dann Gute Nacht“, wenn die Box danach herunterfährt"],
         ["„Unbekannter Chip“-Banner", "Nach dem Auflegen eines nicht zugewiesenen Chips", "Hinweis, den Chip in der Verwaltung zuzuweisen"],
         ["Schlafmodus-Anzeige", "Nach der eingestellten Pause-Dauer im automatischen Ruhemodus (Kapitel 10.3)", "Schlafende Eule + Hinweis, wie man sie weckt"],
         ["Eltern-Modus / QR-Code", "Solange ein Eltern-Chip aufliegt", "QR-Code zur Login-Seite, damit sich Eltern per Handy einloggen können"],
@@ -551,6 +553,11 @@ ctrl("Schnellauswahl 15/30/45/60 Min", "vier Buttons", "Startet sofort einen Tim
 ctrl("Eigene Dauer", "Zahlenfeld in Minuten (1-480) + „Timer starten“-Button",
      "Startet einen Timer mit frei gewählter Länge.")
 ctrl("„Timer abbrechen“", "Button (nur sichtbar bei laufendem Timer)", "Bricht den aktiven Timer sofort ab.")
+ctrl("„Danach OwlBox herunterfahren“", "Schalter (ab Werk an)",
+     "An: Nach Ablauf blendet die Box aus und fährt sich dann ganz herunter, ohne Abschaltton. "
+     "Aus: Der Timer pausiert nur.",
+     extra="Ist der Weckmodus aktiv, bleibt die Box trotzdem an und pausiert nur - ausgeschaltet "
+           "könnte sie morgens nicht wecken. Wieder einschalten: Netzteil kurz aus- und wieder einstecken.")
 story.append(note_box(
     "In den letzten 60 Sekunden vor Ablauf blendet der Timer die Lautstärke sanft aus, statt hart "
     "abzuschneiden (einstellbar über config.yaml → playback.sleep_fade_seconds, 0 = sofortige "

@@ -19,7 +19,9 @@ den Pi geladen und einem Chip zugewiesen.
   auslösen - Play/Pause, Weiter/Zurück, Lauter/Leiser, WLAN an/aus, Shuffle
   an/aus, Wiederholung Ordner an/aus, Wiederholung Track an/aus,
   Einschlaf-Timer starten (15/30/45/60 Min., blendet die Lautstärke in den
-  letzten 60s sanft aus statt hart abzuschneiden) oder abbrechen,
+  letzten 60s sanft aus statt hart abzuschneiden und fährt die Box danach
+  herunter - abschaltbar unter Einstellungen, bei aktivem Weckmodus bleibt sie an)
+  oder abbrechen,
   Spiele-Menü an/aus (siehe unten), Pi neu starten/herunterfahren. Praktisch
   als "Bedienkarten" ohne Taster anfassen zu müssen. Die
   Shuffle-/Wiederholungs-/Spiele-Menü-Chips wirken auch nachdem der jeweils

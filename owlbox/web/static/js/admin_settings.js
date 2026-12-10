@@ -519,6 +519,18 @@
     startTimer(minutes);
   });
 
+  const sleepTimerShutdownInput = document.getElementById("sleep-timer-shutdown");
+  let sleepTimerShutdownSynced = false;
+  sleepTimerShutdownInput.addEventListener("change", withErrorToast(async () => {
+    const enabled = sleepTimerShutdownInput.checked;
+    await api("/api/sleep-timer/shutdown", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ enabled }),
+    });
+    showToast(enabled ? "Nach dem Timer fährt die OwlBox herunter." : "Der Timer pausiert nur noch.");
+  }));
+
   sleepTimerCancelBtn.addEventListener("click", withErrorToast(async () => {
     await api("/api/sleep-timer", { method: "DELETE" });
     showToast("Einschlaf-Timer abgebrochen.");
@@ -758,8 +770,14 @@
 
       applyHotspotBanner(state.wifi);
 
+      if (!sleepTimerShutdownSynced) {
+        // Nur einmal vom Server übernehmen, sonst springt der Schalter beim Klicken zurück.
+        sleepTimerShutdownInput.checked = !!state.sleep_timer.shutdown;
+        sleepTimerShutdownSynced = true;
+      }
       if (state.sleep_timer.active) {
-        sleepTimerStatus.textContent = `Noch ${formatMinutesSeconds(state.sleep_timer.remaining_seconds)} bis zur Pause.`;
+        const until = state.sleep_timer.shutdown_effective ? "bis zum Herunterfahren" : "bis zur Pause";
+        sleepTimerStatus.textContent = `Noch ${formatMinutesSeconds(state.sleep_timer.remaining_seconds)} ${until}.`;
         sleepTimerCancelBtn.hidden = false;
       } else {
         sleepTimerStatus.textContent = "Kein Timer aktiv.";

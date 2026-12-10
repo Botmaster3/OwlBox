@@ -2841,3 +2841,50 @@ def test_finished_story_resumes_from_the_start(config):
     engine._persist_current_position()
     _finish_current_story(engine)
     assert repository.get_playback_state("AA01") == (0, 0.0)
+
+
+# -- Einschlaf-Timer: danach herunterfahren --------------------------------------
+
+
+def _expire_sleep_timer(engine):
+    shutdowns = []
+    engine.request_shutdown = lambda chime=True: shutdowns.append(chime)
+    engine.start_sleep_timer(1)
+    engine._check_sleep_timer(time.monotonic() + 120)
+    return shutdowns
+
+
+def test_sleep_timer_shuts_down_silently_by_default(config):
+    story = _make_story_with_file(config, "AA01")
+    engine = Engine(config)
+    engine.play_story(story.id)
+    assert engine.get_state()["sleep_timer"]["shutdown"] is True
+    assert _expire_sleep_timer(engine) == [False]  # ohne Abschaltton
+    assert engine.get_state()["player"]["playing"] is False
+
+
+def test_sleep_timer_shutdown_can_be_switched_off_and_is_persisted(config):
+    engine = Engine(config)
+    engine.set_sleep_timer_shutdown(False)
+    assert _expire_sleep_timer(engine) == []
+    assert Engine(config).get_state()["sleep_timer"]["shutdown"] is False
+
+
+def test_sleep_timer_does_not_shut_down_while_the_alarm_is_enabled(config):
+    engine = Engine(config)
+    engine._alarm_enabled = True
+    assert engine.get_state()["sleep_timer"]["shutdown_effective"] is False
+    assert _expire_sleep_timer(engine) == []
+
+
+def test_request_shutdown_never_runs_the_real_command_in_simulate_mode(config, monkeypatch):
+    calls = []
+    def fake_run(*a, **k):
+        calls.append(a)
+        return subprocess.CompletedProcess(a, 0, "", "")
+
+    monkeypatch.setattr(engine_module.subprocess, "run", fake_run)
+    engine = Engine(config)
+    engine.request_shutdown(chime=False)
+    engine.request_restart()
+    assert not any(c and c[0][:2] == ["sudo", "shutdown"] for c in calls)

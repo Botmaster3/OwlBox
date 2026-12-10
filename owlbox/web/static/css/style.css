@@ -1398,6 +1398,8 @@ html[data-theme="weihnachten"] .advent-wreath {
 
 .np-upcoming { max-width: 640px; }
 .np-queue { margin-top: 10px; }
+.next-story { margin-top: 6px; color: var(--text-dim); font-size: 1.05rem; overflow-wrap: anywhere; }
+.next-story span { color: var(--accent); font-weight: 600; }
 .np-queue .np-upcoming-label { display: flex; align-items: center; gap: 8px; }
 .np-queue .np-upcoming-label .btn { text-transform: none; letter-spacing: normal; }
 .np-queue-list { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 4px; }
