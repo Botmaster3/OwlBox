@@ -203,6 +203,34 @@ fi
 systemctl disable --now owlbox-fbcp.service >/dev/null 2>&1 || true
 rm -f /etc/systemd/system/owlbox-fbcp.service /usr/local/bin/fbcp /etc/X11/xorg.conf.d/99-owlbox-fbdev.conf
 
+# Pi 5: beim Herunterfahren (Einschlaf-Timer, Encoder-Langdruck) komplett
+# ausschalten statt im Halt-Zustand weiter ~1,3 W zu ziehen. Wunsch des
+# Nutzers: "komplett runterfahren, Stecker ziehen zum Neustarten".
+# POWER_OFF_ON_HALT=1 + WAKE_ON_GPIO=0 schaltet die PMIC-Ausgänge des Pi ab
+# (Raspberry-Pi-Doku, "Bootloader configuration"). Wird als Bootloader-Update
+# vorgemerkt und gilt ab dem nächsten Neustart. Wieder an: Netzteil ziehen,
+# ~10 s warten, einstecken (oder Power-Taster auf dem Pi 5).
+if [ "$IS_PI5" -eq 1 ] && command -v rpi-eeprom-config >/dev/null 2>&1; then
+  echo "==> [Basis] Pi 5: beim Herunterfahren komplett ausschalten (POWER_OFF_ON_HALT=1)"
+  EEPROM_CUR="$(rpi-eeprom-config 2>/dev/null || true)"
+  if printf '%s\n' "$EEPROM_CUR" | grep -qx 'POWER_OFF_ON_HALT=1' \
+     && printf '%s\n' "$EEPROM_CUR" | grep -qx 'WAKE_ON_GPIO=0'; then
+    echo "    bereits eingestellt"
+  elif [ -n "$EEPROM_CUR" ]; then
+    EEPROM_TMP="$(mktemp)"
+    printf '%s\n' "$EEPROM_CUR" | grep -v -E '^(POWER_OFF_ON_HALT|WAKE_ON_GPIO)=' > "$EEPROM_TMP"
+    printf 'POWER_OFF_ON_HALT=1\nWAKE_ON_GPIO=0\n' >> "$EEPROM_TMP"
+    if rpi-eeprom-config --apply "$EEPROM_TMP"; then
+      echo "    vorgemerkt - gilt ab dem nächsten Neustart"
+    else
+      echo "    WARNUNG: Bootloader-Einstellung konnte nicht gesetzt werden (Box fährt trotzdem herunter, bleibt aber im Halt-Zustand)." >&2
+    fi
+    rm -f "$EEPROM_TMP"
+  else
+    echo "    WARNUNG: Bootloader-Konfiguration nicht lesbar - übersprungen." >&2
+  fi
+fi
+
 echo "==> [Basis] Boot-Fortschrittsbalken (Plymouth) statt roher Boot-Textausgabe"
 # Not verified on real hardware yet - see docs/staged-setup.md. Minimal custom
 # theme (own script + two tiny solid-colour PNGs, no external assets) instead

@@ -558,10 +558,11 @@ ctrl("„Danach OwlBox herunterfahren“", "Schalter (ab Werk an)",
      "An: Nach Ablauf blendet die Wiedergabe aus, und die Box fährt sich danach herunter, ohne Abschaltton. "
      "Aus: Der Timer pausiert nur.",
      extra="Ist der Weckmodus aktiv, bleibt die Box trotzdem an und pausiert nur - ausgeschaltet "
-           "könnte sie morgens nicht wecken. Ebenso, solange gerade AirPlay läuft. Wieder einschalten: den "
-           "kleinen Power-Taster auf dem Raspberry Pi 5 drücken (falls von außen erreichbar) oder das "
-           "Netzteil ziehen, etwa 10 Sekunden warten und wieder einstecken (zu schnelles Wiedereinstecken "
-           "kann den Neustart verhindern).")
+           "könnte sie morgens nicht wecken. Ebenso, solange gerade AirPlay läuft. Wieder einschalten: "
+           "Netzteil-Stecker ziehen, etwa 10 Sekunden warten und wieder einstecken (zu schnelles "
+           "Wiedereinstecken kann den Neustart verhindern). Der Raspberry Pi 5 schaltet sich dabei "
+           "ganz ab (Einstellung POWER_OFF_ON_HALT=1, setzt „sudo owlbox-install“ automatisch); der "
+           "Verstärker (Amp2) bleibt am Netzteil, solange der Stecker steckt.")
 story.append(note_box(
     "In den letzten 60 Sekunden vor Ablauf blendet der Timer die Lautstärke sanft aus, statt hart "
     "abzuschneiden (einstellbar über config.yaml → playback.sleep_fade_seconds, 0 = sofortige "
