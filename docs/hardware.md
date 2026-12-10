@@ -850,34 +850,62 @@ schaltet Play/Pause um. Ein langer Druck (`gpio.shutdown_hold_seconds`,
 Default 4s) fährt den Pi sicher herunter - praktisch für ein Kindergerät
 ohne Zugriff auf ein Terminal. Auf 0 setzen, um das abzuschalten.
 
-**Pi 5 nach dem Herunterfahren wieder einschalten:** `sudo owlbox-install`
-setzt beim Pi 5 im Bootloader `POWER_OFF_ON_HALT=1` und `WAKE_ON_GPIO=0`
-(gilt ab dem nächsten Neustart). Danach schaltet sich der Pi bei jedem
-Herunterfahren komplett ab - egal ob per Encoder-Langdruck, Einschlaf-Timer,
-Funktions-Chip „Pi herunterfahren“ oder Web-UI. So wieder einschalten:
+**Pi 5 nach dem Herunterfahren wieder einschalten** (egal ob per
+Encoder-Langdruck, Einschlaf-Timer, Funktions-Chip „Pi herunterfahren“ oder
+Web-UI):
 
 1. Netzteil an der Hohlbuchse des Amp2 abziehen.
-2. Etwa 10 Sekunden warten.
+2. Etwa 10 Sekunden warten (startet er danach nicht, beim nächsten Mal 30 s).
 3. Netzteil wieder einstecken.
 
-Zu schnelles Wiedereinstecken kann den Neustart verhindern.
+Ab Werk bleibt der Pi 5 nach dem Herunterfahren im Halt-Zustand (zieht noch
+etwa 1-1,4 W, der Amp2 kommt dazu).
 
-**Pflicht-Prüfung mit dem Multimeter (einmalig, nach dem ersten Neustart mit
-dieser Einstellung):** Bei `POWER_OFF_ON_HALT=1` schaltet der Pi seine 3,3 V
-ab, der Amp2 liefert aber weiter 5 V auf die Leiste (Pin 2/4). Ob der Amp2
-dann über I2S/I2C Strom in den abgeschalteten Pi zurückspeist, ist nicht
-belegt - deshalb nachmessen:
+### Pi 5 komplett ausschalten (optional, nur nach Messung)
 
-1. Box herunterfahren (Encoder lang drücken), warten bis das Display schwarz
-   ist und die grüne LED am Pi nicht mehr blinkt.
-2. Multimeter auf Gleichspannung (20 V), schwarze Spitze an Pin 6 (GND),
-   rote an Pin 1 (3V3). Soll: ungefähr **0 V** (unter 0,3 V).
-3. Zeigt es **0,5 V oder mehr**, speist der Amp2 zurück: Einstellung sofort
-   zurücknehmen (`sudo rpi-eeprom-config --edit`, `POWER_OFF_ON_HALT=0`,
-   neu starten) und Bescheid geben.
-4. Zur Kontrolle Pin 2 (5V) gegen GND: hier sind weiterhin ~5 V normal.
-5. 3- bis 5-mal Netzteil ziehen, ~10 s warten, einstecken - der Pi muss
-   jedes Mal starten.
+Mit der Bootloader-Einstellung `POWER_OFF_ON_HALT=1` schaltet der Pi 5 beim
+Herunterfahren auch seine 3,3 V ab (laut Raspberry-Pi-Doku ~0,01 W statt
+~1,3 W). **Nicht freigegeben ohne diese Messung** (pinnible-peter): Der Amp2
+liefert weiter 5 V auf die Leiste (Pin 2/4). Erzeugt er eigene 3,3 V oder hat
+er Pull-ups auf eigene 3,3 V, speist er in den abgeschalteten Pi zurück. Das
+gilt auch für ein Display, dessen 5-V-Ader an Pin 4 hängt.
+
+**Messung 1 – ohne Pi** (wie Schritt 4 in
+[amp2-halterung/LIESMICH.md](hardware/amp2-halterung/LIESMICH.md)): Pi
+abgezogen, nur Netzteil am Amp2, Multimeter „V⎓“ 20 V, schwarz an Pin 6 (GND),
+rot an Pin 1 und an Pin 17 (beide 3V3). Die Werte aus Schritt 4 gelten, wenn
+sie notiert sind.
+- beide etwa **0 V** → weiter mit Messung 2.
+- einer etwa **3,3 V** → der Amp2 erzeugt eigene 3,3 V: **Komplett-Aus nicht
+  einschalten.** Fertig.
+
+**Vorsicht beim Messen unter Strom:** Pin 1 liegt direkt neben Pin 2 (5 V),
+Pin 6 neben Pin 4 (5 V). Eine Messspitze, die zwei Kontakte gleichzeitig
+berührt, legt 5 V auf die 3,3 V des Pi (zerstört ihn) oder schließt 5 V gegen
+Masse kurz. Nur dünne Spitzen, immer genau einen Kontakt, Multimeter nur auf
+„V⎓“ (nie auf Strom oder Durchgang, solange Strom anliegt).
+
+**Freischalten** (nur wenn Messung 1 an Pin 1 und Pin 17 etwa 0 V ergab):
+
+    sudo touch /etc/owlbox-komplett-aus
+    sudo owlbox-install
+    sudo reboot
+
+**Messung 2 – im ausgeschalteten Zustand:** Box herunterfahren (Encoder lang
+drücken), warten bis Display und grüne LED am Pi aus sind. Schwarze Spitze
+an Pin 39 (GND, weit weg von den 5-V-Pins; am besten mit Klemme). Pins
+**1, 3, 5, 7, 8, 10, 11, 12, 17, 27, 28, 35, 38, 40** müssen jeweils
+**unter 0,3 V** liegen. Pin 2/4: ~5 V sind normal. Hintergrundbeleuchtung des
+Displays muss dunkel sein.
+- Ein Pin mit **0,3 V oder mehr** → **sofort Netzteil ziehen** (der Pi soll
+  nicht länger so gespeist werden), ~10 s warten, einstecken, Pi startet.
+  Dann zurücknehmen: `sudo rm /etc/owlbox-komplett-aus`, dann
+  `sudo rpi-eeprom-config --edit`, die Zeilen `POWER_OFF_ON_HALT=1` und
+  `WAKE_ON_GPIO=0` löschen (oder `POWER_OFF_ON_HALT=0`), speichern,
+  `sudo reboot`. Kontrolle nach dem Neustart: `rpi-eeprom-config` zeigt kein
+  `POWER_OFF_ON_HALT=1` mehr. Komplett-Aus danach nicht wieder freischalten.
+- Danach 3- bis 5-mal Netzteil ziehen, ~10 s warten, einstecken – der Pi muss
+  jedes Mal starten.
 
 ## Zweiter Dreh-Encoder für Helligkeit (KY-040)
 

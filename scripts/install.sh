@@ -206,17 +206,27 @@ rm -f /etc/systemd/system/owlbox-fbcp.service /usr/local/bin/fbcp /etc/X11/xorg.
 # Pi 5: beim Herunterfahren (Einschlaf-Timer, Encoder-Langdruck) komplett
 # ausschalten statt im Halt-Zustand weiter ~1,3 W zu ziehen. Wunsch des
 # Nutzers: "komplett runterfahren, Stecker ziehen zum Neustarten".
+# NUR NACH MESSUNG (pinnible-peter, docs/hardware.md "Pi 5 komplett
+# ausschalten"): Der Amp2 liefert weiter 5 V auf die Leiste, während die 3,3 V
+# des Pi abschalten - ob er dann zurückspeist, ist für diesen Aufbau nicht
+# belegt. Deshalb nur, wenn die Freigabe-Datei existiert (wird nach
+# bestandener Messung von Hand angelegt).
 # POWER_OFF_ON_HALT=1 + WAKE_ON_GPIO=0 schaltet die PMIC-Ausgänge des Pi ab
 # (Raspberry-Pi-Doku, "Bootloader configuration"). Wird als Bootloader-Update
 # vorgemerkt und gilt ab dem nächsten Neustart. Wieder an: Netzteil ziehen,
 # ~10 s warten, einstecken (oder Power-Taster auf dem Pi 5).
-if [ "$IS_PI5" -eq 1 ]; then
+FULL_POWEROFF=0
+[ "$IS_PI5" -eq 1 ] && [ -f /etc/owlbox-komplett-aus ] && FULL_POWEROFF=1
+if [ "$IS_PI5" -eq 1 ] && [ "$FULL_POWEROFF" -eq 0 ]; then
+  echo "==> [Basis] Pi 5: Komplett-Aus nicht freigegeben (siehe docs/hardware.md) - Pi bleibt nach dem Herunterfahren im Halt-Zustand"
+fi
+if [ "$FULL_POWEROFF" -eq 1 ]; then
   echo "==> [Basis] Pi 5: beim Herunterfahren komplett ausschalten (POWER_OFF_ON_HALT=1)"
   command -v rpi-eeprom-config >/dev/null 2>&1 || apt-get install -y rpi-eeprom >/dev/null 2>&1 || true
 fi
-if [ "$IS_PI5" -eq 1 ] && ! command -v rpi-eeprom-config >/dev/null 2>&1; then
+if [ "$FULL_POWEROFF" -eq 1 ] && ! command -v rpi-eeprom-config >/dev/null 2>&1; then
   echo "    WARNUNG: rpi-eeprom-config fehlt - übersprungen (Box fährt herunter, bleibt aber im Halt-Zustand)." >&2
-elif [ "$IS_PI5" -eq 1 ]; then
+elif [ "$FULL_POWEROFF" -eq 1 ]; then
   EEPROM_CUR="$(rpi-eeprom-config 2>/dev/null || true)"
   if [ -f /boot/firmware/pieeprom.upd ]; then
     # Bis zum Neustart liest rpi-eeprom-config noch den alten Stand - nicht

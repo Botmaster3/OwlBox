@@ -68,9 +68,10 @@ sudo ./scripts/install.sh sound
 Ändert `config.txt`, startet danach automatisch neu (Basis-Systempakete,
 Systembenutzer, Python-venv, App-Code laufen dabei immer mit, unabhängig von
 der angegebenen Stufe - das ist die gemeinsame Grundlage aller vier Stufen).
-Beim Pi 5 setzt die Basis außerdem den Bootloader auf `POWER_OFF_ON_HALT=1`
-(Herunterfahren schaltet komplett aus, gilt ab dem nächsten Neustart). Wieder
-einschalten: Netzteil ziehen, etwa 10 Sekunden warten, einstecken - siehe
+Beim Pi 5 setzt die Basis den Bootloader nur dann auf `POWER_OFF_ON_HALT=1`
+(Herunterfahren schaltet komplett aus), wenn `/etc/owlbox-komplett-aus`
+existiert - erst nach bestandener Messung anlegen. Wieder einschalten nach dem
+Herunterfahren: Netzteil ziehen, etwa 10 Sekunden warten, einstecken - siehe
 [docs/hardware.md](hardware.md), Abschnitt „Dreh-Encoder mit Taster (KY-040)“.
 
 **Nach dem Neustart** denselben Befehl einmal erneut ausführen:

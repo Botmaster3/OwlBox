@@ -124,8 +124,8 @@ story.append(spec_table(
         ["Lautstärke-Encoder, drehen", "Jede Rastung ändert die Lautstärke um die eingestellte "
          "Schrittweite (Standard 4%).", "–"],
         ["Lautstärke-Encoder, drücken", "Play/Pause umschalten.", "Ab 4 Sekunden gehalten: fährt den Pi "
-         "sicher herunter – praktisch als Not-Aus ohne Terminalzugriff. Der Pi 5 schaltet sich dabei "
-         "ganz ab. Wieder einschalten: Stecker ~10 s ziehen, dann wieder einstecken."],
+         "sicher herunter – praktisch als Not-Aus ohne Terminalzugriff. Wieder einschalten: Stecker "
+         "~10 s ziehen, dann wieder einstecken."],
         ["Helligkeits-Encoder, drehen", "Jede Rastung ändert die Display-Helligkeit um die eingestellte "
          "Schrittweite (Standard 5%).", "–"],
         ["Helligkeits-Encoder, drücken", "Schaltet den Nachtmodus um: normale Helligkeit („Tag“) "
@@ -561,9 +561,7 @@ ctrl("„Danach OwlBox herunterfahren“", "Schalter (ab Werk an)",
      extra="Ist der Weckmodus aktiv, bleibt die Box trotzdem an und pausiert nur - ausgeschaltet "
            "könnte sie morgens nicht wecken. Ebenso, solange gerade AirPlay läuft. Wieder einschalten: "
            "Netzteil-Stecker ziehen, etwa 10 Sekunden warten und wieder einstecken (zu schnelles "
-           "Wiedereinstecken kann den Neustart verhindern). Der Raspberry Pi 5 schaltet sich dabei "
-           "ganz ab (Einstellung POWER_OFF_ON_HALT=1, setzt „sudo owlbox-install“ automatisch); der "
-           "Verstärker (Amp2) bleibt am Netzteil, solange der Stecker steckt.")
+           "Wiedereinstecken kann den Neustart verhindern).")
 story.append(note_box(
     "In den letzten 60 Sekunden vor Ablauf blendet der Timer die Lautstärke sanft aus, statt hart "
     "abzuschneiden (einstellbar über config.yaml → playback.sleep_fade_seconds, 0 = sofortige "

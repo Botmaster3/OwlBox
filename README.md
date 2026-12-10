@@ -20,9 +20,9 @@ den Pi geladen und einem Chip zugewiesen.
   an/aus, Wiederholung Ordner an/aus, Wiederholung Track an/aus,
   Einschlaf-Timer starten (15/30/45/60 Min., blendet die Lautstärke in den
   letzten 60s sanft aus statt hart abzuschneiden und fährt die Box danach
-  herunter - Pi 5 dann komplett aus, wieder einschalten: Netzteil ziehen, ~10 s warten, einstecken; abschaltbar unter Einstellungen, bei aktivem Weckmodus bleibt sie an)
+  herunter - wieder einschalten: Netzteil ziehen, ~10 s warten, einstecken; abschaltbar unter Einstellungen, bei aktivem Weckmodus bleibt sie an)
   oder abbrechen,
-  Spiele-Menü an/aus (siehe unten), Pi neu starten/herunterfahren (Pi 5: Herunterfahren schaltet komplett aus, s. „Bedienkonzept“). Praktisch
+  Spiele-Menü an/aus (siehe unten), Pi neu starten/herunterfahren (wieder einschalten s. „Bedienkonzept“). Praktisch
   als "Bedienkarten" ohne Taster anfassen zu müssen. Die
   Shuffle-/Wiederholungs-/Spiele-Menü-Chips wirken auch nachdem der jeweils
   auslösende Chip schon wieder abgenommen wurde, und schalten beim ersten
@@ -402,14 +402,15 @@ unter `owlbox/web/static/docs/` bzw. herunterladbar über die Verwaltung
 | Taster "Weiter"                  | nächster Track                              |
 | Encoder drehen                   | Lautstärke rauf/runter                      |
 | Encoder drücken                  | Play/Pause                                  |
-| Encoder lang drücken (4s)        | Pi sicher herunterfahren (Pi 5: komplett aus, s. unten) |
+| Encoder lang drücken (4s)        | Pi sicher herunterfahren (wieder an: s. unten)           |
 | Zweiter Encoder drehen (optional) | Helligkeit rauf/runter                      |
 
-**Wieder einschalten nach dem Herunterfahren (Pi 5):** Herunterfahren schaltet
-den Pi 5 komplett ab (`sudo owlbox-install` setzt dafür `POWER_OFF_ON_HALT=1`,
-gilt ab dem nächsten Neustart). Gilt für Encoder-Langdruck, Einschlaf-Timer,
-Funktions-Chip und Web-UI gleichermaßen. Einschalten: Netzteil abziehen, etwa
-10 Sekunden warten, wieder einstecken. Details: [docs/hardware.md](docs/hardware.md),
+**Wieder einschalten nach dem Herunterfahren (Pi 5):** Gilt für
+Encoder-Langdruck, Einschlaf-Timer, Funktions-Chip und Web-UI gleichermaßen.
+Einschalten: Netzteil abziehen, etwa 10 Sekunden warten, wieder einstecken.
+Der Pi bleibt ab Werk im Halt-Zustand (zieht noch ~1 W); ganz ausschalten
+lässt er sich erst nach einer Multimeter-Messung (Amp2-Rückspeisung).
+Details: [docs/hardware.md](docs/hardware.md),
 Abschnitt „Dreh-Encoder mit Taster (KY-040)“.
 
 ## Konfiguration
