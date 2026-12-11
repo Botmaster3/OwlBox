@@ -365,36 +365,52 @@ def assign_uid(story_id: int, uid: str) -> None:
 def legacy_uid_for(uid: str) -> Optional[str]:
     """Kennung, unter der ältere OwlBox-Versionen einen 7-Byte-Chip (NTAG,
     Ultralight) gespeichert haben: Cascade-Tag 88 + die ersten 3 UID-Bytes.
-    None für 4-Byte-UIDs, die schon immer vollständig gelesen wurden."""
+    None für alles andere (4-Byte-UIDs wurden schon immer vollständig gelesen)."""
     if len(uid) != 14:
+        return None
+    try:
+        int(uid, 16)
+    except ValueError:
         return None
     return "88" + uid[:6].upper()
 
 
-_UID_TABLES = ("stories", "function_tags", "parent_tags", "playback_state")
+# Tabellen, deren Zuweisung beim Auflegen automatisch umgestellt wird.
+# Eltern-Chips (parent_tags) bewusst NICHT: Die alte Kurz-Kennung ist bei
+# NTAG-Chips einer Charge nicht eindeutig - sonst könnte ein beliebiger
+# Chip, der zuerst aufgelegt wird, dauerhaft zum Login-Chip werden.
+_MIGRATED_ASSIGNMENT_TABLES = ("stories", "function_tags")
+_ASSIGNMENT_TABLES = ("stories", "function_tags", "parent_tags")
 
 
 def migrate_legacy_uid(uid: str) -> bool:
     """Stellt einen bereits zugewiesenen 7-Byte-Chip beim ersten Auflegen
-    auf seine volle UID um (Geschichte, Funktions-/Eltern-Chip, Hörposition).
+    auf seine volle UID um (Geschichte oder Funktions-Chip, samt Hörposition).
 
-    Nur wenn die volle UID noch nirgends bekannt ist. Teilten sich zwei
-    Chips früher dieselbe verkürzte Kennung, bekommt der zuerst aufgelegte
-    die Zuweisung, der andere gilt danach als neuer Chip."""
+    Nur wenn die volle UID noch keinem Chip zugewiesen ist. Teilten sich
+    zwei Chips früher dieselbe verkürzte Kennung, bekommt der zuerst
+    aufgelegte die Zuweisung, der andere gilt danach als neuer Chip.
+    Eltern-Chips werden nicht umgestellt, sondern müssen neu angelegt werden.
+    Prüfen und Umstellen laufen unter derselben Schreibsperre, damit keine
+    gleichzeitige Zuweisung aus der Weboberfläche dazwischenkommt."""
     legacy = legacy_uid_for(uid)
     if legacy is None:
         return False
-    conn = get_connection()
-    for table in _UID_TABLES:
-        if conn.execute(f"SELECT 1 FROM {table} WHERE uid = ?", (uid,)).fetchone():
-            return False
-    if not any(
-        conn.execute(f"SELECT 1 FROM {table} WHERE uid = ?", (legacy,)).fetchone() for table in _UID_TABLES
-    ):
-        return False
     with write_cursor() as cur:
-        for table in _UID_TABLES:
+        for table in _ASSIGNMENT_TABLES:
+            if cur.execute(f"SELECT 1 FROM {table} WHERE uid = ?", (uid,)).fetchone():
+                return False
+        moved = False
+        for table in _MIGRATED_ASSIGNMENT_TABLES:
             cur.execute(f"UPDATE {table} SET uid = ? WHERE uid = ?", (uid, legacy))
+            moved = moved or cur.rowcount > 0
+        if not moved:
+            return False
+        # Hörposition mitnehmen; ein veralteter Eintrag unter der vollen UID
+        # (z. B. von einer früheren, wieder gelösten Zuweisung) wird ersetzt.
+        if cur.execute("SELECT 1 FROM playback_state WHERE uid = ?", (legacy,)).fetchone():
+            cur.execute("DELETE FROM playback_state WHERE uid = ?", (uid,))
+            cur.execute("UPDATE playback_state SET uid = ? WHERE uid = ?", (uid, legacy))
     return True
 
 

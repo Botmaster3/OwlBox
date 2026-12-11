@@ -121,7 +121,12 @@ class Mfrc522Reader:
         frame += reader.CalulateCRC(frame)
         status, data, bits = reader.MFRC522_ToCard(reader.PCD_TRANSCEIVE, frame)
         # Antwort: SAK + 2 Byte CRC = 24 Bit
-        if status != reader.MI_OK or bits != 0x18 or not data:
+        if status != reader.MI_OK or bits != 0x18 or len(data) < 3:
+            return None
+        # Der RC522 prüft die CRC der Antwort hier nicht selbst (RxCRCEn aus,
+        # CRCErr wird von ToCard nicht ausgewertet) - eine gestörte SAK
+        # würde sonst unbemerkt durchgehen.
+        if list(reader.CalulateCRC([data[0]])) != list(data[1:3]):
             return None
         return data[0]
 

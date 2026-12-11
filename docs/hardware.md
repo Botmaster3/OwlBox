@@ -769,7 +769,10 @@ Umstellung nicht mehr der Standardpfad.)
 7 Byte bei NTAG213/215/216 und MIFARE Ultralight (Cascade Level 2 nach
 ISO 14443-3). Ältere Versionen speicherten bei 7-Byte-Chips nur die
 verkürzte Kennung `88` + 3 Byte. `owlbox/repository.py` (`migrate_legacy_uid`)
-stellt solche Zuweisungen beim ersten Auflegen auf die volle UID um.
+stellt Geschichten- und Funktions-Chips (samt Hörposition) beim ersten Auflegen
+auf die volle UID um. Eltern-Chips bewusst nicht: Die verkürzte Kennung ist bei
+NTAGs einer Charge nicht eindeutig, ein fremder Chip könnte sonst zum Login-Chip
+werden - Eltern-Chips mit 7-Byte-UID unter RFID-Tags neu anlegen.
 
 **Wichtig, an echter Hardware bestätigt:** Der RC522-Reset-Pin läuft über
 `lgpio` (`owlbox/rfid/lgpio_compat.py`), **nicht** über `RPi.GPIO` - obwohl

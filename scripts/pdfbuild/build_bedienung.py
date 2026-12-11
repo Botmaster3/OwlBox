@@ -335,7 +335,8 @@ ctrl("„➕ Als Nächstes“", "Button", "Stellt diese Geschichte in die Wartes
 ctrl("„Chip zuweisen“", "Button", "Öffnet ein Overlay „Halte den gewünschten Chip jetzt an die Box…“ - "
      "der nächste erkannte Chip wird sofort mit dieser Geschichte verknüpft. „Abbrechen“ bricht ab, ohne etwas zu ändern. Chips mit 7-Byte-UID (NTAG, Coin-Tag) werden mit ihrer "
      "vollen UID gespeichert; eine Zuweisung aus einer älteren OwlBox-Version wird beim ersten Auflegen "
-     "automatisch auf die volle UID umgestellt.")
+     "automatisch auf die volle UID umgestellt. Ausnahme Eltern-Chips: die müssen unter RFID-Tags "
+     "einmal neu angelegt werden (Kapitel 9.1).")
 ctrl("„Chip entfernen“", "Button (nur sichtbar, wenn ein Chip zugewiesen ist)",
      "Löst die Verknüpfung zwischen Chip und Geschichte, ohne die Geschichte selbst zu löschen.")
 ctrl("„+ Weitere Tracks“", "Button (nicht bei Livestreams)", "Öffnet den Dateidialog und hängt die "

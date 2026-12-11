@@ -179,7 +179,10 @@ den Pi geladen und einem Chip zugewiesen.
   Byte); solche Zuweisungen stellt die OwlBox beim ersten Auflegen automatisch
   auf die volle UID um. Hatten sich zwei Chips früher dieselbe verkürzte Kennung
   geteilt, behält der zuerst aufgelegte Chip die Zuweisung; der andere muss
-  danach neu zugewiesen werden.
+  danach neu zugewiesen werden. **Eltern-Chips** mit 7-Byte-UID werden aus
+  Sicherheitsgründen nicht automatisch umgestellt, sondern unter RFID-Tags
+  einmal neu angelegt - sonst könnte ein fremder Chip mit gleicher verkürzter
+  Kennung zum Login-Chip werden.
 - **Cover-Druckbogen**: In der Bibliothek führt „🖨️ Cover-Druckbogen“ zu einer
   Druckseite, die die Cover der ausgewählten Geschichten in Originalgröße mit
   Schnittmarken auf A4 setzt – zum Einschieben in die 3D-gedruckten
