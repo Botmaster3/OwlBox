@@ -174,9 +174,10 @@ den Pi geladen und einem Chip zugewiesen.
   Warteschlange wird nicht gespeichert und ist nach einem Neustart der OwlBox leer.
 - **Cover-Druckbogen**: In der Bibliothek führt „🖨️ Cover-Druckbogen“ zu einer
   Druckseite, die die Cover der ausgewählten Geschichten in Originalgröße mit
-  Schnittmarken auf A4 setzt - zum Einschieben in die 3D-gedruckten
-  Mini-CD-Hüllen mit Chip. Das Papiermaß lässt sich einstellen. Beim Drucken
-  Skalierung „100 %“ wählen; die Kontrolllinie auf dem Bogen muss 50 mm lang sein.
+  Schnittmarken auf A4 setzt – zum Einschieben in die 3D-gedruckten
+  Mini-CD-Hüllen mit Chip. Breite und Höhe des Ausschnitts lassen sich einstellen.
+  Beim Drucken Skalierung „100 %“ wählen; die Kontrolllinie auf dem Bogen muss
+  50 mm lang sein – vor dem Ausschneiden nachmessen.
 - **Fallback-Hotspot bei WLAN-Ausfall**: ist WLAN an, aber eine Weile mit
   keinem Netzwerk verbunden, macht der Pi automatisch seinen eigenen
   Access Point auf (SSID/Passwort werden auf Kiosk-Display und im

@@ -431,3 +431,22 @@ def test_library_page_links_to_cover_sheet(config):
     _login(client)
     html = client.get("/admin/library").get_data(as_text=True)
     assert "/admin/druckbogen" in html
+
+
+def test_cover_sheet_page_empty_library(config):
+    client, _ = _make_client(config)
+    _login(client)
+    resp = client.get("/admin/druckbogen")
+    assert resp.status_code == 200
+    html = resp.get_data(as_text=True)
+    data_block = html.split('id="sheet-data" type="application/json">', 1)[1].split("</script>", 1)[0]
+    assert data_block.strip() == "[]"
+
+
+def test_cover_sheet_page_default_size_46mm(config):
+    client, _ = _make_client(config)
+    _login(client)
+    html = client.get("/admin/druckbogen").get_data(as_text=True)
+    assert 'id="sheet-width"' in html and 'value="46.0"' in html
+    assert 'data-default-width="46.0"' in html and 'data-default-height="46.0"' in html
+    assert "46.0 × 46.0 mm" in html
