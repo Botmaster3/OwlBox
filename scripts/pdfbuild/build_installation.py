@@ -118,7 +118,7 @@ bullets([
     "HiFiBerry Amp2 (I2S-Verstärker-HAT) + Lautsprecher - sitzt wegen der aktiven Kühlung nicht "
     "mehr direkt auf dem Pi, sondern hochkant über Nano HAT Hacker und Winkel-Wannenstecker "
     "(Wanne OBEN), siehe OwlBox-Verkabelung.pdf Kapitel 3.2",
-    "RC522 RFID-Modul + mindestens ein RFID-Chip/-Karte (13,56 MHz, MIFARE-kompatibel)",
+    "RC522 RFID-Modul + mindestens ein RFID-Chip/-Karte (13,56 MHz, MIFARE Classic oder NTAG213/215/216)",
     "Waveshare 5″ DSI Touch Display (5-DSI-TOUCH-A, 720×1280) - noch nicht an echter "
     "Hardware verifiziert, siehe OwlBox-Verkabelung.pdf Kapitel 1.1",
     "2 Taster, 2 Dreh-Encoder (KY-040) - siehe OwlBox-Verkabelung.pdf für die genaue Bauteilliste",

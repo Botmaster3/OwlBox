@@ -7,6 +7,16 @@ from unittest.mock import patch
 
 logger = logging.getLogger("owlbox.rfid")
 
+# ISO/IEC 14443-3 Typ A
+CASCADE_TAG = 0x88            # erstes Byte auf Level 1, wenn die UID länger als 4 Byte ist
+SEL_CL1 = 0x93                # SELECT/ANTICOLLISION Cascade Level 1
+SEL_CL2 = 0x95                # SELECT/ANTICOLLISION Cascade Level 2
+SAK_CASCADE_INCOMPLETE = 0x04  # SAK-Bit: UID geht auf dem nächsten Level weiter
+
+
+def _hex(data) -> str:
+    return "".join(f"{b:02X}" for b in data)
+
 
 class Mfrc522Reader:
     """Wraps the MFRC522 RC522 SPI reader (mfrc522 PyPI package) over the
@@ -61,13 +71,56 @@ class Mfrc522Reader:
             )
 
     def read_uid(self) -> Optional[str]:
-        status, _tag_type = self._reader.MFRC522_Request(self._reader.PICC_REQIDL)
-        if status != self._reader.MI_OK:
+        """Liest die vollständige UID: 4 Byte (MIFARE Classic) oder 7 Byte
+        (NTAG213/215/216, MIFARE Ultralight - z. B. die Coin-Tags der
+        Mini-CD-Hüllen).
+
+        Das mfrc522-Paket kennt nur Cascade Level 1. Bei 7-Byte-Chips liefert
+        das das Cascade-Tag 0x88 plus die ersten 3 UID-Bytes - früher wurde
+        genau das als "UID" gespeichert, wodurch sich zwei NTAG-Chips nur in
+        2 Byte unterschieden. Deshalb hier ISO 14443-3: Level 1 auswählen,
+        dann Antikollision auf Level 2 für die restlichen 4 Byte.
+        """
+        reader = self._reader
+        status, _tag_type = reader.MFRC522_Request(reader.PICC_REQIDL)
+        if status != reader.MI_OK:
             return None
-        status, uid_bytes = self._reader.MFRC522_Anticoll()
-        if status != self._reader.MI_OK or len(uid_bytes) < 4:
+        status, level1 = reader.MFRC522_Anticoll()
+        if status != reader.MI_OK or len(level1) < 5:
             return None
-        return "".join(f"{b:02X}" for b in uid_bytes[:4])
+        if level1[0] != CASCADE_TAG:
+            return _hex(level1[:4])
+
+        sak = self._select(SEL_CL1, level1[:5])
+        if sak is None or not sak & SAK_CASCADE_INCOMPLETE:
+            return None
+        level2 = self._anticoll(SEL_CL2)
+        if level2 is None:
+            return None
+        return _hex(level1[1:4] + level2[:4])
+
+    def _anticoll(self, select_code: int) -> Optional[list]:
+        """Antikollision auf dem angegebenen Cascade Level; 4 UID-Bytes + BCC."""
+        reader = self._reader
+        reader.Write_MFRC522(reader.BitFramingReg, 0x00)
+        status, data, _bits = reader.MFRC522_ToCard(reader.PCD_TRANSCEIVE, [select_code, 0x20])
+        if status != reader.MI_OK or len(data) != 5:
+            return None
+        if data[0] ^ data[1] ^ data[2] ^ data[3] != data[4]:
+            return None
+        return data
+
+    def _select(self, select_code: int, uid_with_bcc: list) -> Optional[int]:
+        """SELECT auf einem Cascade Level; gibt das SAK-Byte zurück."""
+        reader = self._reader
+        reader.Write_MFRC522(reader.BitFramingReg, 0x00)
+        frame = [select_code, 0x70] + list(uid_with_bcc[:5])
+        frame += reader.CalulateCRC(frame)
+        status, data, bits = reader.MFRC522_ToCard(reader.PCD_TRANSCEIVE, frame)
+        # Antwort: SAK + 2 Byte CRC = 24 Bit
+        if status != reader.MI_OK or bits != 0x18 or not data:
+            return None
+        return data[0]
 
     def close(self) -> None:
         try:

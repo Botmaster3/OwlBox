@@ -80,7 +80,7 @@ bullets([
     "Der Pi ist im selben WLAN/Netzwerk wie dein Handy, Tablet oder Laptop, oder per Netzwerkkabel verbunden.",
     "Ein Gerät mit Webbrowser zur Ersteinrichtung (Handy reicht).",
     "Mindestens eine Audiodatei oder ein Ordner mit Hörspiel-/Musikdateien (MP3, OGG, FLAC, WAV, ...).",
-    "Ein oder mehrere leere RFID-Chips/-Karten (13,56 MHz, MIFARE-kompatibel), die dem RC522-Leser beiliegen oder separat erhältlich sind.",
+    "Ein oder mehrere leere RFID-Chips/-Karten (13,56 MHz, MIFARE Classic oder NTAG213/215/216), die dem RC522-Leser beiliegen oder separat erhältlich sind.",
 ])
 
 h1("In 6 Schritten startklar")
@@ -138,7 +138,7 @@ story.append(spec_table(
 
 h2("Typische erste Stolpersteine")
 bullets([
-    "<b>Chip wird nicht erkannt:</b> Chip muss ein passiver 13,56-MHz-MIFARE-Typ sein (Karte oder "
+    "<b>Chip wird nicht erkannt:</b> Chip muss ein passiver 13,56-MHz-Chip sein, MIFARE Classic oder NTAG (Karte, Coin oder "
     "Schlüsselanhänger) und flach auf dem markierten Lesebereich aufliegen.",
     "<b>Kein Ton:</b> unter Einstellungen → Audio die Lautstärke prüfen, sowie in "
     "<font face=\"DejaVuSansMono\" size=\"9\">config.yaml</font> das richtige ALSA-Gerät "

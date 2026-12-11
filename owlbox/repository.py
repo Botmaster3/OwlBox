@@ -362,6 +362,42 @@ def assign_uid(story_id: int, uid: str) -> None:
         cur.execute("DELETE FROM parent_tags WHERE uid = ?", (uid,))
 
 
+def legacy_uid_for(uid: str) -> Optional[str]:
+    """Kennung, unter der ältere OwlBox-Versionen einen 7-Byte-Chip (NTAG,
+    Ultralight) gespeichert haben: Cascade-Tag 88 + die ersten 3 UID-Bytes.
+    None für 4-Byte-UIDs, die schon immer vollständig gelesen wurden."""
+    if len(uid) != 14:
+        return None
+    return "88" + uid[:6].upper()
+
+
+_UID_TABLES = ("stories", "function_tags", "parent_tags", "playback_state")
+
+
+def migrate_legacy_uid(uid: str) -> bool:
+    """Stellt einen bereits zugewiesenen 7-Byte-Chip beim ersten Auflegen
+    auf seine volle UID um (Geschichte, Funktions-/Eltern-Chip, Hörposition).
+
+    Nur wenn die volle UID noch nirgends bekannt ist. Teilten sich zwei
+    Chips früher dieselbe verkürzte Kennung, bekommt der zuerst aufgelegte
+    die Zuweisung, der andere gilt danach als neuer Chip."""
+    legacy = legacy_uid_for(uid)
+    if legacy is None:
+        return False
+    conn = get_connection()
+    for table in _UID_TABLES:
+        if conn.execute(f"SELECT 1 FROM {table} WHERE uid = ?", (uid,)).fetchone():
+            return False
+    if not any(
+        conn.execute(f"SELECT 1 FROM {table} WHERE uid = ?", (legacy,)).fetchone() for table in _UID_TABLES
+    ):
+        return False
+    with write_cursor() as cur:
+        for table in _UID_TABLES:
+            cur.execute(f"UPDATE {table} SET uid = ? WHERE uid = ?", (uid, legacy))
+    return True
+
+
 def remove_story_uid(story_id: int) -> None:
     with write_cursor() as cur:
         cur.execute("UPDATE stories SET uid = NULL WHERE id = ?", (story_id,))

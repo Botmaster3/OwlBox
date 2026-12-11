@@ -738,7 +738,8 @@ h1("12. Fehlerbehebung")
 story.append(spec_table(
     [
         ["Problem", "Lösungsansatz"],
-        ["Chip wird nicht erkannt", "Nur passive 13,56-MHz-MIFARE-Chips werden unterstützt; Chip muss "
+        ["Chip wird nicht erkannt", "Unterstützt werden passive 13,56-MHz-Chips nach ISO 14443A: MIFARE Classic und NTAG213/215/216 "
+         "(z. B. die Coin-Tags der Mini-CD-Hüllen). Chip muss "
          "flach auf dem markierten Lesebereich liegen. Siehe auch OwlBox-Verkabelung.pdf, RC522-Verkabelung."],
         ["Kein Ton", "Lautstärke unter Einstellungen → Audio prüfen; ALSA-Gerät/Mixer in config.yaml "
          "gegen aplay -L / amixer scontrols abgleichen (OwlBox-Verkabelung.pdf)."],

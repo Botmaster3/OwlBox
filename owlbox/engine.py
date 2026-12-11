@@ -424,6 +424,10 @@ class Engine:
             if self._current_uid is not None:
                 self._persist_position_locked()
 
+            if repository.migrate_legacy_uid(uid):
+                logger.info("Chip %s war unter der alten Kurz-Kennung %s zugewiesen, umgestellt",
+                            uid, repository.legacy_uid_for(uid))
+
             story = repository.get_story_by_uid(uid)
             repository.log_scan(uid)
             self._current_uid = uid
