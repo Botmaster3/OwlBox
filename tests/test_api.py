@@ -443,10 +443,10 @@ def test_cover_sheet_page_empty_library(config):
     assert data_block.strip() == "[]"
 
 
-def test_cover_sheet_page_default_size_46mm(config):
+def test_cover_sheet_page_default_size_48mm(config):
     client, _ = _make_client(config)
     _login(client)
     html = client.get("/admin/druckbogen").get_data(as_text=True)
-    assert 'id="sheet-width"' in html and 'value="46.0"' in html
-    assert 'data-default-width="46.0"' in html and 'data-default-height="46.0"' in html
-    assert "46.0 × 46.0 mm" in html
+    assert 'id="sheet-width"' in html and 'value="48.0"' in html
+    assert 'data-default-width="48.0"' in html and 'data-default-height="48.0"' in html
+    assert "48.0 × 48.0 mm" in html

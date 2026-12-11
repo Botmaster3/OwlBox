@@ -57,13 +57,22 @@
         Größe“ wählen, nicht „An Seite anpassen“. Zur Kontrolle hat der Bogen eine Linie, die genau
         50 mm lang sein muss – vor dem Ausschneiden mit dem Lineal nachmessen. Fotopapier oder Papier mit
         120–160 g/m² lässt sich am besten einschieben.</p>
+      <p class="field-help">Vom iPhone oder iPad aus druckt Safari oft verkleinert – besser vom Computer drucken.
+        Kein Metallic-, Glitzer- oder Alu-Papier und keine Metallfarbe verwenden: Metall im Cover stört den Chip
+        in der Hülle.</p>
     </div>
     <h2 class="cover-sheet-preview-title">Vorschau</h2>
   </div>
 
   <div class="cover-sheet" id="sheet"
     data-default-width="{{ default_mm.width }}" data-default-height="{{ default_mm.height }}">
-    <div class="cover-sheet-ruler"><span></span>Kontrolllinie: genau 50 mm</div>
+    <svg class="cover-sheet-ruler" width="120mm" height="8mm" viewBox="0 0 120 8" aria-label="Kontrolllinie 50 mm">
+      <line x1="0.1" y1="1" x2="0.1" y2="5" stroke="#000" stroke-width="0.2"/>
+      <line x1="50.1" y1="1" x2="50.1" y2="5" stroke="#000" stroke-width="0.2"/>
+      <line x1="0.1" y1="3" x2="50.1" y2="3" stroke="#000" stroke-width="0.2"/>
+      <text x="52" y="4">← 50 mm →</text>
+      <text x="0" y="7.8">Kontrolllinie: die beiden Endstriche sind genau 50 mm auseinander</text>
+    </svg>
     <div class="cover-sheet-grid" id="sheet-grid"></div>
   </div>
 </div>

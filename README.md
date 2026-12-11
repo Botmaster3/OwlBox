@@ -175,9 +175,10 @@ den Pi geladen und einem Chip zugewiesen.
 - **Cover-Druckbogen**: In der Bibliothek führt „🖨️ Cover-Druckbogen“ zu einer
   Druckseite, die die Cover der ausgewählten Geschichten in Originalgröße mit
   Schnittmarken auf A4 setzt – zum Einschieben in die 3D-gedruckten
-  Mini-CD-Hüllen mit Chip. Breite und Höhe des Ausschnitts lassen sich einstellen.
-  Beim Drucken Skalierung „100 %“ wählen; die Kontrolllinie auf dem Bogen muss
-  50 mm lang sein – vor dem Ausschneiden nachmessen.
+  Mini-CD-Hüllen mit Chip. Startmaß ist 48 × 48 mm (passend zur Hülle), Breite
+  und Höhe lassen sich einstellen. Beim Drucken Skalierung „100 %“ wählen; die
+  Endstriche der Kontrolllinie müssen 50 mm auseinander sein – vor dem
+  Ausschneiden nachmessen. Kein Metallic- oder Alu-Papier verwenden, das stört den Chip.
 - **Fallback-Hotspot bei WLAN-Ausfall**: ist WLAN an, aber eine Weile mit
   keinem Netzwerk verbunden, macht der Pi automatisch seinen eigenen
   Access Point auf (SSID/Passwort werden auf Kiosk-Display und im
