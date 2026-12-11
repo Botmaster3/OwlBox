@@ -56,6 +56,13 @@
       var img = document.createElement("img");
       img.src = story.cover_url;
       img.alt = story.title;
+      // Fehlt die Datei, steht der Titel statt eines Bruchbild-Symbols auf dem Bogen.
+      img.addEventListener("error", function () {
+        var text = document.createElement("div");
+        text.className = "cover-sheet-text";
+        text.textContent = story.title;
+        img.replaceWith(text);
+      });
       cell.appendChild(img);
     } else {
       var text = document.createElement("div");
@@ -120,12 +127,25 @@
     copiesInput.value = 1;
     render();
   });
-  document.getElementById("sheet-print").addEventListener("click", function () { window.print(); });
+  // Erst drucken, wenn alle Cover geladen sind (sonst bleiben Felder leer).
+  document.getElementById("sheet-print").addEventListener("click", function () {
+    var pending = Array.prototype.slice.call(grid.querySelectorAll("img")).filter(function (img) {
+      return !img.complete;
+    }).map(function (img) {
+      return new Promise(function (resolve) {
+        img.addEventListener("load", resolve);
+        img.addEventListener("error", resolve);
+      });
+    });
+    if (!pending.length) { window.print(); return; }
+    var timeout = new Promise(function (resolve) { setTimeout(resolve, 10000); });
+    Promise.race([Promise.all(pending), timeout]).then(function () { window.print(); });
+  });
 
   // Vorauswahl per Link aus der Bibliothek: /admin/druckbogen?ids=3,7
   var ids = new URLSearchParams(window.location.search).get("ids");
   if (ids) {
-    var wanted = ids.split(",");
+    var wanted = ids.split(",").map(function (v) { return v.trim(); });
     checkboxes().forEach(function (box) { box.checked = wanted.indexOf(box.value) !== -1; });
   }
   render();
