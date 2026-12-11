@@ -95,7 +95,10 @@ class Mfrc522Reader:
         if sak is None or not sak & SAK_CASCADE_INCOMPLETE:
             return None
         level2 = self._anticoll(SEL_CL2)
-        if level2 is None:
+        # 10-Byte-UIDs (Cascade Level 3) kommen bei Hörspiel-Chips praktisch
+        # nicht vor und werden nicht unterstützt - lieber None als eine
+        # falsche UID, die das Cascade-Tag 0x88 als UID-Byte enthält.
+        if level2 is None or level2[0] == CASCADE_TAG:
             return None
         return _hex(level1[1:4] + level2[:4])
 

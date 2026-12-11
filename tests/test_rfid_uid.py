@@ -51,7 +51,7 @@ class FakeMfrc522:
         if frame[:2] == [0x93, 0x70]:
             if not self.select_ok or frame[2:7] != self._level1():
                 return self.MI_ERR, [], 0
-            sak = 0x04 if len(self.uid) == 7 else 0x08
+            sak = 0x04 if len(self.uid) > 4 else 0x08
             return self.MI_OK, [sak, 0x11, 0x22], 0x18
         if frame == [0x95, 0x20]:
             data = self._with_bcc(self.uid[3:7])
@@ -143,5 +143,38 @@ def test_scanning_ntag_plays_story_assigned_under_old_short_uid(config):
         time.sleep(0.15)
         assert engine.get_state()["story"]["id"] == story.id
         assert repository.get_story(story.id).uid == "04A1B2C3D4E580"
+    finally:
+        engine.stop()
+
+
+def test_ten_byte_uid_is_not_supported_and_reads_none():
+    # Level 2 beginnt wieder mit dem Cascade-Tag 0x88 (Cascade Level 3 folgt).
+    uid = [0x04, 0xA1, 0xB2, 0x88, 0xD4, 0xE5, 0x80, 0x11, 0x22, 0x33]
+    assert _reader(FakeMfrc522(uid)).read_uid() is None
+
+
+def test_parent_tag_assigned_under_old_short_uid_moves_to_full_uid(config):
+    repository.add_parent_tag("8804A1B2", "Mama")
+    assert repository.migrate_legacy_uid("04A1B2C3D4E580") is True
+    assert repository.get_parent_tag_label("04A1B2C3D4E580") == "Mama"
+    assert repository.is_parent_tag("8804A1B2") is False
+
+
+def test_migration_in_running_loop_with_tag_left_on_reader(config):
+    config.rfid.poll_interval = 0.01
+    story = repository.create_story("Die Maus", uid="8804A1B2")
+    story_dir = config.media_dir / str(story.id)
+    story_dir.mkdir(parents=True)
+    (story_dir / "01.mp3").write_bytes(b"fake")
+    repository.add_track(story.id, 0, "01.mp3", "Track 1", 60.0)
+
+    engine = Engine(config)
+    engine.start()
+    try:
+        engine.simulate_scan("04A1B2C3D4E580", hold_seconds=5)
+        time.sleep(0.4)  # viele Polls mit liegendem Chip
+        assert engine.get_state()["story"]["id"] == story.id
+        assert repository.get_story(story.id).uid == "04A1B2C3D4E580"
+        assert repository.get_story_by_uid("8804A1B2") is None
     finally:
         engine.stop()
