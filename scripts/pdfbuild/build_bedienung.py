@@ -237,7 +237,7 @@ h1("5. Web-Verwaltung: Navigation")
 p("Nach dem Login stehen sechs Seiten zur Verfügung, erreichbar über das Menü am oberen Seitenrand:")
 bullets([
     "<b>Home</b> - reine „Jetzt läuft“-Ansicht mit allen Wiedergabe-Reglern (Kapitel 6).",
-    "<b>Bibliothek</b> - alle Geschichten verwalten, Chips zuweisen, Hörstatistik (Kapitel 7).",
+    "<b>Bibliothek</b> - alle Geschichten verwalten, Chips zuweisen, Hörstatistik (Kapitel 7), Cover-Druckbogen (Kapitel 7.4).",
     "<b>Hinzufügen</b> - neue Geschichten/Livestreams anlegen (Kapitel 8).",
     "<b>RFID-Tags</b> - Eltern-Chips und Funktions-Chips verwalten (Kapitel 9).",
     "<b>Einstellungen</b> - Konto, Design, Audio, Anzeige, Spiel, Netzwerk, System (Kapitel 10).",
@@ -370,16 +370,19 @@ h2("7.4 Cover-Druckbogen für Mini-CD-Hüllen")
 p(
     "Über den Link „🖨️ Cover-Druckbogen“ oben in der Bibliothek öffnet sich eine Druckseite: Sie setzt "
     "die Cover der ausgewählten Geschichten in Originalgröße mit Schnittmarken auf A4-Seiten. "
-    "Ausgeschnitten werden sie seitlich in die 3D-gedruckten Mini-CD-Hüllen mit Chip geschoben."
+    "Die ausgeschnittenen Cover werden seitlich in die 3D-gedruckten Mini-CD-Hüllen mit Chip geschoben."
 )
-ctrl("Breite / Höhe (mm)", "Zahlenfelder", "Maß des ausgeschnittenen Papiers. Startwert ist das Maß "
-     "der Mini-CD-Hülle; geänderte Werte merkt sich der Browser. „Zurücksetzen“ stellt den Startwert wieder her.")
+ctrl("Breite / Höhe (mm)", "Zahlenfelder (20–120 mm)", "Maß des ausgeschnittenen Papiers. Startwert ist das Maß "
+     "der Mini-CD-Hülle; geänderte Werte merkt sich der Browser. „Zurücksetzen“ stellt den Startwert wieder her "
+     "und setzt die Anzahl auf 1 zurück.")
 ctrl("Anzahl je Cover", "Zahlenfeld (1–20)", "So oft wird jedes ausgewählte Cover gedruckt.")
 ctrl("Auswahl", "Häkchen je Geschichte, „Alle“, „Nur mit Chip“, „Keine“",
      "Bestimmt, welche Cover auf den Bogen kommen. Geschichten ohne Cover erscheinen mit ihrem Titel.")
+ctrl("Vorschau", "Bereich unterhalb der Steuerung", "Zeigt den Bogen live in Originalgröße mit Schnittmarken "
+     "an und aktualisiert sich bei jeder Eingabe.")
 ctrl("Drucken", "Button", "Öffnet den Druckdialog des Browsers.",
      extra="Im Druckdialog Skalierung „100 %“ bzw. „Tatsächliche Größe“ wählen, nicht „An Seite anpassen“. "
-     "Die Kontrolllinie oben auf dem Bogen muss genau 50 mm lang sein - vor dem Ausschneiden nachmessen.")
+     "Die Kontrolllinie oben auf dem Bogen muss genau 50 mm lang sein – vor dem Ausschneiden nachmessen.")
 
 # ============================================================ 8. Hinzufügen
 h1("8. Web-Verwaltung: Hinzufügen")
