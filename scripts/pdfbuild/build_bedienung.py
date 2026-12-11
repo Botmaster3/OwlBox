@@ -366,6 +366,21 @@ ctrl("Auswahlleiste", "Leiste am unteren Bildschirmrand, erscheint automatisch s
      extra="Die Auswahl bleibt beim Navigieren zwischen anderen Aktionen auf dieser Seite erhalten, "
      "wird aber automatisch bereinigt, falls ein ausgewählter Titel zwischenzeitlich gelöscht wurde.")
 
+h2("7.4 Cover-Druckbogen für Mini-CD-Hüllen")
+p(
+    "Über den Link „🖨️ Cover-Druckbogen“ oben in der Bibliothek öffnet sich eine Druckseite: Sie setzt "
+    "die Cover der ausgewählten Geschichten in Originalgröße mit Schnittmarken auf A4-Seiten. "
+    "Ausgeschnitten werden sie seitlich in die 3D-gedruckten Mini-CD-Hüllen mit Chip geschoben."
+)
+ctrl("Breite / Höhe (mm)", "Zahlenfelder", "Maß des ausgeschnittenen Papiers. Startwert ist das Maß "
+     "der Mini-CD-Hülle; geänderte Werte merkt sich der Browser. „Zurücksetzen“ stellt den Startwert wieder her.")
+ctrl("Anzahl je Cover", "Zahlenfeld (1–20)", "So oft wird jedes ausgewählte Cover gedruckt.")
+ctrl("Auswahl", "Häkchen je Geschichte, „Alle“, „Nur mit Chip“, „Keine“",
+     "Bestimmt, welche Cover auf den Bogen kommen. Geschichten ohne Cover erscheinen mit ihrem Titel.")
+ctrl("Drucken", "Button", "Öffnet den Druckdialog des Browsers.",
+     extra="Im Druckdialog Skalierung „100 %“ bzw. „Tatsächliche Größe“ wählen, nicht „An Seite anpassen“. "
+     "Die Kontrolllinie oben auf dem Bogen muss genau 50 mm lang sein - vor dem Ausschneiden nachmessen.")
+
 # ============================================================ 8. Hinzufügen
 h1("8. Web-Verwaltung: Hinzufügen")
 p("Legt eine neue Geschichte, Musiksammlung, Playlist oder einen Livestream-Chip an.")

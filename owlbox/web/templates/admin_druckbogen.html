@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}OwlBox – Cover-Druckbogen{% endblock %}
+{% block body_class %}cover-sheet-page{% endblock %}
+{% block body %}
+<div class="admin" id="app">
+  <div class="no-print">
+    {% include "_admin_nav.html" %}
+
+    <div class="card">
+      <h2>🖨️ Cover-Druckbogen</h2>
+      <p class="hint">Druckt die Cover in Originalgröße für die Mini-CD-Hüllen: ausschneiden und seitlich
+        in die Hülle schieben. Die kleinen Striche an den Ecken sind die Schnittmarken.</p>
+
+      <div class="cover-sheet-controls">
+        <div class="field">
+          <label for="sheet-width">Breite (mm)</label>
+          <input type="number" id="sheet-width" min="20" max="120" step="0.5" value="{{ default_mm.width }}">
+        </div>
+        <div class="field">
+          <label for="sheet-height">Höhe (mm)</label>
+          <input type="number" id="sheet-height" min="20" max="120" step="0.5" value="{{ default_mm.height }}">
+        </div>
+        <div class="field">
+          <label for="sheet-copies">Anzahl je Cover</label>
+          <input type="number" id="sheet-copies" min="1" max="20" step="1" value="1">
+        </div>
+      </div>
+      <p class="field-help">Breite und Höhe sind das Maß des ausgeschnittenen Papiers. Die Werte werden in
+        diesem Browser gespeichert. „Zurücksetzen“ stellt das Maß der Mini-CD-Hülle wieder her
+        ({{ default_mm.width|round(1) }} × {{ default_mm.height|round(1) }} mm).</p>
+
+      <div class="cover-sheet-actions">
+        <button class="btn secondary small" type="button" id="sheet-select-all">Alle</button>
+        <button class="btn secondary small" type="button" id="sheet-select-chip">Nur mit Chip</button>
+        <button class="btn secondary small" type="button" id="sheet-select-none">Keine</button>
+        <button class="btn secondary small" type="button" id="sheet-reset">Zurücksetzen</button>
+        <button class="btn" type="button" id="sheet-print">🖨️ Drucken</button>
+      </div>
+
+      {% if stories %}
+      <ul class="cover-sheet-list" id="sheet-list">
+        {% for story in stories %}
+        <li>
+          <label>
+            <input type="checkbox" value="{{ story.id }}" data-chip="{{ 'true' if story.has_chip else 'false' }}" checked>
+            {% if story.cover_url %}<img src="{{ story.cover_url }}" alt="" loading="lazy">{% else %}<span class="cover-sheet-nocover">🎵</span>{% endif %}
+            <span>{{ story.title }}</span>
+          </label>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="hint">Noch keine Geschichten in der Bibliothek.</p>
+      {% endif %}
+
+      <p class="field-help"><strong>Wichtig beim Drucken:</strong> Skalierung „100 %“ bzw. „Tatsächliche
+        Größe“ wählen, nicht „An Seite anpassen“. Zur Kontrolle ist auf dem Bogen eine Linie, die genau
+        50 mm lang sein muss – vor dem Ausschneiden mit dem Lineal nachmessen. Fotopapier oder 120–160-g-Papier
+        lässt sich am besten einschieben.</p>
+    </div>
+    <h2 class="cover-sheet-preview-title">Vorschau</h2>
+  </div>
+
+  <div class="cover-sheet" id="sheet"
+    data-default-width="{{ default_mm.width }}" data-default-height="{{ default_mm.height }}">
+    <div class="cover-sheet-ruler"><span></span>Kontrolllinie: genau 50 mm</div>
+    <div class="cover-sheet-grid" id="sheet-grid"></div>
+  </div>
+</div>
+
+<script id="sheet-data" type="application/json">{{ stories|tojson }}</script>
+<script src="{{ url_for('static', filename='js/admin_druckbogen.js') }}"></script>
+{% endblock %}

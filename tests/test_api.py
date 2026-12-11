@@ -398,3 +398,36 @@ def test_sleep_timer_shutdown_endpoint(config):
     assert client.post("/api/sleep-timer/shutdown", json={"enabled": False}).status_code == 200
     assert engine.get_state()["sleep_timer"]["shutdown"] is False
     assert client.post("/api/sleep-timer/shutdown", json={"enabled": "ja"}).status_code == 400
+
+
+def test_cover_sheet_page_requires_admin_login(config):
+    client, _ = _make_client(config)
+    resp = client.get("/admin/druckbogen")
+    assert resp.status_code in (302, 401)
+
+
+def test_cover_sheet_page_lists_stories_sorted_with_covers(config):
+    client, _ = _make_client(config)
+    _login(client)
+    zebra = repository.create_story("Zebra <Abenteuer>")
+    repository.set_cover_path(zebra.id, "cover.jpg")
+    repository.assign_uid(zebra.id, "AABBCCDD")
+    repository.create_story("ameise")
+    resp = client.get("/admin/druckbogen")
+    assert resp.status_code == 200
+    html = resp.get_data(as_text=True)
+    # Titel werden escaped, Reihenfolge ohne Groß-/Kleinschreibung
+    assert "Zebra &lt;Abenteuer&gt;" in html
+    assert html.index("ameise") < html.index("Zebra &lt;")
+    assert f"/media/{zebra.id}/cover.jpg" in html
+    assert 'data-chip="true"' in html and 'data-chip="false"' in html
+    # Die JSON-Daten für das Skript dürfen das Script-Tag nicht aufbrechen
+    data_block = html.split('id="sheet-data" type="application/json">', 1)[1].split("</script>", 1)[0]
+    assert "<" not in data_block
+
+
+def test_library_page_links_to_cover_sheet(config):
+    client, _ = _make_client(config)
+    _login(client)
+    html = client.get("/admin/library").get_data(as_text=True)
+    assert "/admin/druckbogen" in html

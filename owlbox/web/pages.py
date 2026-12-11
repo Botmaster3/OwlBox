@@ -39,6 +39,32 @@ def admin_library_page():
     return render_template("admin_library.html", simulate=config.simulate, active="library")
 
 
+# Papiermaß eines Covers für die 3D-gedruckte Mini-CD-Hülle (3D-Druck
+# Projekt 11): das Papier wird seitlich in die Hülle geschoben. Auf der
+# Druckbogen-Seite lässt sich das Maß ändern; das hier ist nur der Startwert.
+COVER_SHEET_DEFAULT_MM = {"width": 46.0, "height": 46.0}
+
+
+@pages_bp.route("/admin/druckbogen")
+@admin_required
+def admin_cover_sheet_page():
+    stories = [
+        {
+            "id": story.id,
+            "title": story.title,
+            "has_chip": bool(story.uid),
+            "cover_url": f"/media/{story.id}/{story.cover_path}" if story.cover_path else None,
+        }
+        for story in sorted(repository.list_stories(), key=lambda s: s.title.casefold())
+    ]
+    return render_template(
+        "admin_druckbogen.html",
+        active="library",
+        stories=stories,
+        default_mm=COVER_SHEET_DEFAULT_MM,
+    )
+
+
 @pages_bp.route("/admin/add")
 @admin_required
 def admin_add_page():
