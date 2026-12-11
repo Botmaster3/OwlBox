@@ -41,7 +41,7 @@ def admin_library_page():
 
 # Papiermaß eines Covers für die 3D-gedruckte Mini-CD-Hülle (3D-Druck
 # Projekt 11, auftraege/2026-12-11_mini_cd_huelle: Papier 48 x 48 mm, davon
-# 44 x 44 mm sichtbar). Das Papier wird seitlich in die Hülle geschoben. Auf
+# 46 x 46 mm sichtbar). Das Papier wird seitlich in die Hülle geschoben. Auf
 # der Druckbogen-Seite lässt sich das Maß ändern; das hier ist der Startwert.
 COVER_SHEET_DEFAULT_MM = {"width": 48.0, "height": 48.0}
 

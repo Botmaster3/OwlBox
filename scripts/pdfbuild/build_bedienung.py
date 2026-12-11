@@ -376,7 +376,7 @@ p(
     "Die ausgeschnittenen Cover werden seitlich in die 3D-gedruckten Mini-CD-Hüllen mit Chip geschoben."
 )
 ctrl("Breite / Höhe (mm)", "Zahlenfelder (20–120 mm)", "Maß des ausgeschnittenen Papiers. Startwert ist das Maß "
-     "der Mini-CD-Hülle (48 × 48 mm, davon 44 × 44 mm sichtbar); geänderte Werte merkt sich der Browser. „Zurücksetzen“ stellt den Startwert wieder her "
+     "der Mini-CD-Hülle (48 × 48 mm, davon 46 × 46 mm sichtbar); geänderte Werte merkt sich der Browser. „Zurücksetzen“ stellt den Startwert wieder her "
      "und setzt die Anzahl auf 1 zurück.")
 ctrl("Anzahl je Cover", "Zahlenfeld (1–20)", "So oft wird jedes ausgewählte Cover gedruckt.")
 ctrl("Auswahl", "Häkchen je Geschichte, „Alle“, „Nur mit Chip“, „Keine“",
