@@ -333,7 +333,9 @@ ctrl("„➕ Als Nächstes“", "Button", "Stellt diese Geschichte in die Wartes
      "Folgen hintereinander zum Einschlafen. Anzeigen und ändern lässt sich die Warteschlange im "
      "Dashboard (Kapitel 6.2).")
 ctrl("„Chip zuweisen“", "Button", "Öffnet ein Overlay „Halte den gewünschten Chip jetzt an die Box…“ - "
-     "der nächste erkannte Chip wird sofort mit dieser Geschichte verknüpft. „Abbrechen“ bricht ab, ohne etwas zu ändern.")
+     "der nächste erkannte Chip wird sofort mit dieser Geschichte verknüpft. „Abbrechen“ bricht ab, ohne etwas zu ändern. Chips mit 7-Byte-UID (NTAG, Coin-Tag) werden mit ihrer "
+     "vollen UID gespeichert; eine Zuweisung aus einer älteren OwlBox-Version wird beim ersten Auflegen "
+     "automatisch auf die volle UID umgestellt.")
 ctrl("„Chip entfernen“", "Button (nur sichtbar, wenn ein Chip zugewiesen ist)",
      "Löst die Verknüpfung zwischen Chip und Geschichte, ohne die Geschichte selbst zu löschen.")
 ctrl("„+ Weitere Tracks“", "Button (nicht bei Livestreams)", "Öffnet den Dateidialog und hängt die "
@@ -738,9 +740,9 @@ h1("12. Fehlerbehebung")
 story.append(spec_table(
     [
         ["Problem", "Lösungsansatz"],
-        ["Chip wird nicht erkannt", "Unterstützt werden passive 13,56-MHz-Chips nach ISO 14443A: MIFARE Classic und NTAG213/215/216 "
-         "(z. B. die Coin-Tags der Mini-CD-Hüllen). Chip muss "
-         "flach auf dem markierten Lesebereich liegen. Siehe auch OwlBox-Verkabelung.pdf, RC522-Verkabelung."],
+        ["Chip wird nicht erkannt", "Unterstützt werden Chips ohne Batterie (passiv, 13,56 MHz) vom Typ "
+         "MIFARE Classic sowie NTAG213, NTAG215 und NTAG216 (z. B. die Coin-Tags der Mini-CD-Hüllen). "
+         "Der Chip muss flach auf dem markierten Lesebereich liegen. Siehe auch OwlBox-Verkabelung.pdf, RC522-Verkabelung."],
         ["Kein Ton", "Lautstärke unter Einstellungen → Audio prüfen; ALSA-Gerät/Mixer in config.yaml "
          "gegen aplay -L / amixer scontrols abgleichen (OwlBox-Verkabelung.pdf)."],
         ["Display bleibt schwarz", "config.txt auf "

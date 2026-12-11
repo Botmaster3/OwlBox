@@ -172,13 +172,14 @@ den Pi geladen und einem Chip zugewiesen.
   nächsten. „Stop“ leert die Warteschlange. Ein aufgelegter Chip spielt seine
   Geschichte sofort, danach geht es mit der Warteschlange weiter. Die
   Warteschlange wird nicht gespeichert und ist nach einem Neustart der OwlBox leer.
-- **Chip-Typen**: MIFARE Classic (4-Byte-UID) und NTAG213/215/216 bzw.
-  MIFARE Ultralight (7-Byte-UID, z. B. die Coin-Tags der Mini-CD-Hüllen)
-  werden mit ihrer vollständigen UID gelesen. Ältere Versionen speicherten bei
-  7-Byte-Chips nur eine verkürzte Kennung (`88` + 3 Byte); solche Zuweisungen
-  stellt die OwlBox beim ersten Auflegen automatisch auf die volle UID um.
-  Hatten sich zwei Chips früher dieselbe Kurz-Kennung geteilt, behält der
-  zuerst aufgelegte die Zuweisung, der andere wird danach neu zugewiesen.
+- **Chip-Typen**: Chips vom Typ MIFARE Classic (4-Byte-UID) werden mit ihrer
+  vollständigen UID (Chip-Kennung) gelesen. Ebenso NTAG213/215/216 und MIFARE
+  Ultralight mit 7-Byte-UID (z. B. die Coin-Tags der Mini-CD-Hüllen). Ältere
+  Versionen speicherten bei 7-Byte-Chips nur eine verkürzte Kennung (`88` + 3
+  Byte); solche Zuweisungen stellt die OwlBox beim ersten Auflegen automatisch
+  auf die volle UID um. Hatten sich zwei Chips früher dieselbe verkürzte Kennung
+  geteilt, behält der zuerst aufgelegte Chip die Zuweisung; der andere muss
+  danach neu zugewiesen werden.
 - **Cover-Druckbogen**: In der Bibliothek führt „🖨️ Cover-Druckbogen“ zu einer
   Druckseite, die die Cover der ausgewählten Geschichten in Originalgröße mit
   Schnittmarken auf A4 setzt – zum Einschieben in die 3D-gedruckten

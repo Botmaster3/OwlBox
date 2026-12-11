@@ -765,6 +765,12 @@ Details. (Die frühere Software-SPI-Implementierung, `owlbox/rfid/soft_spi.py`,
 bleibt im Repo bestehen - getestet, weiterverwendbar, aber seit dieser
 Umstellung nicht mehr der Standardpfad.)
 
+**UID-Länge:** `read_uid()` liest die volle UID: 4 Byte bei MIFARE Classic,
+7 Byte bei NTAG213/215/216 und MIFARE Ultralight (Cascade Level 2 nach
+ISO 14443-3). Ältere Versionen speicherten bei 7-Byte-Chips nur die
+verkürzte Kennung `88` + 3 Byte. `owlbox/repository.py` (`migrate_legacy_uid`)
+stellt solche Zuweisungen beim ersten Auflegen auf die volle UID um.
+
 **Wichtig, an echter Hardware bestätigt:** Der RC522-Reset-Pin läuft über
 `lgpio` (`owlbox/rfid/lgpio_compat.py`), **nicht** über `RPi.GPIO` - obwohl
 die `mfrc522`-Bibliothek intern eigentlich fest auf `RPi.GPIO` setzt (wird

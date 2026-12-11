@@ -129,7 +129,9 @@ sudo owlbox-stage rfid     # startet ein eigenstaendiges Scan-Testwerkzeug
 
 `owlbox-stage rfid` stoppt kurz `owlbox.service` (damit App und Testwerkzeug
 sich nicht um dieselben GPIOs streiten) und startet das Scan-Werkzeug - kein
-Browser nötig, jeder erkannte Chip erscheint direkt im Terminal. Strg+C zum
+Browser nötig, jeder erkannte Chip erscheint direkt im Terminal. Die Ausgabe
+zeigt die volle UID (8 Hex-Zeichen bei MIFARE Classic, 14 bei NTAG/Ultralight) -
+genau diese Kennung wird später beim Chip-Zuweisen gespeichert. Strg+C zum
 Beenden, danach läuft alles automatisch wieder normal.
 
 **4. Taster und beide Dreh-Encoder anschließen** (siehe
